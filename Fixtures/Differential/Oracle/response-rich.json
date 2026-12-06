@@ -7112,14 +7112,12 @@
         },
         {
           "dataBase64": "iVA=",
-          "id": "image-response-1-image-0",
           "kind": "image",
           "mimeType": "image/png",
           "type": "asset"
         },
         {
           "dataBase64": "/9g=",
-          "id": "image-response-1-image-1",
           "kind": "image",
           "mimeType": "image/jpeg",
           "type": "asset"
@@ -7136,7 +7134,7 @@
           },
           "inputTokens": 7,
           "outputTokens": 4,
-          "reasoningTokens": null,
+          "reasoningTokens": 0,
           "type": "usage"
         },
         {
@@ -7146,7 +7144,7 @@
       ],
       "source": {
         "entrypoint": "generateImages",
-        "module": "packages/ai/src/api/openrouter-images.ts"
+        "module": "packages/ai/src/api/openrouter-chat-images.ts"
       },
       "terminalReplay": {
         "modelID": "fixture-image",
@@ -7185,6 +7183,209 @@
           "totalTokens": 14
         }
       }
+    },
+    "images.openrouter-images.identity-alias": {
+      "decoderInput": {
+        "body": {
+          "data": [
+            {
+              "b64_json": "iVA=",
+              "media_type": "image/png"
+            }
+          ],
+          "model": "server-image-alias",
+          "usage": {
+            "completion_tokens": 4,
+            "completion_tokens_details": {
+              "image_tokens": 2,
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens": 10,
+            "prompt_tokens_details": {
+              "cache_write_tokens": 1,
+              "cached_tokens": 3
+            }
+          }
+        },
+        "headers": {
+          "content-type": "application/json"
+        },
+        "kind": "http-json",
+        "status": 200
+      },
+      "driver": "http-json",
+      "normalizedEvents": [
+        {
+          "modelID": "fixture-image",
+          "providerID": "openrouter",
+          "responseID": null,
+          "type": "responseStarted"
+        },
+        {
+          "dataBase64": "iVA=",
+          "kind": "image",
+          "mimeType": "image/png",
+          "type": "asset"
+        },
+        {
+          "cachedInputTokens": 2,
+          "cost": {
+            "cacheRead": 6,
+            "cacheWrite": 4,
+            "input": 7,
+            "output": 8,
+            "total": 25,
+            "totalFromProvider": false
+          },
+          "inputTokens": 7,
+          "outputTokens": 4,
+          "reasoningTokens": 1,
+          "type": "usage"
+        },
+        {
+          "reason": "stop",
+          "type": "completed"
+        }
+      ],
+      "source": {
+        "entrypoint": "generateImages",
+        "module": "packages/ai/src/api/openrouter-images.ts"
+      },
+      "terminalReplay": {
+        "modelID": "fixture-image",
+        "output": [
+          {
+            "data": "iVA=",
+            "mimeType": "image/png",
+            "type": "image"
+          }
+        ],
+        "providerID": "openrouter",
+        "responseID": null,
+        "stopReason": "stop",
+        "usage": {
+          "cacheRead": 2,
+          "cacheWrite": 1,
+          "cost": {
+            "cacheRead": 6,
+            "cacheWrite": 4,
+            "input": 7,
+            "output": 8,
+            "total": 25,
+            "totalFromProvider": false
+          },
+          "input": 7,
+          "output": 4,
+          "totalTokens": 14
+        }
+      }
+    },
+    "images.pi-image.identity-alias": {
+      "decoderInput": {
+        "body": {
+          "model": "server-image-alias",
+          "output": [
+            {
+              "text": "created",
+              "type": "text"
+            },
+            {
+              "data": "iVA=",
+              "mimeType": "image/png",
+              "type": "image"
+            }
+          ],
+          "responseId": "pi-image-response-1",
+          "usage": {
+            "cacheRead": 2,
+            "cacheWrite": 1,
+            "imageOutput": 2,
+            "input": 7,
+            "output": 4,
+            "reasoning": 1,
+            "totalTokens": 14
+          }
+        },
+        "headers": {
+          "content-type": "application/json"
+        },
+        "kind": "http-json",
+        "status": 200
+      },
+      "driver": "http-json",
+      "normalizedEvents": [
+        {
+          "modelID": "fixture-image",
+          "providerID": "radius",
+          "responseID": "pi-image-response-1",
+          "type": "responseStarted"
+        },
+        {
+          "delta": "created",
+          "type": "textDelta"
+        },
+        {
+          "dataBase64": "iVA=",
+          "kind": "image",
+          "mimeType": "image/png",
+          "type": "asset"
+        },
+        {
+          "cachedInputTokens": 2,
+          "cost": {
+            "cacheRead": 6,
+            "cacheWrite": 4,
+            "input": 7,
+            "output": 8,
+            "total": 25,
+            "totalFromProvider": false
+          },
+          "inputTokens": 7,
+          "outputTokens": 4,
+          "reasoningTokens": 1,
+          "type": "usage"
+        },
+        {
+          "reason": "stop",
+          "type": "completed"
+        }
+      ],
+      "source": {
+        "entrypoint": "generateImages",
+        "module": "packages/ai/src/api/pi-image.ts"
+      },
+      "terminalReplay": {
+        "modelID": "fixture-image",
+        "output": [
+          {
+            "text": "created",
+            "type": "text"
+          },
+          {
+            "data": "iVA=",
+            "mimeType": "image/png",
+            "type": "image"
+          }
+        ],
+        "providerID": "radius",
+        "responseID": "pi-image-response-1",
+        "stopReason": "stop",
+        "usage": {
+          "cacheRead": 2,
+          "cacheWrite": 1,
+          "cost": {
+            "cacheRead": 6,
+            "cacheWrite": 4,
+            "input": 7,
+            "output": 8,
+            "total": 25,
+            "totalFromProvider": false
+          },
+          "input": 7,
+          "output": 4,
+          "totalTokens": 14
+        }
+      }
     }
   },
   "protocolSet": [
@@ -7197,7 +7398,9 @@
     "openai-codex-responses",
     "openai-completions",
     "openai-responses",
+    "openrouter-chat-images",
     "openrouter-images",
+    "pi-image",
     "pi-messages"
   ],
   "protocols": {
@@ -8552,7 +8755,7 @@
         }
       }
     },
-    "openrouter-images": {
+    "openrouter-chat-images": {
       "costVariants": {
         "base": {
           "cacheRead": 6,
@@ -8617,14 +8820,12 @@
         },
         {
           "dataBase64": "iVA=",
-          "id": "image-response-1-image-0",
           "kind": "image",
           "mimeType": "image/png",
           "type": "asset"
         },
         {
           "dataBase64": "/9g=",
-          "id": "image-response-1-image-1",
           "kind": "image",
           "mimeType": "image/jpeg",
           "type": "asset"
@@ -8641,7 +8842,7 @@
           },
           "inputTokens": 7,
           "outputTokens": 4,
-          "reasoningTokens": null,
+          "reasoningTokens": 0,
           "type": "usage"
         },
         {
@@ -8651,7 +8852,7 @@
       ],
       "source": {
         "entrypoint": "generateImages",
-        "module": "packages/ai/src/api/openrouter-images.ts"
+        "module": "packages/ai/src/api/openrouter-chat-images.ts"
       },
       "terminalReplay": {
         "modelID": "fixture-image",
@@ -8673,6 +8874,229 @@
         ],
         "providerID": "openrouter",
         "responseID": "image-response-1",
+        "stopReason": "stop",
+        "usage": {
+          "cacheRead": 2,
+          "cacheWrite": 1,
+          "cost": {
+            "cacheRead": 6,
+            "cacheWrite": 4,
+            "input": 7,
+            "output": 8,
+            "total": 25,
+            "totalFromProvider": false
+          },
+          "input": 7,
+          "output": 4,
+          "totalTokens": 14
+        }
+      }
+    },
+    "openrouter-images": {
+      "costVariants": {
+        "base": {
+          "cacheRead": 6,
+          "cacheWrite": 4,
+          "input": 7,
+          "output": 8,
+          "total": 25,
+          "totalFromProvider": false
+        }
+      },
+      "decoderInput": {
+        "body": {
+          "data": [
+            {
+              "b64_json": "iVA=",
+              "media_type": "image/png"
+            }
+          ],
+          "model": "server-image-alias",
+          "usage": {
+            "completion_tokens": 4,
+            "completion_tokens_details": {
+              "image_tokens": 2,
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens": 10,
+            "prompt_tokens_details": {
+              "cache_write_tokens": 1,
+              "cached_tokens": 3
+            }
+          }
+        },
+        "headers": {
+          "content-type": "application/json"
+        },
+        "kind": "http-json",
+        "status": 200
+      },
+      "driver": "http-json",
+      "normalizedEvents": [
+        {
+          "modelID": "fixture-image",
+          "providerID": "openrouter",
+          "responseID": null,
+          "type": "responseStarted"
+        },
+        {
+          "dataBase64": "iVA=",
+          "kind": "image",
+          "mimeType": "image/png",
+          "type": "asset"
+        },
+        {
+          "cachedInputTokens": 2,
+          "cost": {
+            "cacheRead": 6,
+            "cacheWrite": 4,
+            "input": 7,
+            "output": 8,
+            "total": 25,
+            "totalFromProvider": false
+          },
+          "inputTokens": 7,
+          "outputTokens": 4,
+          "reasoningTokens": 1,
+          "type": "usage"
+        },
+        {
+          "reason": "stop",
+          "type": "completed"
+        }
+      ],
+      "source": {
+        "entrypoint": "generateImages",
+        "module": "packages/ai/src/api/openrouter-images.ts"
+      },
+      "terminalReplay": {
+        "modelID": "fixture-image",
+        "output": [
+          {
+            "data": "iVA=",
+            "mimeType": "image/png",
+            "type": "image"
+          }
+        ],
+        "providerID": "openrouter",
+        "responseID": null,
+        "stopReason": "stop",
+        "usage": {
+          "cacheRead": 2,
+          "cacheWrite": 1,
+          "cost": {
+            "cacheRead": 6,
+            "cacheWrite": 4,
+            "input": 7,
+            "output": 8,
+            "total": 25,
+            "totalFromProvider": false
+          },
+          "input": 7,
+          "output": 4,
+          "totalTokens": 14
+        }
+      }
+    },
+    "pi-image": {
+      "costVariants": {
+        "base": {
+          "cacheRead": 6,
+          "cacheWrite": 4,
+          "input": 7,
+          "output": 8,
+          "total": 25,
+          "totalFromProvider": false
+        }
+      },
+      "decoderInput": {
+        "body": {
+          "model": "server-image-alias",
+          "output": [
+            {
+              "text": "created",
+              "type": "text"
+            },
+            {
+              "data": "iVA=",
+              "mimeType": "image/png",
+              "type": "image"
+            }
+          ],
+          "responseId": "pi-image-response-1",
+          "usage": {
+            "cacheRead": 2,
+            "cacheWrite": 1,
+            "imageOutput": 2,
+            "input": 7,
+            "output": 4,
+            "reasoning": 1,
+            "totalTokens": 14
+          }
+        },
+        "headers": {
+          "content-type": "application/json"
+        },
+        "kind": "http-json",
+        "status": 200
+      },
+      "driver": "http-json",
+      "normalizedEvents": [
+        {
+          "modelID": "fixture-image",
+          "providerID": "radius",
+          "responseID": "pi-image-response-1",
+          "type": "responseStarted"
+        },
+        {
+          "delta": "created",
+          "type": "textDelta"
+        },
+        {
+          "dataBase64": "iVA=",
+          "kind": "image",
+          "mimeType": "image/png",
+          "type": "asset"
+        },
+        {
+          "cachedInputTokens": 2,
+          "cost": {
+            "cacheRead": 6,
+            "cacheWrite": 4,
+            "input": 7,
+            "output": 8,
+            "total": 25,
+            "totalFromProvider": false
+          },
+          "inputTokens": 7,
+          "outputTokens": 4,
+          "reasoningTokens": 1,
+          "type": "usage"
+        },
+        {
+          "reason": "stop",
+          "type": "completed"
+        }
+      ],
+      "source": {
+        "entrypoint": "generateImages",
+        "module": "packages/ai/src/api/pi-image.ts"
+      },
+      "terminalReplay": {
+        "modelID": "fixture-image",
+        "output": [
+          {
+            "text": "created",
+            "type": "text"
+          },
+          {
+            "data": "iVA=",
+            "mimeType": "image/png",
+            "type": "image"
+          }
+        ],
+        "providerID": "radius",
+        "responseID": "pi-image-response-1",
         "stopReason": "stop",
         "usage": {
           "cacheRead": 2,
@@ -8822,5 +9246,5 @@
   },
   "schemaVersion": 1,
   "upstreamRepository": "https://github.com/earendil-works/pi.git",
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe"
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
 }

@@ -48,7 +48,7 @@ async function captureFailure(protocol) {
   if (protocol.protocolID === "bedrock-converse-stream") {
     return captureBedrockFailure(protocol, decoderInput);
   }
-  if (protocol.protocolID === "openrouter-images") {
+  if (["openrouter-chat-images", "openrouter-images", "pi-image"].includes(protocol.protocolID)) {
     return captureImageFailure(protocol, decoderInput);
   }
 
@@ -103,9 +103,9 @@ async function captureCancellation(protocol) {
   controller.abort();
   const abortError = () => new DOMException("The operation was aborted", "AbortError");
   const fetch = async () => { throw abortError(); };
-  if (protocol.protocolID === "openrouter-images") {
+  if (["openrouter-chat-images", "openrouter-images", "pi-image"].includes(protocol.protocolID)) {
     const implementation = await import(
-      pathToFileURL(path.join(upstreamRoot, "packages/ai/src/api/openrouter-images.ts")).href
+      pathToFileURL(path.join(upstreamRoot, `packages/ai/src/api/${protocol.protocolID}.ts`)).href
     );
     const result = await implementation.generateImages(
       { ...textModel(protocol), output: protocol.output ?? ["image"] },
@@ -113,7 +113,7 @@ async function captureCancellation(protocol) {
       { apiKey: "fixture-key", maxRetries: 0, signal: controller.signal, fetch },
     );
     if (result.stopReason !== "aborted" || !result.errorMessage) {
-      throw new Error("openrouter-images did not surface aborted cancellation");
+      throw new Error("openrouter-chat-images did not surface aborted cancellation");
     }
     return {
       outcome: "failure",
@@ -166,7 +166,7 @@ async function captureCancellation(protocol) {
 
 async function captureImageFailure(protocol, decoderInput) {
   const implementation = await import(
-    pathToFileURL(path.join(upstreamRoot, "packages/ai/src/api/openrouter-images.ts")).href
+    pathToFileURL(path.join(upstreamRoot, `packages/ai/src/api/${protocol.protocolID}.ts`)).href
   );
   const result = await implementation.generateImages(
     {
@@ -177,7 +177,7 @@ async function captureImageFailure(protocol, decoderInput) {
     { apiKey: "fixture-key", maxRetries: 0, fetch: failureFetch(protocol.protocolID, decoderInput) },
   );
   if (result.stopReason !== "error" || !result.errorMessage) {
-    throw new Error("openrouter-images did not surface an error result");
+    throw new Error("openrouter-chat-images did not surface an error result");
   }
   return {
     outcome: "failure",
@@ -300,20 +300,20 @@ function failureInput(protocolID) {
     const label = protocolID === "anthropic-messages" ? "event: message_start\n" : "";
     const raw = Buffer.from(`${label}data: {not-json}\n\n`).toString("base64");
     return {
-      kind: protocolID === "openrouter-images" ? "http-json" : "http-sse",
+      kind: ["openrouter-chat-images", "openrouter-images", "pi-image"].includes(protocolID) ? "http-json" : "http-sse",
       status: 200,
       headers: {
-        "content-type": protocolID === "openrouter-images"
+        "content-type": ["openrouter-chat-images", "openrouter-images", "pi-image"].includes(protocolID)
           ? "application/json"
           : "text/event-stream",
       },
-      rawBodyBase64: protocolID === "openrouter-images"
+      rawBodyBase64: ["openrouter-chat-images", "openrouter-images", "pi-image"].includes(protocolID)
         ? Buffer.from("{not-json").toString("base64")
         : raw,
     };
   }
   if (failureCase.stimulusKind === "missingTerminal") {
-    if (protocolID === "openrouter-images") return null;
+    if (["openrouter-chat-images", "openrouter-images", "pi-image"].includes(protocolID)) return null;
     if (protocolID === "bedrock-converse-stream") {
       return {
         kind: "aws-eventstream",
@@ -348,10 +348,10 @@ function failureInput(protocolID) {
         ).toString("base64")],
       };
     }
-    if (protocolID === "openrouter-images") {
+    if (["openrouter-chat-images", "openrouter-images", "pi-image"].includes(protocolID)) {
       return {
         kind: "http-json",
-        status: 200,
+        status: protocolID === "pi-image" ? 400 : 200,
         headers: { "content-type": "application/json" },
         body: { error: { code: "fixture_error", message: "fixture provider error" } },
       };

@@ -19,7 +19,7 @@ struct OpenRouterImagesAdapterTests {
       chunks: [Data(response.prefix(51)), Data(response.dropFirst(51))]
     )
     var events: [ProviderEvent] = []
-    for try await event in OpenRouterImagesAdapter().stream(
+    for try await event in ProviderImagesAdapter(protocolID: "openrouter-chat-images").stream(
       openRouterImageRequest(),
       context: openRouterImageContext(),
       transport: transport
@@ -44,7 +44,7 @@ struct OpenRouterImagesAdapterTests {
           ProviderUsage(
             inputTokens: 7,
             outputTokens: 4,
-            reasoningTokens: nil,
+            reasoningTokens: 0,
             cachedInputTokens: 2,
             cacheWriteTokens: 1,
             totalTokens: 14,
@@ -78,7 +78,7 @@ struct OpenRouterImagesAdapterTests {
     )
     #expect(body.array("modalities") == [.string("image"), .string("text")])
     #expect(body.bool("stream") == false)
-    #expect(body.object("provider")?.array("order") == [.string("google")])
+    #expect(body["provider"] == nil)
     let content = body.array("messages")?.first?.objectValue?.array("content")
     #expect(content?.count == 2)
     #expect(
@@ -88,18 +88,9 @@ struct OpenRouterImagesAdapterTests {
   }
 
   @Test
-  func rejectsConversationShapeReservedOverridesAndMalformedImageBytes() async {
-    let adapter = OpenRouterImagesAdapter()
+  func rejectsUnsupportedConversationAndMalformedImageBytes() async {
+    let adapter = ProviderImagesAdapter(protocolID: "openrouter-chat-images")
     var request = openRouterImageRequest(messages: [.system("not an image input")])
-    await expectOpenRouterImageFailure(
-      adapter,
-      request: request,
-      context: openRouterImageContext(),
-      transport: OpenRouterImageFixtureTransport(chunks: []),
-      code: .invalidRequest
-    )
-
-    request = openRouterImageRequest(providerOptions: ["model": .string("override")])
     await expectOpenRouterImageFailure(
       adapter,
       request: request,
@@ -129,7 +120,7 @@ struct OpenRouterImagesAdapterTests {
         .utf8
     )
     let transport = OpenRouterImageFixtureTransport(chunks: [response])
-    for try await _ in OpenRouterImagesAdapter().stream(
+    for try await _ in ProviderImagesAdapter(protocolID: "openrouter-chat-images").stream(
       openRouterImageRequest(),
       context: openRouterImageContext(output: ["image"]),
       transport: transport
@@ -142,6 +133,22 @@ struct OpenRouterImagesAdapterTests {
       operation: "fixture"
     )
     #expect(body.array("modalities") == [.string("image")])
+  }
+
+  @Test
+  func unknownImageOptionsDoNotOverrideModel() async throws {
+    let transport = OpenRouterImageFixtureTransport(chunks: [
+      Data(
+        #"{"choices":[{"message":{"images":[]}}]}"#.utf8)
+    ])
+    for try await _ in ProviderImagesAdapter(protocolID: "openrouter-chat-images").stream(
+      openRouterImageRequest(providerOptions: ["model": .string("override")]),
+      context: openRouterImageContext(), transport: transport)
+    {}
+    let sent = try #require(await transport.request())
+    let body = try decodeJSONObject(
+      try #require(sent.httpBody), providerID: "fixture", operation: "fixture")
+    #expect(body.string("model") == "google/gemini-image")
   }
 }
 
@@ -200,7 +207,7 @@ private func openRouterImageContext(
     id: "google/gemini-image",
     providerID: "openrouter",
     name: "Gemini Image",
-    protocolID: "openrouter-images",
+    protocolID: "openrouter-chat-images",
     capabilities: ProviderCapabilities(
       textInput: true,
       imageInput: true,
@@ -235,7 +242,7 @@ private func openRouterImageContext(
 }
 
 private func expectOpenRouterImageFailure(
-  _ adapter: OpenRouterImagesAdapter,
+  _ adapter: ProviderImagesAdapter,
   request: ProviderRequest,
   context: WireProtocolContext,
   transport: OpenRouterImageFixtureTransport,

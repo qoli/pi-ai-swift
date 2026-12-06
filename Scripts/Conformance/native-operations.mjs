@@ -15,10 +15,10 @@ export function recordNative(operation, protocol, failure, unrepresentedCapabili
   }) + "\n");
 }
 
-export function invokeNative(input) {
+export function invokeNative(input, parseFrame = JSON.parse) {
   const result = spawnSync(process.env.PI_CONFORMANCE_PROBE, [], {
     input: JSON.stringify(input), encoding: "utf8", maxBuffer: Infinity,
   });
   if (result.status !== 0) throw new Error(`Swift conformance probe failed: ${result.stderr}`);
-  return JSON.parse(result.stdout);
+  return parseFrame(result.stdout);
 }

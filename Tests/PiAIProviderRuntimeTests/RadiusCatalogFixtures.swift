@@ -28,7 +28,11 @@ enum RadiusCatalogFixtures {
   }
 
   private static func project(_ runtime: BuiltinProviderRuntime) async throws -> [JSONValue] {
-    let models = try await runtime.catalog().providers.first { $0.id == "radius" }!.models
+    let provider = try await runtime.catalog().providers.first { $0.id == "radius" }!
+    let models = provider.models.filter {
+      !ProviderClassifierAdapter.protocolIDs.contains($0.protocolID)
+        && !ProviderImagesAdapter.protocolIDs.contains($0.protocolID)
+    }
     return models.sorted { $0.id < $1.id }.map { model in
       var value: [String: JSONValue] = [
         "id": .string(model.id), "provider": .string(model.providerID),

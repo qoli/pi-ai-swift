@@ -61,7 +61,7 @@ struct CandidateModelStoreTests {
       for object in expected {
         let image =
           object.string("type") == "image"
-          || (object.string("type") == nil && object.string("api") == "openrouter-images")
+          || (object.string("type") == nil && object.string("api") == "openrouter-chat-images")
         let record = try #require(
           records.first {
             $0.model.id == object.string("id") && $0.model.capabilities.imageGeneration == image

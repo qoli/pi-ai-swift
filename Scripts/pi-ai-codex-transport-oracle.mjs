@@ -31,16 +31,22 @@ for (const spec of fixture.cases) {
     return new Response(`data: ${JSON.stringify(terminal)}\n\n`, { status: 200 });
   };
   globalThis.WebSocket = class extends EventTarget {
-    constructor(_url, options) { super(); this.headers = selected(options.headers); queueMicrotask(() => this.dispatchEvent(new Event("open"))); }
+    static OPEN = 1;
+    readyState = 0;
+    constructor(_url, options) { super(); this.headers = selected(options.headers); queueMicrotask(() => { this.readyState = 1; this.dispatchEvent(new Event("open")); }); }
     send(text) {
-      requests.push({ transport: "websocket", headers: this.headers, type: JSON.parse(text).type });
+      const body = JSON.parse(text);
+      requests.push({ transport: "websocket", headers: this.headers, type: body.type,
+        ...(spec.outputLimits ? {previousResponseID:body.previous_response_id ?? null,
+          maximumOutputTokens:body.max_output_tokens, input:body.input} : {}) });
       queueMicrotask(() => this.dispatchEvent(Object.assign(new Event("message"), { data: JSON.stringify(terminal) })));
     }
-    close() {}
+    close() { this.readyState = 3; }
   };
-  const result = await stream({ ...model, compat: spec.compat }, normalizeContext({ messages: spec.messages ?? [] }), {
+  let result;
+  for (const maximum of spec.outputLimits ?? [undefined]) result = await stream({ ...model, compat: spec.compat }, normalizeContext({ messages: spec.messages ?? [] }), {
     apiKey: token, sessionId: "fixture", transport: spec.transport, headers: spec.headers,
-    maxRetries: spec.maxRetries, onPayload: body => { Object.assign(body, spec.payload); },
+    maxRetries: spec.maxRetries, maxTokens: maximum, onPayload: body => { Object.assign(body, spec.payload); },
   }).result();
   cases.push({ id: spec.id, requests, stopReason: result.stopReason, ...(result.errorMessage ? { errorMessage: result.errorMessage } : {}) });
   closeOpenAICodexWebSocketSessions();

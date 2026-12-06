@@ -11,7 +11,8 @@ enum CodexTransportFixtures {
     -> JSONValue
   {
     let transport = CodexFixtureTransport(
-      captureInstructions: spec.bool("captureInstructions") ?? false, toolStart: rejectToolCallback)
+      captureInstructions: spec.bool("captureInstructions") ?? false, toolStart: rejectToolCallback,
+      captureContinuation: spec["outputLimits"] != nil)
     let sessions = CodexWebSocketSessions()
     let model = ProviderModel(
       id: "gpt-5.1-codex", providerID: "openai-codex", name: "Codex",
@@ -66,21 +67,24 @@ enum CodexTransportFixtures {
       return raw.string("role") == "system"
         ? .system(raw.string("content") ?? "") : .user([.text(raw.string("content") ?? "")])
     }
-    let request = ProviderRequest(
-      id: "fixture", providerID: model.providerID, modelID: model.id, messages: messages, tools: [],
-      options: .init(
-        maximumOutputTokens: nil, temperature: nil, reasoningEffort: nil,
-        responseSchema: nil, providerOptions: [:], sessionID: "fixture"),
-      connectionOptions: .init(
-        headers: spec.object("headers")?.mapValues(\.stringValue),
-        transport: spec.string("transport").flatMap(
-          ProviderConnectionOptions.Transport.init(rawValue:)),
-        maximumRetries: spec.int("maxRetries")))
     var result: [String: JSONValue] = [
       "id": .string(spec.string("id")!), "stopReason": .string("stop"),
     ]
     do {
-      for try await _ in runtime.stream(request) {}
+      for maximum in spec.array("outputLimits") ?? [.null] {
+        let request = ProviderRequest(
+          id: "fixture", providerID: model.providerID, modelID: model.id, messages: messages,
+          tools: [],
+          options: .init(
+            maximumOutputTokens: maximum.integerValue, temperature: nil, reasoningEffort: nil,
+            responseSchema: nil, providerOptions: [:], sessionID: "fixture"),
+          connectionOptions: .init(
+            headers: spec.object("headers")?.mapValues(\.stringValue),
+            transport: spec.string("transport").flatMap(
+              ProviderConnectionOptions.Transport.init(rawValue:)),
+            maximumRetries: spec.int("maxRetries")))
+        for try await _ in runtime.stream(request) {}
+      }
     } catch let error as ProviderRuntimeFailure {
       result["stopReason"] = .string("error")
       result["errorMessage"] = .string(error.message)
@@ -98,10 +102,12 @@ private actor CodexFixtureTransport: ProviderHTTPStreamingTransport, ProviderWeb
   var requests: [JSONValue] = []
   let captureInstructions: Bool
   let toolStart: Bool
+  let captureContinuation: Bool
 
-  init(captureInstructions: Bool, toolStart: Bool) {
+  init(captureInstructions: Bool, toolStart: Bool, captureContinuation: Bool) {
     self.captureInstructions = captureInstructions
     self.toolStart = toolStart
+    self.captureContinuation = captureContinuation
   }
 
   func stream(_ request: URLRequest) async throws -> ProviderHTTPStreamingResponse {
@@ -134,6 +140,11 @@ private actor CodexFixtureTransport: ProviderHTTPStreamingTransport, ProviderWeb
       "transport": .string("websocket"), "headers": .object(headers),
     ]
     request["type"] = body["type"]
+    if captureContinuation {
+      request["previousResponseID"] = body["previous_response_id"] ?? .null
+      request["maximumOutputTokens"] = body["max_output_tokens"]
+      request["input"] = body["input"]
+    }
     requests.append(.object(request))
   }
 

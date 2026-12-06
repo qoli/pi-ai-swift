@@ -9,7 +9,7 @@ struct ProviderIdentityHost: Sendable, Equatable, Codable {
 }
 
 enum ProviderClientIdentity {
-  static let upstreamVersion = "1.6.1"
+  static let upstreamVersion = "1.8.0"
 
   static func merge(_ sources: [[String: JSONValue]?]) -> [String: JSONValue]? {
     var result: [String: JSONValue]?

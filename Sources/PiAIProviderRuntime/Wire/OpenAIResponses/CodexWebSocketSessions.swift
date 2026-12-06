@@ -106,9 +106,11 @@ actor CodexWebSocketSessions {
   ) -> [String: JSONValue] {
     var next = body
     if cachedContext, let key = lease.key, let continuation = entries[key]?.continuation {
-      let rest = body.filter { !["input", "previous_response_id"].contains($0.key) }
+      let rest = body.filter {
+        !["input", "previous_response_id", "max_output_tokens"].contains($0.key)
+      }
       let previous = continuation.body.filter {
-        !["input", "previous_response_id"].contains($0.key)
+        !["input", "previous_response_id", "max_output_tokens"].contains($0.key)
       }
       let input = body.array("input") ?? []
       let baseline = (continuation.body.array("input") ?? []) + continuation.responseItems

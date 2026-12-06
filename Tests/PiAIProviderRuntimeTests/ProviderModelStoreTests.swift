@@ -260,7 +260,7 @@ private actor RefreshStartMarker {
   func didStart() -> Bool { started }
 }
 
-private let pinnedRevision = "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe"
+private let pinnedRevision = "867444aa64f64a5dd69efe74a620530fa5fd37ea"
 
 private func fixtureBundle(
   schemaVersion: Int = 1,

@@ -72,13 +72,7 @@ struct OpenAICompletionsAdapterTests {
         switch format {
         case "openai": #expect(body.string("reasoning_effort") == wire)
         case "openrouter": #expect(body.object("reasoning")?.string("effort") == wire)
-        case "ant-ling":
-          if enabled {
-            #expect(body.object("reasoning")?.string("effort") == wire)
-          } else {
-            #expect(body["reasoning"] == nil)
-          }
-        case "deepseek", "zai":
+        case "deepseek", "ant-ling", "zai":
           #expect(body.object("thinking")?.string("type") == (enabled ? "enabled" : "disabled"))
         case "qwen": #expect(body.bool("enable_thinking") == enabled)
         case "qwen-chat-template":

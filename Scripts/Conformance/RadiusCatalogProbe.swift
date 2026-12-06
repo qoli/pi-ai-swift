@@ -26,8 +26,9 @@ enum RadiusCatalogConformanceProbe {
       let data = try JSONEncoder().encode(
         JSONValue.object([
           "baseUrl": .string(baseURL),
-          "models": .array(models.filter { $0.objectValue?.string("type") != "classifier" }),
-          "classifiers": .array(models.filter { $0.objectValue?.string("type") == "classifier" }),
+          "models": .array(models.filter { ($0.objectValue?.string("type") ?? "chat") == "chat" }),
+          "decision": .array(models.filter { $0.objectValue?.string("type") == "classifier" }),
+          "images": .array(models.filter { $0.objectValue?.string("type") == "image" }),
         ]))
       let store = try ProviderModelStore(
         expectedRevision: revision, radiusGateway: gateway, persistenceURL: persistence)
@@ -56,7 +57,7 @@ enum RadiusCatalogConformanceProbe {
       return .object(value)
     }
     var result: [String: JSONValue] = [
-      "models": .array(models.filter { $0.objectValue?.string("type") != "classifier" }),
+      "models": .array(models.filter { ($0.objectValue?.string("type") ?? "chat") == "chat" }),
       "allModels": .array(models),
     ]
     if FileManager.default.fileExists(atPath: persistence.path) {

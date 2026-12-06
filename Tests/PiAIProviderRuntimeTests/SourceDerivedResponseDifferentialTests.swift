@@ -52,12 +52,12 @@ struct SourceDerivedResponseDifferentialTests {
       #expect(snapshot.providerID == start.providerID)
       #expect(snapshot.modelID == start.modelID)
       let terminal = canonicalResponseSnapshot(
-        snapshot, images: protocolCase.protocolID == "openrouter-images")
+        snapshot, images: ProviderImagesAdapter.protocolIDs.contains(protocolCase.protocolID))
       if terminal != expected.terminalReplay {
         let difference = firstRequestDifference(terminal, expected.terminalReplay)
         Issue.record("\(identityCase.caseID) terminal: \(difference)")
       }
-      if protocolCase.protocolID != "openrouter-images" {
+      if !ProviderImagesAdapter.protocolIDs.contains(protocolCase.protocolID) {
         let replay = try snapshot.replayAssistantMessage()
         #expect(replay.source.modelID == input.request.modelID)
         #expect(replay.responseModelID == snapshot.responseModelID)
@@ -125,7 +125,8 @@ struct SourceDerivedResponseDifferentialTests {
         #expect(snapshot.finishReason == reason)
       }
       #expect(
-        canonicalResponseSnapshot(snapshot, images: protocolCase.protocolID == "openrouter-images")
+        canonicalResponseSnapshot(
+          snapshot, images: ProviderImagesAdapter.protocolIDs.contains(protocolCase.protocolID))
           == expected.terminalReplay,
         "source-derived terminal replay drift for \(protocolCase.protocolID)"
       )
@@ -210,7 +211,7 @@ private func responseInput(
   _ protocolCase: ResponseProtocolCase,
   costMetadata: JSONValue? = nil
 ) -> (request: ProviderRequest, context: WireProtocolContext) {
-  let isImage = protocolCase.protocolID == "openrouter-images"
+  let isImage = ProviderImagesAdapter.protocolIDs.contains(protocolCase.protocolID)
   let model = ProviderModel(
     id: protocolCase.modelID,
     providerID: protocolCase.providerID,
@@ -340,7 +341,6 @@ private func canonicalResponseEvent(_ event: ProviderEvent) -> JSONValue? {
   case .asset(let asset):
     return .object([
       "type": .string("asset"),
-      "id": .string(asset.id),
       "kind": .string(asset.kind.rawValue),
       "mimeType": .string(asset.mimeType),
       "dataBase64": .string(asset.data.base64EncodedString()),

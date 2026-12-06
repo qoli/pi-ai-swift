@@ -34,13 +34,13 @@ enum OpenAICompletionsCompatibility {
       baseURL.contains("chutes.ai") || isDeepSeek || isMoonshot
       || isCloudflareGateway || isTogether || isNvidia || isAntLing || isZai
     let thinkingFormat =
-      isDeepSeek
+      isDeepSeek || isAntLing
       ? "deepseek"
       : isZai
         ? "zai"
         : isTogether
           ? "together"
-          : isAntLing ? "ant-ling" : isOpenRouter ? "openrouter" : "openai"
+          : isOpenRouter ? "openrouter" : "openai"
     var result: [String: JSONValue] = [
       "supportsStore": .bool(!isNonStandard),
       "supportsReasoningEffort": .bool(
@@ -76,6 +76,9 @@ enum OpenAICompletionsCompatibility {
     for (key, value) in context.modelConfiguration.metadata.object("compat") ?? [:]
     where value != .null || key == "vllmPriority" {
       result[key] = value
+    }
+    if result.string("thinkingFormat") == "ant-ling" {
+      result["thinkingFormat"] = .string("deepseek")
     }
     return result
   }

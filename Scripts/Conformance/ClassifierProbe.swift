@@ -168,6 +168,10 @@ enum ClassifierConformanceProbe {
         "totalTokens": .number(usage.totalTokens ?? usage.inputTokens + usage.outputTokens),
         "cost": .object(cost),
       ])
+      var fields = output["usage"]!.objectValue!
+      fields["reasoning"] = usage.reasoningTokens.map(JSONValue.number)
+      fields["imageOutput"] = usage.imageOutputTokens.map(JSONValue.number)
+      output["usage"] = .object(fields)
     }
     try ProbeChannel().write("classifierFinished", output)
   }

@@ -471,9 +471,9 @@
       "strict": true
     }
   ],
-  "revision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
+  "revision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
   "sourcePath": "packages/ai/src/api/openai-completions.ts",
-  "sourceSHA256": "c5c10b87532165123d57403e29550448b913bd6df1aa3b0fc0fa5938f8f280a4",
+  "sourceSHA256": "f0287a6d867106cb28b674c17379ede1e0956b235da6c5f570ed1a1b496d8091",
   "thinkingDefaults": [
     {
       "expected": {},
@@ -1360,7 +1360,11 @@
       }
     },
     {
-      "expected": {},
+      "expected": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
       "metadata": {
         "compat": {
           "chatTemplateArgs": {
@@ -1413,7 +1417,9 @@
     },
     {
       "expected": {
-        "reasoning_effort": "none"
+        "thinking": {
+          "type": "disabled"
+        }
       },
       "metadata": {
         "compat": {

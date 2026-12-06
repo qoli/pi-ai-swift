@@ -80,7 +80,7 @@ struct GoogleSourceDerivedRequestTests {
     let request = ProviderRequest(
       id: "vertex-api-key",
       providerID: "google-vertex",
-      modelID: "gemini-2.5-flash",
+      modelID: "gemini-3-flash-preview",
       messages: [.user([.text("hello")])],
       tools: [],
       options: ProviderGenerationOptions(

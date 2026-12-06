@@ -1,0 +1,99 @@
+{
+  "revision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
+  "version": "1.8.0",
+  "baseRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
+  "baseManifestSHA256": "6275c30108da119814677840592ae3d5757127af2b3591ca1bda8e988db09f30",
+  "baseScopeAuditSHA256": "6d765b7e0206f57d471c49a302523e10ae6dc97062207edaaed2330ae2b0278e",
+  "addSuites": [
+    "openai-completions-reasoning-opaque.test.ts",
+    "openai-completions-reasoning.test.ts",
+    "openrouter-chat-images.test.ts",
+    "pi-image.test.ts"
+  ],
+  "removeExcludedSuites": [],
+  "excludedSuites": {},
+  "scopeRuleReplacements": {},
+  "scopeSourceHashes": {
+    "packages/ai/catalog/generate.ts": "216abe76de82ca57c3e4b425d088c0cca8eafd28ebaa2a33bc8bba825d617cd5",
+    "packages/ai/catalog/providers/fireworks.ts": "d0fe6c4a9ccef7bdc13df8e62d746fd38750ed364ba610ca22faa52f9918c889",
+    "packages/ai/catalog/sources/models-dev.ts": "46ba5b32221d727a27e37f40aaccee61be366f1c829ba79d064a9ba58fb82666",
+    "packages/ai/catalog/sources/openrouter.ts": "458dbe076aad2b73da0e6808e233336d7364da366dadbd001978eaf86ae8ff2b",
+    "packages/ai/package.json": "135df2ea836bf1727215f5dba13f2095129f58c2e38b687c51b9f9aa314924e8",
+    "packages/ai/src/api/lazy.ts": "c96f02c439e513b3b855535578148c167c75008ea406f6da19e2d2671d0c8195",
+    "packages/ai/src/models.ts": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55",
+    "packages/ai/src/oauth.ts": "1250a2a276dc310849e64a0fd306a896d42e47ad0fc8d9394279eaee4e11cdff",
+    "packages/ai/src/types.ts": "c9622b3c594eb1363b6ac73cf45efb13e6b1ac44ac13cd9cc8a53f57261e2fe8",
+    "packages/ai/src/utils/model-operations.ts": "d8a7bb663ad3b97253f03b424c6d9e821ed066c8c0449aa00e1f06b75f41115b",
+    "packages/ai/src/utils/overflow.ts": "9fe33ab02f5690879c9a521ccf79487fb8e9d8ec2aa18cc6c7a41342eedc9975",
+    "packages/ai/src/utils/transcript.ts": "1a99597907e03b3716de601e3beff5b97698f8b1d5ba67f71f37eeea57b92218",
+    "packages/ai/src/utils/version.ts": "e68c23386397a170c69a5d2b1cb1342ccd27c6cd839fb805d1c33c8216966ba0",
+    "packages/ai/test/classifier-models.test.ts": "45218d5ae2eb2d6b639f489a81f0c55e2128ddfffa88959528102a79a17fb650",
+    "packages/ai/test/fireworks-model-generation.test.ts": "009bab2e1548ad5d2882ddfabb430c034141c823cc6581faa9d16fdd4af3a4d1",
+    "packages/ai/test/identity.test.ts": "cf6766b2cb95e805cff3c4fd12afc99eb588a6cce6fa9b8472ded0f06def3293",
+    "packages/ai/test/images-models.test.ts": "9ea7e184f1b6b4a8113359869401a7c36829167bc7d8cc008988da75e9a8e781",
+    "packages/ai/test/model-types.test.ts": "cc934baaea086f058fdba2cc7cccaf57045092843cfec8fba6eea0b5fa5aa3ee",
+    "packages/ai/test/models-runtime.test.ts": "3cb8942731f423c9877b109cf2795622474cf4fd4956534dfe4afae268f785cc",
+    "packages/ai/test/oauth-auth.test.ts": "cf48a806cd38f76c5cb3a38921672acc8d665fab57d6beb7111ca51e4bc43991",
+    "packages/ai/test/openrouter-reasoning-options.test.ts": "75358f2a0014328d3818bad2fa429c32aeddc60ce41a4e236d5a7ecf3902bc2f",
+    "packages/ai/test/overflow.test.ts": "e5c5b91246482defd8bd790a472242f7dc0457c16b5da113e0ac777a3e5dc26f",
+    "packages/ai/test/pi-messages.test.ts": "32b5010505812ed8d27fb33319d322d14f720b81de4c384eb98b170047f29125",
+    "packages/ai/test/providers.test.ts": "43bcf80f0542955f980274d83f3d25b5ea6d6f9d6a316347b8a20e8e7d841679",
+    "packages/ai/test/transcript-tool-changes.test.ts": "95e287e77f81bcbd4fb48cc9d18fc7ff48769221d0e40589a994a97cdd84a24c"
+  },
+  "catalogSHA256": "336f6a8e9c74fa4f6e302da4d9c221ee2acd88242304a76f4e1c3daaf3d42b05",
+  "publishedPackage": {
+    "tarball": "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.8.0.tgz",
+    "integrity": "sha512-piJgd8RcoF4AmGB2wHXdefCa7ERua9bgnTZTTJNaEfgiTt8Q3mAcvVWSavEk43/S9WG58lK8O36RTJty6EFUDw=="
+  },
+  "repository": "https://github.com/earendil-works/pi.git",
+  "scopeCaseAdditions": [
+    {
+      "upstreamTest": "packages/ai/test/radius-provider.test.ts",
+      "name": "Radius catalog generation > succeeds with empty image and classifier lists when /v1/config omits them",
+      "occurrence": 0,
+      "testSHA256": "d9fcfe123af9c0d27d5e69e4c1508d66b773b45b3219552bbe91d87fb7a5a315",
+      "rule": "catalog-publication",
+      "references": [
+        {
+          "path": "packages/ai/catalog/sources/index.ts",
+          "symbol": "fetchRadiusCatalog",
+          "sha256": "dd9d1b4e82ce006b3efaa8ae3e459156a06e9f305411567e9cd069faf1eb02f8"
+        },
+        {
+          "path": "packages/ai/catalog/generate.ts",
+          "symbol": "buildCatalog",
+          "sha256": "216abe76de82ca57c3e4b425d088c0cca8eafd28ebaa2a33bc8bba825d617cd5"
+        },
+        {
+          "path": "packages/ai/catalog/providers/radius.ts",
+          "symbol": "defineProvider",
+          "sha256": "36b61ae938afb18e516a11b1e9c52ce3000add2a8b178e04393f27e784232bbd"
+        }
+      ]
+    },
+    {
+      "upstreamTest": "packages/ai/test/radius-provider.test.ts",
+      "name": "Radius catalog generation > includes decision and image models when /v1/config returns them",
+      "occurrence": 0,
+      "testSHA256": "d9fcfe123af9c0d27d5e69e4c1508d66b773b45b3219552bbe91d87fb7a5a315",
+      "rule": "catalog-publication",
+      "references": [
+        {
+          "path": "packages/ai/catalog/sources/index.ts",
+          "symbol": "fetchRadiusCatalog",
+          "sha256": "dd9d1b4e82ce006b3efaa8ae3e459156a06e9f305411567e9cd069faf1eb02f8"
+        },
+        {
+          "path": "packages/ai/catalog/generate.ts",
+          "symbol": "buildCatalog",
+          "sha256": "216abe76de82ca57c3e4b425d088c0cca8eafd28ebaa2a33bc8bba825d617cd5"
+        },
+        {
+          "path": "packages/ai/catalog/providers/radius.ts",
+          "symbol": "defineProvider",
+          "sha256": "36b61ae938afb18e516a11b1e9c52ce3000add2a8b178e04393f27e784232bbd"
+        }
+      ]
+    }
+  ]
+}

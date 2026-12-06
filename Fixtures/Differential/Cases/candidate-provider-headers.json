@@ -1,9 +1,47 @@
 {
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
   "cases": [
-    {"id":"cross-scope", "sources":[{"X-Scope":"provider","X-Keep":"keep"},{"x-scope":"model"}]},
-    {"id":"delete", "sources":[{"X-Scope":"provider","X-Keep":"keep"},{"x-scope":null}]},
-    {"id":"same-source-forward", "sources":[{"X-Scope":"first","x-scope":"second"}]},
-    {"id":"same-source-reverse", "sources":[{"x-scope":"second","X-Scope":"first"}]}
+    {
+      "id": "cross-scope",
+      "sources": [
+        {
+          "X-Scope": "provider",
+          "X-Keep": "keep"
+        },
+        {
+          "x-scope": "model"
+        }
+      ]
+    },
+    {
+      "id": "delete",
+      "sources": [
+        {
+          "X-Scope": "provider",
+          "X-Keep": "keep"
+        },
+        {
+          "x-scope": null
+        }
+      ]
+    },
+    {
+      "id": "same-source-forward",
+      "sources": [
+        {
+          "X-Scope": "first",
+          "x-scope": "second"
+        }
+      ]
+    },
+    {
+      "id": "same-source-reverse",
+      "sources": [
+        {
+          "x-scope": "second",
+          "X-Scope": "first"
+        }
+      ]
+    }
   ]
 }

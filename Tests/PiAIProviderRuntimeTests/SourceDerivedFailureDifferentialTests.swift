@@ -46,7 +46,7 @@ struct SourceDerivedFailureDifferentialTests {
         if source.outcome == "notApplicable" {
           #expect(
             failureCase.expectedCategory == "missingTerminal"
-              && protocolCase.protocolID == "openrouter-images"
+              && ProviderImagesAdapter.protocolIDs.contains(protocolCase.protocolID)
           )
           continue
         }
@@ -174,7 +174,7 @@ private struct FailureReplayTransport: ProviderHTTPStreamingTransport {
 private func failureInput(
   _ protocolCase: FailureProtocolCase
 ) -> (request: ProviderRequest, context: WireProtocolContext) {
-  let isImage = protocolCase.protocolID == "openrouter-images"
+  let isImage = ProviderImagesAdapter.protocolIDs.contains(protocolCase.protocolID)
   let model = ProviderModel(
     id: protocolCase.modelID,
     providerID: protocolCase.providerID,

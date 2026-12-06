@@ -123,14 +123,14 @@ function fixtureInput(model, context, options, responses, credential, requestSou
 }
 
 function hasNativeWireObserver(model) {
-  return ["openai-completions", "anthropic-messages", "openai-responses", "azure-openai-responses", "openai-codex-responses", "mistral-conversations", "google-generative-ai", "google-vertex", "bedrock-converse-stream", "pi-messages"].includes(model.api);
+  return ["openai-completions", "anthropic-messages", "openai-responses", "azure-openai-responses", "openai-codex-responses", "mistral-conversations", "google-generative-ai", "google-vertex", "bedrock-converse-stream", "pi-messages", "openrouter-chat-images", "openrouter-images", "pi-image"].includes(model.api);
 }
 
 function capabilities(options, model) {
   return [
     ...(options.onProviderStreamEvent && !hasNativeWireObserver(model) ? ["raw-provider-stream-event-hook"] : []),
     ...(options.onResponse && !hasNativeWireObserver(model) ? ["raw-response-hook"] : []),
-    ...(options.timeoutMs !== undefined && !["mistral-conversations", "openai-codex-responses"].includes(model.api) ? ["request-timeout-option"] : []),
+    ...(options.timeoutMs !== undefined && !["mistral-conversations", "openai-codex-responses", "openrouter-chat-images", "openrouter-images", "pi-image"].includes(model.api) ? ["request-timeout-option"] : []),
   ];
 }
 
@@ -246,7 +246,7 @@ export function stream(model, context, options = {}, requestSource = "api", gene
 }
 
 export async function generateImages(model, context, options = {}) {
-  const partial = { content: [], stopReason: "pending", timestamp: Date.now() };
+  const partial = { api: model.api, provider: model.provider, model: model.id, content: [], stopReason: "pending", timestamp: Date.now() };
   try {
     await nativeStream(model, normalizeContext({ messages: [{ role: "user", content: context.input, timestamp: 0 }] }),
       options, event => emit(event, partial, { push() {} }), "api", "raw");
@@ -544,7 +544,7 @@ async function mockResponse(model, request, body, options, connection) {
       headers: connection.rawResponse?.headers ??
         (response.$metadata.requestId ? { "x-amzn-requestid": response.$metadata.requestId } : {}) };
   }
-  if (options.fetch || ["localhost", "127.0.0.1", "[::1]"].includes(new URL(request.url).hostname) || ["mistral-conversations", "pi-messages", "openai-codex-responses"].includes(model.api)) {
+  if (options.fetch || ["localhost", "127.0.0.1", "[::1]"].includes(new URL(request.url).hostname) || ["mistral-conversations", "pi-messages", "openai-codex-responses", "openrouter-chat-images", "openrouter-images", "pi-image"].includes(model.api)) {
     const response = await (options.fetch ?? globalThis.fetch)(request.url, {
       method: "POST", headers: model.api === "openai-codex-responses" ? new Headers(request.headers) : request.headers,
       body: request.rawBody ? new Uint8Array(Buffer.from(request.rawBody, "base64")) : JSON.stringify(body), signal: options.signal,
@@ -792,6 +792,7 @@ function usage(raw) {
     input: raw.inputTokens ?? 0, output: raw.outputTokens ?? 0,
     cacheRead: raw.cachedInputTokens ?? 0, cacheWrite: raw.cacheWriteTokens ?? 0,
     ...(raw.providerMetadata?.cacheWrite1h !== undefined ? { cacheWrite1h: raw.providerMetadata.cacheWrite1h } : {}),
+    ...(raw.providerMetadata?.imageOutput !== undefined ? { imageOutput: raw.providerMetadata.imageOutput } : {}),
     ...(raw.reasoningTokens !== undefined ? { reasoning: raw.reasoningTokens } : {}),
     totalTokens: raw.totalTokens ?? (raw.inputTokens ?? 0) + (raw.outputTokens ?? 0),
     cost: raw.cost ?? { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },

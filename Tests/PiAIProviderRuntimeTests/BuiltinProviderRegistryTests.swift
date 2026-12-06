@@ -26,9 +26,9 @@ struct BuiltinProviderRegistryTests {
   @Test
   func bundledCatalogPreservesPinnedProviderAndModelInventory() throws {
     let registry = try BuiltinProviderRegistry.load()
-    #expect(registry.upstreamRevision == "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe")
+    #expect(registry.upstreamRevision == "867444aa64f64a5dd69efe74a620530fa5fd37ea")
     #expect(registry.providers.count == 43)
-    #expect(registry.providers.flatMap(\.models).count == 1_845)
+    #expect(registry.providers.flatMap(\.models).count == 1_839)
 
     let kimi = try #require(
       registry.providers.first { $0.id == "kimi-coding" }
@@ -47,8 +47,8 @@ struct BuiltinProviderRegistryTests {
     #expect(fable.promptCache?.longLifetimeSeconds == 3_600)
 
     let radius = try #require(registry.providers.first { $0.id == "radius" })
-    #expect(radius.models.count == 39)
-    #expect(Set(radius.models.map(\.protocolID)) == ["pi-messages"])
+    #expect(radius.models.count == 54)
+    #expect(Set(radius.models.map(\.protocolID)) == ["pi-messages", "pi-decision", "pi-image"])
 
     let meta = try #require(registry.providers.first { $0.id == "meta" })
     #expect(meta.authorizationMethodIDs == ["apiKey", "oauth"])
@@ -58,8 +58,8 @@ struct BuiltinProviderRegistryTests {
     let openRouter = try #require(
       registry.providers.first { $0.id == "openrouter" }
     )
-    #expect(openRouter.models.count == 525)
-    #expect(openRouter.modelConfigurations.count == 530)
+    #expect(openRouter.models.count == 523)
+    #expect(openRouter.modelConfigurations.count == 528)
     let overlapping = try #require(
       openRouter.models.first { $0.id == "google/gemini-3-pro-image" }
     )
@@ -72,7 +72,7 @@ struct BuiltinProviderRegistryTests {
     #expect(
       openRouter.modelConfigurations[
         ProviderModelRoute(modelID: overlapping.id, outputModality: .image)
-      ]?.protocolID == "openrouter-images"
+      ]?.protocolID == "openrouter-chat-images"
     )
   }
 
@@ -146,10 +146,11 @@ struct BuiltinProviderRegistryTests {
       "openai-codex-responses",
       "openai-completions",
       "openai-responses",
-      "openrouter-images",
+      "openrouter-chat-images",
+      "openrouter-images", "pi-image",
       "pi-messages",
       "typesafe-system-one", "cloudflare-workers-ai-system-one", "openai-decisions",
-      "llama-cpp-classify",
+      "llama-cpp-classify", "pi-decision",
     ]
     for provider in registry.providers {
       #expect(

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "caseID": "response-anthropic-bedrock-pi-v1",
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
   "scenarios": [
     {
       "caseID": "anthropic-raw-error",
@@ -346,7 +346,7 @@
         "status": 400,
         "headers": {
           "content-type": "application/json",
-          "x-amzn-requestid": "\u0085fixture-id\u0085"
+          "x-amzn-requestid": "fixture-id"
         },
         "chunksBase64": [
           "eyJfX3R5cGUiOiAiY29tLmFtYXpvbmF3cy5iZWRyb2NrI1ZhbGlkYXRpb25FeGNlcHRpb24iLCAibWVzc2FnZSI6ICJpbnZhbGlkIGZpeHR1cmUifQ=="
@@ -365,7 +365,7 @@
         ],
         "headers": {
           "content-type": "application/vnd.amazon.eventstream",
-          "x-amzn-requestid": "\u0085fixture-id\u0085"
+          "x-amzn-requestid": "fixture-id"
         },
         "kind": "aws-eventstream",
         "status": 200

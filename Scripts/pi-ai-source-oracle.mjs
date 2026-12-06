@@ -29,7 +29,7 @@ process.stdout.write(`${JSON.stringify({
 }, null, 2)}\n`);
 
 async function captureProtocol(protocol) {
-  if (protocol.protocolID === "openrouter-images") {
+  if (["openrouter-chat-images", "openrouter-images", "pi-image"].includes(protocol.protocolID)) {
     return captureImages(protocol);
   }
 
@@ -91,7 +91,7 @@ async function captureProtocol(protocol) {
 }
 
 async function captureImages(protocol) {
-  const modulePath = path.join(apiRoot, "openrouter-images.ts");
+  const modulePath = path.join(apiRoot, `${protocol.protocolID}.ts`);
   const implementation = await import(pathToFileURL(modulePath).href);
   let payload;
   const model = {
@@ -109,18 +109,19 @@ async function captureImages(protocol) {
     { input: [{ type: "text", text: fixture.userText }] },
     {
       apiKey: "fixture-key",
+      sessionId: fixture.options.sessionID,
       maxRetries: 0,
       onPayload(value) {
         payload = value;
         throw new OracleCaptureComplete();
       },
       fetch() {
-        throw new Error("unexpected network request: openrouter-images");
+        throw new Error("unexpected network request: openrouter-chat-images");
       },
     },
   );
   if (payload === undefined) {
-    throw new Error(`openrouter-images did not expose a request payload: ${result.errorMessage ?? "unknown"}`);
+    throw new Error(`openrouter-chat-images did not expose a request payload: ${result.errorMessage ?? "unknown"}`);
   }
   return { requestBody: canonicalize(payload) };
 }

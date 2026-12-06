@@ -148,10 +148,10 @@ struct ProviderClassifierAdapter: WireProtocolAdapter {
         timestampMilliseconds: timestamp)
     } catch {
       let message: String
-      if protocolID == "openai-decisions", (error as? ClassifierHTTPFailure)?.retryStatus == 504 {
+      if protocolID == "openai-decisions", (error as? ProviderJSONHTTPFailure)?.retryStatus == 504 {
         message =
           "OpenAI Decisions error (504): the request timed out at the gateway. Very large inputs (above roughly 600K tokens) currently exceed its time limit."
-      } else if let failure = error as? ClassifierHTTPFailure {
+      } else if let failure = error as? ProviderJSONHTTPFailure {
         let normalized = ProviderErrorText.normalize(
           isError: true, message: failure.retryMessage,
           serializedValue: nil, stringValue: failure.retryMessage,
@@ -178,76 +178,10 @@ struct ProviderClassifierAdapter: WireProtocolAdapter {
     defaultHeaders: [String: String] = [:],
     noRetryStatuses: [Int] = []
   ) async throws -> JSONValue {
-    let key: String?
-    switch context.credential {
-    case .apiKey(let value): key = value.key
-    case .oauth(let value): key = value.accessToken
-    case nil: key = nil
-    }
-    if protocolID != "llama-cpp-classify", key?.isEmpty != false {
-      throw error("No API key for provider: " + request.providerID)
-    }
-    var urlRequest = URLRequest(url: endpoint)
-    urlRequest.httpMethod = "POST"
-    var headers = ["content-type": "application/json"]
-    if let key, !key.isEmpty { headers["authorization"] = "Bearer " + key }
-    for source in [context.headers, defaultHeaders] {
-      for (name, value) in source {
-        headers = headers.filter { $0.key.lowercased() != name.lowercased() }
-        headers[name] = value
-      }
-    }
-    for (name, value) in request.connectionOptions.headers ?? [:] {
-      headers = headers.filter { $0.key.lowercased() != name.lowercased() }
-      if let value { headers[name] = value }
-    }
-    urlRequest.allHTTPHeaderFields = headers
-    urlRequest.httpBody = Data(try ProviderOrderedJSON(body).encodedString().utf8)
-    let observation = ProviderWireObservation(request: request, wire: context)
-    if observe { urlRequest = try await observation.payload(urlRequest) }
-    let captured = urlRequest
-    let response: (ProviderHTTPStreamingResponse, JSONValue) = try await ProviderRequestRetry.run(
-      maximumRetries: request.connectionOptions.maximumRetries ?? 2,
-      maximumDelayMilliseconds: request.connectionOptions.maximumRetryDelayMilliseconds,
-      noRetryStatuses: noRetryStatuses, clock: context.clock
-    ) {
-      do {
-        return try await withThrowingTaskGroup(of: ClassifierHTTPResult.self) { group in
-          group.addTask {
-            let response = try await transport.stream(captured)
-            if observe { try await observation.response(response) }
-            var data = Data()
-            for try await chunk in response.body { data.append(chunk) }
-            if !(200..<300).contains(response.statusCode) {
-              throw ClassifierHTTPFailure(
-                retryStatus: response.statusCode, retryHeaders: response.headers,
-                retryMessage: "\(label) returned \(response.statusCode)",
-                body: String(decoding: data, as: UTF8.self))
-            }
-            return .init(response: response, body: try JSONValue(jsonData: data))
-          }
-          if let timeout = request.connectionOptions.timeoutMilliseconds {
-            group.addTask {
-              try await context.clock.sleep(for: .milliseconds(timeout), purpose: .timeout)
-              throw ClassifierHTTPFailure(
-                retryStatus: nil, retryHeaders: nil,
-                retryMessage: "Request timed out after \(Self.numberText(timeout))ms", body: "")
-            }
-          }
-          defer { group.cancelAll() }
-          let result = try await group.next()!
-          return (result.response, result.body)
-        }
-      } catch {
-        try Task.checkCancellation()
-        if let error = error as? ClassifierHTTPFailure { throw error }
-        throw ClassifierHTTPFailure(
-          retryStatus: nil, retryHeaders: nil,
-          retryMessage: (error as? ProviderRuntimeFailure)?.message ?? error.localizedDescription,
-          body: "")
-      }
-    }
-    return response.1
+    try await ProviderJSONRequest.post(
+      endpoint, body: body, request: request, context: context, transport: transport,
+      observe: observe, defaultHeaders: defaultHeaders, noRetryStatuses: noRetryStatuses,
+      label: label, requiresCredential: protocolID != "llama-cpp-classify")
   }
 
   private func decisionInput(_ input: ProviderClassifierRequest) throws -> JSONValue {
@@ -512,6 +446,7 @@ struct ProviderClassifierAdapter: WireProtocolAdapter {
   {
     guard let value = raw?.objectValue,
       Self.number(value["input"]) != nil || Self.number(value["output"]) != nil
+        || value.object("cost")?.number("total").map(\.isFinite) == true
     else { return nil }
     func count(_ raw: JSONValue?) -> Double {
       let number = Self.number(raw) ?? 0
@@ -522,6 +457,8 @@ struct ProviderClassifierAdapter: WireProtocolAdapter {
     let read = count(value["cacheRead"])
     let write = count(value["cacheWrite"])
     let total = Self.number(value["totalTokens"]).flatMap { $0.isFinite && $0 >= 0 ? $0 : nil }
+    let reasoning = Self.number(value["reasoning"]).flatMap { $0.isFinite && $0 >= 0 ? $0 : nil }
+    let images = Self.number(value["imageOutput"]).flatMap { $0.isFinite && $0 >= 0 ? $0 : nil }
     let cost = value.object("cost") ?? [:]
     if let authoritative = Self.number(cost["total"]), authoritative.isFinite {
       return .init(
@@ -530,18 +467,21 @@ struct ProviderClassifierAdapter: WireProtocolAdapter {
           input: count(cost["input"]), output: count(cost["output"]),
           cacheRead: count(cost["cacheRead"]), cacheWrite: count(cost["cacheWrite"]),
           total: count(cost["total"]), totalFromProvider: cost.bool("totalFromProvider")),
-        cacheReadTokens: read, cacheWriteTokens: write, totalTokens: total)
+        cacheReadTokens: read, cacheWriteTokens: write, totalTokens: total,
+        reasoningTokens: reasoning, imageOutputTokens: images)
     }
     return .init(
       inputTokens: input, outputTokens: output,
       cost: try catalogCost(
-        input: input, output: output, cacheRead: read, cacheWrite: write, context: context),
-      cacheReadTokens: read, cacheWriteTokens: write, totalTokens: total)
+        input: input, output: output, cacheRead: read, cacheWrite: write, context: context,
+        imageOutput: images),
+      cacheReadTokens: read, cacheWriteTokens: write, totalTokens: total,
+      reasoningTokens: reasoning, imageOutputTokens: images)
   }
 
   private func catalogCost(
     input: Double, output: Double, cacheRead: Double, cacheWrite: Double,
-    context: WireProtocolContext
+    context: WireProtocolContext, imageOutput: Double? = nil
   ) throws -> ProviderUsageCost {
     let pricing = try ProviderUsagePricing.parse(
       metadata: context.modelConfiguration.metadata,
@@ -551,7 +491,10 @@ struct ProviderClassifierAdapter: WireProtocolAdapter {
       pricing?.tiers.filter { totalInput > Double($0.inputTokensAbove) }
       .max { $0.inputTokensAbove < $1.inputTokensAbove }?.rates ?? pricing?.base
     let i = (rates?.input ?? 0) / 1_000_000 * input
-    let o = (rates?.output ?? 0) / 1_000_000 * output
+    let imageTokens = pricing?.imageOutputRate == nil ? 0 : min(output, imageOutput ?? output)
+    let o =
+      ((rates?.output ?? 0) * (output - imageTokens) + (pricing?.imageOutputRate ?? 0) * imageTokens)
+      / 1_000_000
     let r = (rates?.cacheRead ?? 0) / 1_000_000 * cacheRead
     let w = (rates?.cacheWrite ?? 0) / 1_000_000 * cacheWrite
     return .init(
@@ -574,15 +517,4 @@ struct ProviderClassifierAdapter: WireProtocolAdapter {
       code: .invalidResponse, message: message, providerID: nil, operation: "classifier",
       causeDescription: nil)
   }
-}
-
-private struct ClassifierHTTPResult: Sendable {
-  let response: ProviderHTTPStreamingResponse
-  let body: JSONValue
-}
-private struct ClassifierHTTPFailure: ProviderRetryableError {
-  let retryStatus: Int?
-  let retryHeaders: [String: String]?
-  let retryMessage: String
-  let body: String
 }

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
+  "cases": [
+    {
+      "id": "pi-image-default",
+      "protocolID": "pi-image",
+      "maximumRetries": null
+    },
+    {
+      "id": "pi-image-zero",
+      "protocolID": "pi-image",
+      "maximumRetries": 0
+    },
+    {
+      "id": "openrouter-images-default",
+      "protocolID": "openrouter-images",
+      "maximumRetries": null
+    },
+    {
+      "id": "openrouter-images-zero",
+      "protocolID": "openrouter-images",
+      "maximumRetries": 0
+    },
+    {
+      "id": "openrouter-chat-images-default",
+      "protocolID": "openrouter-chat-images",
+      "maximumRetries": null
+    },
+    {
+      "id": "openrouter-chat-images-zero",
+      "protocolID": "openrouter-chat-images",
+      "maximumRetries": 0
+    }
+  ]
+}

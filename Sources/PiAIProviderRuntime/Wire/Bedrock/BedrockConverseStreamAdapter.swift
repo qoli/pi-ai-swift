@@ -410,8 +410,8 @@ struct BedrockConverseStreamAdapter: WireProtocolAdapter {
       rawReasoning == nil
       ? request.options.reasoningEffort
       : rawReasoning?.stringValue.flatMap(ProviderReasoningEffort.init(rawValue:))
-    guard let requested = selected else { return [:] }
     guard context.model.capabilities.reasoning else {
+      guard let requested = selected else { return [:] }
       if rawReasoning != nil || requested == .off { return [:] }
       throw failure(
         .unsupportedCapability,
@@ -420,13 +420,24 @@ struct BedrockConverseStreamAdapter: WireProtocolAdapter {
         "Bedrock model does not support reasoning"
       )
     }
-    guard requested != .off else { return [:] }
     let candidates = [context.model.id, context.model.name].flatMap { value in
       let lower = value.lowercased()
       return [
         lower, lower.replacingOccurrences(of: #"[\s_.:]+"#, with: "-", options: .regularExpression),
       ]
     }
+    let isClaude = ProviderBedrockModel.isAnthropicClaude(
+      id: context.model.id, name: context.model.name)
+    let isOpenAI = candidates.contains { $0.contains("gpt-") }
+    if !isClaude && !isOpenAI {
+      if let effort = context.modelConfiguration.metadata.object("thinkingLevelMap")?
+        .string((selected ?? .off).rawValue)
+      {
+        return ["reasoning_effort": .string(effort)]
+      }
+      return [:]
+    }
+    guard let requested = selected, requested != .off else { return [:] }
     guard
       ProviderBedrockModel.isAnthropicClaude(
         id: context.model.id,
@@ -599,14 +610,20 @@ struct BedrockConverseStreamAdapter: WireProtocolAdapter {
         ])
       case .assistant(let content):
         let values = content.compactMap {
-          assistantContent($0, supportsSignature: supportsSignature)
+          assistantContent(
+            $0, supportsSignature: supportsSignature,
+            supportsReasoningReplay: context.modelConfiguration.metadata.object("compat")?
+              .bool("supportsReasoningReplay") != false)
         }
         guard !values.isEmpty else { return nil }
         return .object(["role": .string("assistant"), "content": .array(values)])
       case .assistantMessage(let assistant):
         guard let content = assistant.replayContent(for: target) else { return nil }
         let values = content.compactMap {
-          assistantContent($0, supportsSignature: supportsSignature)
+          assistantContent(
+            $0, supportsSignature: supportsSignature,
+            supportsReasoningReplay: context.modelConfiguration.metadata.object("compat")?
+              .bool("supportsReasoningReplay") != false)
         }
         guard !values.isEmpty else { return nil }
         return .object(["role": .string("assistant"), "content": .array(values)])
@@ -697,7 +714,8 @@ struct BedrockConverseStreamAdapter: WireProtocolAdapter {
 
   private func assistantContent(
     _ content: ProviderAssistantContent,
-    supportsSignature: Bool
+    supportsSignature: Bool,
+    supportsReasoningReplay: Bool = true
   ) -> JSONValue? {
     switch content {
     case .textUTF16(let units):
@@ -712,6 +730,7 @@ struct BedrockConverseStreamAdapter: WireProtocolAdapter {
       guard !isBlankText(text.text) else { return nil }
       return .object(["text": .string(text.text)])
     case .reasoning(let reasoning):
+      guard supportsReasoningReplay else { return nil }
       if reasoning.isRedacted == true {
         guard let signature = reasoning.signature,
           let bytes = Data(base64Encoded: signature), !bytes.isEmpty

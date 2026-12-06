@@ -19,7 +19,7 @@ if (revision !== fixture.upstreamRevision) {
   throw new Error(`replay oracle revision mismatch: expected ${fixture.upstreamRevision}, found ${revision}`);
 }
 
-const protocols = protocolFixture.protocols.filter((value) => value.protocolID !== "openrouter-images");
+const protocols = protocolFixture.protocols.filter((value) => !["openrouter-chat-images", "openrouter-images", "pi-image"].includes(value.protocolID));
 const results = {};
 for (const scenario of fixture.scenarios) {
   results[scenario.caseID] = {};

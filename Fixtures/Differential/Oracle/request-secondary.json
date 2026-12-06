@@ -486,8 +486,39 @@
         ]
       }
     },
+    "openrouter-chat-images-mixed-input-options": {
+      "protocolID": "openrouter-chat-images",
+      "requestBody": {
+        "image_config": {
+          "aspect_ratio": "16:9",
+          "image_size": "2K"
+        },
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "Draw",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": "data:image/png;base64,AQI="
+                },
+                "type": "image_url"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "modalities": [
+          "image"
+        ],
+        "model": "openrouter/fixture-image",
+        "stream": false
+      }
+    },
     "openrouter-empty-input": {
-      "protocolID": "openrouter-images",
+      "protocolID": "openrouter-chat-images",
       "requestBody": {
         "messages": [
           {
@@ -503,7 +534,7 @@
       }
     },
     "openrouter-image-input": {
-      "protocolID": "openrouter-images",
+      "protocolID": "openrouter-chat-images",
       "requestBody": {
         "messages": [
           {
@@ -526,7 +557,7 @@
       }
     },
     "openrouter-image-only-output": {
-      "protocolID": "openrouter-images",
+      "protocolID": "openrouter-chat-images",
       "requestBody": {
         "messages": [
           {
@@ -547,7 +578,7 @@
       }
     },
     "openrouter-image-text-output": {
-      "protocolID": "openrouter-images",
+      "protocolID": "openrouter-chat-images",
       "requestBody": {
         "messages": [
           {
@@ -568,8 +599,26 @@
         "stream": false
       }
     },
-    "openrouter-mixed-input": {
+    "openrouter-images-mixed-input-options": {
       "protocolID": "openrouter-images",
+      "requestBody": {
+        "aspect_ratio": "16:9",
+        "input_references": [
+          {
+            "image_url": {
+              "url": "data:image/png;base64,AQI="
+            },
+            "type": "image_url"
+          }
+        ],
+        "model": "openrouter/fixture-image",
+        "prompt": "Draw",
+        "resolution": "2K",
+        "response_format": "b64_json"
+      }
+    },
+    "openrouter-mixed-input": {
+      "protocolID": "openrouter-chat-images",
       "requestBody": {
         "messages": [
           {
@@ -596,7 +645,7 @@
       }
     },
     "openrouter-text-input": {
-      "protocolID": "openrouter-images",
+      "protocolID": "openrouter-chat-images",
       "requestBody": {
         "messages": [
           {
@@ -806,9 +855,36 @@
         }
       },
       "url": "https://radius.invalid/v1/messages"
+    },
+    "pi-image-mixed-input-options": {
+      "protocolID": "pi-image",
+      "requestBody": {
+        "context": {
+          "input": [
+            {
+              "text": "Draw",
+              "type": "text"
+            },
+            {
+              "data": "AQI=",
+              "mimeType": "image/png",
+              "type": "image"
+            }
+          ]
+        },
+        "model": "openrouter/fixture-image",
+        "options": {
+          "aspectRatio": "16:9",
+          "metadata": {
+            "fixture": true
+          },
+          "sessionId": "image-session",
+          "size": "2K"
+        }
+      }
     }
   },
   "schemaVersion": 1,
   "upstreamRepository": "https://github.com/earendil-works/pi.git",
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe"
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
   "stopReasonApplicability": {
     "google-generative-ai": [
       "stop",
@@ -17,7 +17,7 @@
       "length",
       "toolCalls"
     ],
-    "openrouter-images": [
+    "openrouter-chat-images": [
       "stop"
     ]
   },
@@ -478,7 +478,7 @@
     {
       "caseID": "openrouter-image-only",
       "protocolIDs": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "driver": "http-json",
       "body": {
@@ -511,7 +511,7 @@
     {
       "caseID": "openrouter-image-and-text",
       "protocolIDs": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "driver": "http-json",
       "body": {
@@ -537,7 +537,7 @@
     {
       "caseID": "openrouter-empty-output",
       "protocolIDs": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "driver": "http-json",
       "body": {
@@ -549,7 +549,7 @@
     {
       "caseID": "openrouter-remote-image-skipped",
       "protocolIDs": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "driver": "http-json",
       "body": {
@@ -573,7 +573,7 @@
     {
       "caseID": "openrouter-malformed-data-url-skipped",
       "protocolIDs": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "driver": "http-json",
       "body": {
@@ -597,7 +597,7 @@
     {
       "caseID": "openrouter-invalid-base64",
       "protocolIDs": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "driver": "http-json",
       "body": {
@@ -622,7 +622,7 @@
     {
       "caseID": "openrouter-missing-id",
       "protocolIDs": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "driver": "http-json",
       "body": {
@@ -633,7 +633,7 @@
     {
       "caseID": "openrouter-provider-error",
       "protocolIDs": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "driver": "http-json",
       "body": {
@@ -647,7 +647,7 @@
     {
       "caseID": "openrouter-http-error",
       "protocolIDs": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "driver": "http-json",
       "status": 429,
@@ -661,7 +661,7 @@
     {
       "caseID": "openrouter-malformed-json",
       "protocolIDs": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "driver": "http-raw",
       "rawBody": "not-json",

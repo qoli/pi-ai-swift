@@ -158,6 +158,12 @@ enum ProviderAdaptationFixtures {
         usage["cost"] = .object(cost)
         fields["usage"] = .object(usage)
       }
+      if let usage = value.usage {
+        var values = fields["usage"]!.objectValue!
+        values["reasoning"] = usage.reasoningTokens.map(JSONValue.number)
+        values["imageOutput"] = usage.imageOutputTokens.map(JSONValue.number)
+        fields["usage"] = .object(values)
+      }
       result = .object(fields)
     }
     let requests = await transport.requests

@@ -5,6 +5,24 @@ import XCTest
 
 @MainActor
 final class ProviderRuntimeConformanceTests: XCTestCase {
+  func testImageRequestRetryDefaultsMatchPinnedSource() async throws {
+    let root = try XCTUnwrap(Bundle(for: Self.self).resourceURL)
+    func load(_ directory: String) throws -> [JSONValue] {
+      try JSONValue(
+        jsonData: Data(
+          contentsOf: root.appending(
+            path: "Differential/\(directory)/image-request-retry.json"))
+      ).objectValue!.array("cases")!
+    }
+    let inputs = try load("Cases")
+    let expected = try load("Oracle")
+    XCTAssertEqual(inputs.count, expected.count)
+    for (input, oracle) in zip(inputs, expected) {
+      let actual = try await ImageRequestRetryFixtures.observe(input.objectValue!)
+      XCTAssertEqual(actual, oracle)
+    }
+  }
+
   func testPersistentInstallationContextThroughOpenAILogin() async throws {
     let ids = try await InstallationContextFixtures.observePersistentLogin()
     XCTAssertEqual(ids.count, 4)

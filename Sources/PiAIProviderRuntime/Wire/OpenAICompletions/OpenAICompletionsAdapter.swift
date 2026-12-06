@@ -155,8 +155,6 @@ struct OpenAICompletionsAdapter: WireProtocolAdapter {
       if enabled && supportsEffort { body["reasoning_effort"] = .string(wireEffort) }
     case "string-thinking":
       if !mappedOffIsNull { body["thinking"] = .string(wireEffort) }
-    case "ant-ling" where enabled:
-      if let mapped { body["reasoning"] = .object(["effort": .string(mapped)]) }
     default:
       if supportsEffort, enabled || mapped != nil {
         body["reasoning_effort"] = .string(wireEffort)
@@ -498,14 +496,12 @@ struct OpenAICompletionsAdapter: WireProtocolAdapter {
           guard case .reasoning(let value) = item else { return nil }
           return value
         }
-        let signedDetails = reasoning.lazy.compactMap {
-          OpenAICompletionsReasoningDetails.parse($0.signature)
-        }.first
-        let legacyDetails = content.compactMap { item -> JSONValue? in
+        let calls = content.compactMap { item -> ProviderToolCall? in
           guard case .toolCall(let call) = item else { return nil }
-          return OpenAICompletionsReasoningDetails.legacy(call.thoughtSignature)
+          return call
         }
-        let preservedDetails = signedDetails ?? (legacyDetails.isEmpty ? nil : legacyDetails)
+        let replay = OpenAICompletionsReasoningDetails.resolve(
+          reasoning: reasoning, toolCalls: calls)
         let nonEmptyReasoning = reasoning.filter {
           !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
@@ -520,19 +516,17 @@ struct OpenAICompletionsAdapter: WireProtocolAdapter {
               + nonEmptyTexts.map { .object(["type": .string("text"), "text": .string($0)]) })
         } else {
           if !nonEmptyTexts.isEmpty { object["content"] = .string(nonEmptyTexts.joined()) }
-          if preservedDetails == nil,
-            let first = nonEmptyReasoning.first, let signature = first.signature,
-            ["reasoning", "reasoning_content", "reasoning_text"].contains(signature)
-          {
+          let field: String?
+          switch replay {
+          case .field(let value), .opaque(.some(let value), _): field = value
+          default: field = nil
+          }
+          if !nonEmptyReasoning.isEmpty, let signature = field {
             let field =
               context.provider.id == "opencode-go" && signature == "reasoning"
               ? "reasoning_content" : signature
             object[field] = .string(nonEmptyReasoning.map(\.text).joined(separator: "\n"))
           }
-        }
-        let calls = content.compactMap { item -> ProviderToolCall? in
-          guard case .toolCall(let call) = item else { return nil }
-          return call
         }
         if !calls.isEmpty {
           object["tool_calls"] = .array(
@@ -548,7 +542,11 @@ struct OpenAICompletionsAdapter: WireProtocolAdapter {
             }
           )
         }
-        if let preservedDetails { object["reasoning_details"] = .array(preservedDetails) }
+        switch replay {
+        case .details(let details): object["reasoning_details"] = .array(details)
+        case .opaque(_, let value): object["reasoning_opaque"] = .string(value)
+        default: break
+        }
         if compat.bool("requiresReasoningContentOnAssistantMessages") == true,
           context.model.capabilities.reasoning,
           object["reasoning_content"] == nil
@@ -820,6 +818,8 @@ private struct OpenAICompletionsReducer {
   private var toolSlotsByID: [String: Int] = [:]
   private var usage: ProviderUsage?
   private var reasoningSignature: String?
+  private var streamedReasoningField: String?
+  private var reasoningOpaque: String?
   private var reasoningDetails: [ProviderOrderedJSON] = []
   private let isOpenRouter: Bool
   private enum ContentBlock: Equatable {
@@ -938,9 +938,10 @@ private struct OpenAICompletionsReducer {
       guard let delta = choice.object("delta") else { continue }
       for key in ["reasoning_content", "reasoning", "reasoning_text"] {
         if let text = delta.string(key), !text.isEmpty {
+          streamedReasoningField =
+            providerID == "opencode-go" && key == "reasoning" ? "reasoning_content" : key
           if retainBlock(.reasoning) {
-            reasoningSignature =
-              providerID == "opencode-go" && key == "reasoning" ? "reasoning_content" : key
+            reasoningSignature = streamedReasoningField
             events.append(blockEvent(.reasoning, .started))
           }
           reasoning += text
@@ -949,11 +950,18 @@ private struct OpenAICompletionsReducer {
           break
         }
       }
+      if let opaque = delta.string("reasoning_opaque"), !opaque.isEmpty {
+        if retainBlock(.reasoning) {
+          reasoningSignature = ""
+          events.append(blockEvent(.reasoning, .started))
+        }
+        reasoningOpaque = opaque
+      }
       let details =
         ordered["choices"]?.arrayValue?[choiceIndex]["delta"]?["reasoning_details"]?.arrayValue
         ?? []
-      for detail in details {
-        guard OpenAICompletionsReasoningDetails.valid(detail.jsonValue) else { continue }
+      for raw in details {
+        guard let detail = OpenAICompletionsReasoningDetails.streamed(raw) else { continue }
         if retainBlock(.reasoning) {
           reasoningSignature = ""
           events.append(blockEvent(.reasoning, .started))
@@ -1022,6 +1030,9 @@ private struct OpenAICompletionsReducer {
     var events: [ProviderEvent] = []
     if !reasoningDetails.isEmpty {
       reasoningSignature = try ProviderOrderedJSON.array(reasoningDetails).encodedString()
+    } else if let reasoningOpaque {
+      reasoningSignature = try OpenAICompletionsReasoningDetails.encode(
+        .opaque(field: streamedReasoningField, value: reasoningOpaque))
     }
     if let reasoningSignature {
       events.append(.reasoningSignatureDelta(reasoningSignature))
@@ -1054,10 +1065,7 @@ private struct OpenAICompletionsReducer {
       rawFinishReason = nil
     }
     if finishReason == .stop, let nativeFinishReason,
-      ![
-        "stop", "end_turn", "stop_sequence", "eos", "complete", "completed", "pause_turn",
-        "compaction", "end_of_stream",
-      ].contains(nativeFinishReason.lowercased()),
+      nativeFinishReason.lowercased() == "malformed_response",
       toolCalls.isEmpty, text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     {
       throw ProviderRuntimeFailure(

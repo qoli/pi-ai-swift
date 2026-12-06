@@ -161,6 +161,27 @@
         "type": "error"
       }
     },
+    "openrouter-chat-images": {
+      "decoderInput": {
+        "body": {
+          "error": {
+            "code": "fixture_error",
+            "message": "fixture provider error"
+          }
+        },
+        "headers": {
+          "content-type": "application/json"
+        },
+        "kind": "http-json",
+        "status": 200
+      },
+      "outcome": "failure",
+      "partialEventTypes": [],
+      "sourceTerminal": {
+        "reason": "error",
+        "type": "error"
+      }
+    },
     "openrouter-images": {
       "decoderInput": {
         "body": {
@@ -174,6 +195,27 @@
         },
         "kind": "http-json",
         "status": 200
+      },
+      "outcome": "failure",
+      "partialEventTypes": [],
+      "sourceTerminal": {
+        "reason": "error",
+        "type": "error"
+      }
+    },
+    "pi-image": {
+      "decoderInput": {
+        "body": {
+          "error": {
+            "code": "fixture_error",
+            "message": "fixture provider error"
+          }
+        },
+        "headers": {
+          "content-type": "application/json"
+        },
+        "kind": "http-json",
+        "status": 400
       },
       "outcome": "failure",
       "partialEventTypes": [],
@@ -201,5 +243,5 @@
   },
   "schemaVersion": 1,
   "upstreamRepository": "https://github.com/earendil-works/pi.git",
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe"
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
 }

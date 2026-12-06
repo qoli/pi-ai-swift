@@ -38,6 +38,7 @@ enum ProviderContextOverflow {
     #"prompt (?:is )?too long"#,
     #"prompt exceeds max length"#,
     #"(?<![a-z0-9_])request_too_large(?![a-z0-9_])"#,
+    #"decoded body exceeds \d+ bytes"#,
     #"input is too long for requested model"#,
     #"exceeds the context window"#,
     #"exceeds (?:the )?(?:model'?s )?maximum context length(?: of [0-9,]+ tokens?|\s*\([0-9,]+\))"#,

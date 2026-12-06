@@ -87,7 +87,7 @@ struct ProviderOptionsDifferentialTests {
   @Test
   func sessionHeadersAndCompatibilityOptionsMatchPinnedSource() async throws {
     let oracle = try decodeOracle()
-    #expect(oracle.upstreamRevision == "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe")
+    #expect(oracle.upstreamRevision == "867444aa64f64a5dd69efe74a620530fa5fd37ea")
 
     let openRouterCompletions = try await capture(
       protocolID: "openai-completions", providerID: "openrouter",

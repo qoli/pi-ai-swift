@@ -58,7 +58,9 @@ struct SourceDerivedRequestDifferentialTests {
       at: repository.appending(path: "Fixtures/Differential/Oracle/request-replay.json")
     )
     #expect(fixture.upstreamRevision == oracle.upstreamRevision)
-    let protocols = protocolFixture.protocols.filter { $0.protocolID != "openrouter-images" }
+    let protocols = protocolFixture.protocols.filter {
+      !ProviderImagesAdapter.protocolIDs.contains($0.protocolID)
+    }
     #expect(Set(protocols.map(\.protocolID)) == Set(oracle.protocolSet))
     for scenario in fixture.scenarios {
       let expectedScenario = try #require(oracle.scenarios[scenario.caseID])
@@ -94,7 +96,7 @@ struct SourceDerivedRequestDifferentialTests {
         toolCalling: true,
         reasoning: protocolCase.reasoning,
         structuredOutput: true,
-        imageGeneration: protocolCase.protocolID == "openrouter-images"
+        imageGeneration: ProviderImagesAdapter.protocolIDs.contains(protocolCase.protocolID)
       ),
       contextWindow: 262_144,
       maximumOutputTokens: protocolCase.maximumOutputTokens
@@ -119,7 +121,7 @@ struct SourceDerivedRequestDifferentialTests {
         metadata: configurationMetadata(protocolCase)
       )
     )
-    let isImage = protocolCase.protocolID == "openrouter-images"
+    let isImage = ProviderImagesAdapter.protocolIDs.contains(protocolCase.protocolID)
     let request = ProviderRequest(
       id: fixture.caseID,
       providerID: protocolCase.providerID,

@@ -3341,10 +3341,14 @@
           }
         ],
         "model": "raw-chat",
+        "reasoning_effort": "medium",
         "store": false,
         "stream": true,
         "stream_options": {
           "include_usage": true
+        },
+        "thinking": {
+          "type": "enabled"
         }
       }
     },
@@ -6567,5 +6571,5 @@
     }
   },
   "schemaVersion": 1,
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe"
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
 }

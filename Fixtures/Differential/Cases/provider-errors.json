@@ -1,13 +1,83 @@
 {
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
   "cases": [
-    { "id": "mistral", "isError": true, "message": "Mistral request failed", "statusCode": 403, "body": " {\"error\":\"blocked by gateway WAF\"} " },
-    { "id": "openai", "isError": true, "message": "403 status code (no body)", "status": 403, "error": { "error": "blocked by gateway WAF" } },
-    { "id": "bedrock", "isError": true, "message": "UnknownError", "$metadata": { "httpStatusCode": 403 }, "$response": { "statusCode": 400, "body": "{\"message\":\"blocked by gateway WAF\"}" } },
-    { "id": "status-precedence", "isError": true, "message": "failed", "statusCode": 502, "status": 403, "$metadata": { "httpStatusCode": 400 }, "$response": { "statusCode": 401, "body": "server unavailable" } },
-    { "id": "empty-string-precedence", "isError": true, "message": "failed", "status": 403, "body": " \ufeff\t", "error": { "message": "must not replace the first body" } },
-    { "id": "body-precedence", "isError": true, "message": "failed", "status": 403, "error": { "message": "first" }, "$response": { "body": "second" } },
-    { "id": "message-carries-body", "isError": true, "message": "500: upstream exploded", "statusCode": 500, "body": "upstream exploded" },
-    { "id": "non-error", "isError": false, "value": { "reason": "boom" } }
+    {
+      "id": "mistral",
+      "isError": true,
+      "message": "Mistral request failed",
+      "statusCode": 403,
+      "body": " {\"error\":\"blocked by gateway WAF\"} "
+    },
+    {
+      "id": "openai",
+      "isError": true,
+      "message": "403 status code (no body)",
+      "status": 403,
+      "error": {
+        "error": "blocked by gateway WAF"
+      }
+    },
+    {
+      "id": "bedrock",
+      "isError": true,
+      "message": "UnknownError",
+      "$metadata": {
+        "httpStatusCode": 403
+      },
+      "$response": {
+        "statusCode": 400,
+        "body": "{\"message\":\"blocked by gateway WAF\"}"
+      }
+    },
+    {
+      "id": "status-precedence",
+      "isError": true,
+      "message": "failed",
+      "statusCode": 502,
+      "status": 403,
+      "$metadata": {
+        "httpStatusCode": 400
+      },
+      "$response": {
+        "statusCode": 401,
+        "body": "server unavailable"
+      }
+    },
+    {
+      "id": "empty-string-precedence",
+      "isError": true,
+      "message": "failed",
+      "status": 403,
+      "body": " ﻿\t",
+      "error": {
+        "message": "must not replace the first body"
+      }
+    },
+    {
+      "id": "body-precedence",
+      "isError": true,
+      "message": "failed",
+      "status": 403,
+      "error": {
+        "message": "first"
+      },
+      "$response": {
+        "body": "second"
+      }
+    },
+    {
+      "id": "message-carries-body",
+      "isError": true,
+      "message": "500: upstream exploded",
+      "statusCode": 500,
+      "body": "upstream exploded"
+    },
+    {
+      "id": "non-error",
+      "isError": false,
+      "value": {
+        "reason": "boom"
+      }
+    }
   ]
 }

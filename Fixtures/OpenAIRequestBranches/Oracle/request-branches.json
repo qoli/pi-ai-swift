@@ -993,8 +993,9 @@
     },
     "completions.reasoning-ant-ling-enabled": {
       "requestBody": {
-        "reasoning": {
-          "effort": "source-low"
+        "reasoning_effort": "source-low",
+        "thinking": {
+          "type": "enabled"
         }
       }
     },
@@ -1002,7 +1003,11 @@
       "requestBody": {}
     },
     "completions.reasoning-ant-ling-off": {
-      "requestBody": {}
+      "requestBody": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
     },
     "completions.reasoning-baseten-enabled": {
       "requestBody": {
@@ -2104,5 +2109,5 @@
     }
   },
   "schemaVersion": 1,
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe"
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
 }

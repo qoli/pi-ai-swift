@@ -77,7 +77,7 @@ async function execute(protocolID, scenario) {
       pathToFileURL(path.join(upstreamRoot, "packages/ai/src/api", `${protocolID}.ts`)).href
     ),
   );
-  if (protocolID === "openrouter-images") {
+  if (protocolID === "openrouter-chat-images") {
     const output = await implementation.generateImages(
       imageModel(),
       { input: [{ type: "text", text: "create an image" }] },
@@ -250,7 +250,7 @@ function textModel(protocolID) {
 }
 function imageModel() {
   return {
-    id: "fixture-image", name: "fixture-image", api: "openrouter-images", provider: "fixture-openrouter",
+    id: "fixture-image", name: "fixture-image", api: "openrouter-chat-images", provider: "fixture-openrouter",
     baseUrl: "https://openrouter.ai/api/v1", input: ["text", "image"], output: ["text", "image"], cost: zeroCost(),
   };
 }
@@ -260,7 +260,7 @@ function imageEvents(output) {
   for (const item of output.output) {
     if (item.type === "text") events.push({ type: "textDelta", delta: item.text });
     if (item.type === "image") {
-      events.push({ type: "asset", id: `${output.responseId}-image-${imageIndex++}`, kind: "image", mimeType: item.mimeType, dataBase64: item.data });
+      events.push({ type: "asset", kind: "image", mimeType: item.mimeType, dataBase64: item.data });
     }
   }
   if (output.usage) events.push(usageEvent(output.usage));

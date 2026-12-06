@@ -588,7 +588,7 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
 
   private func usableThoughtSignature(_ signature: String?) -> String? {
     guard let signature, signature.utf16.count % 4 == 0,
-      signature.range(of: #"^[A-Za-z0-9+/]+={0,2}$"#, options: .regularExpression) != nil
+      signature.range(of: #"^[A-Za-z0-9+/_-]+={0,2}$"#, options: .regularExpression) != nil
     else { return nil }
     return signature
   }

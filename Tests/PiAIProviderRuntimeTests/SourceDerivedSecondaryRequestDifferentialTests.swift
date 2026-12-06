@@ -38,7 +38,7 @@ struct SourceDerivedSecondaryRequestDifferentialTests {
     let model = secondaryModel(item.caseID, protocolID: item.protocolID)
     let providerID = model.providerID
     let metadata: [String: JSONValue] =
-      item.protocolID == "openrouter-images"
+      ProviderImagesAdapter.protocolIDs.contains(item.protocolID)
       ? [
         "output": .array(
           (item.caseID == "openrouter-image-text-output" ? ["image", "text"] : ["image"])
@@ -249,7 +249,7 @@ struct SourceDerivedSecondaryRequestDifferentialTests {
     let input: [ProviderUserContent]
     if caseID == "openrouter-empty-input" {
       input = []
-    } else if caseID == "openrouter-mixed-input" {
+    } else if caseID.contains("mixed") {
       input = [.text("Draw"), .image(.data(Data([1, 2]), mimeType: "image/png"))]
     } else if caseID == "openrouter-image-input" {
       input = [.image(.data(Data([1, 2]), mimeType: "image/png"))]
@@ -261,7 +261,13 @@ struct SourceDerivedSecondaryRequestDifferentialTests {
       messages: [.user(input)], tools: [],
       options: ProviderGenerationOptions(
         maximumOutputTokens: nil, temperature: nil, reasoningEffort: nil,
-        responseSchema: nil, providerOptions: [:], outputModality: .image))
+        responseSchema: nil,
+        providerOptions: caseID.hasSuffix("-options")
+          ? [
+            "aspectRatio": .string("16:9"), "size": .string("2K"),
+            "metadata": .object(["fixture": .bool(true)]),
+          ] : [:],
+        outputModality: .image, sessionID: caseID.hasSuffix("-options") ? "image-session" : nil))
   }
 
   private func secondarySchema(_ name: String) -> JSONValue {

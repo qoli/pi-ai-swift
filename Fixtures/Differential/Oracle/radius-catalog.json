@@ -81,13 +81,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-sonnet-4-5",
-          "name": "Claude Sonnet 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
@@ -138,15 +131,29 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "gemini-4-neon-fast",
+          "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "glm-5.3",
           "name": "GLM-5.3",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 1048575,
+          "contextWindow": 1048576,
           "id": "glm-5.3-flash",
           "name": "GLM-5.3 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
           "provider": "radius"
         },
         {
@@ -356,13 +363,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-sonnet-4-5",
-          "name": "Claude Sonnet 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
@@ -413,15 +413,29 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "gemini-4-neon-fast",
+          "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "glm-5.3",
           "name": "GLM-5.3",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 1048575,
+          "contextWindow": 1048576,
           "id": "glm-5.3-flash",
           "name": "GLM-5.3 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
           "provider": "radius"
         },
         {
@@ -635,13 +649,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-sonnet-4-5",
-          "name": "Claude Sonnet 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
@@ -692,15 +699,29 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "gemini-4-neon-fast",
+          "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "glm-5.3",
           "name": "GLM-5.3",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 1048575,
+          "contextWindow": 1048576,
           "id": "glm-5.3-flash",
           "name": "GLM-5.3 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
           "provider": "radius"
         },
         {
@@ -910,13 +931,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-sonnet-4-5",
-          "name": "Claude Sonnet 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
@@ -967,15 +981,29 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "gemini-4-neon-fast",
+          "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "glm-5.3",
           "name": "GLM-5.3",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 1048575,
+          "contextWindow": 1048576,
           "id": "glm-5.3-flash",
           "name": "GLM-5.3 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
           "provider": "radius"
         },
         {
@@ -1196,13 +1224,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-sonnet-4-5",
-          "name": "Claude Sonnet 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
@@ -1253,15 +1274,29 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "gemini-4-neon-fast",
+          "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "glm-5.3",
           "name": "GLM-5.3",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 1048575,
+          "contextWindow": 1048576,
           "id": "glm-5.3-flash",
           "name": "GLM-5.3 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
           "provider": "radius"
         },
         {
@@ -1489,13 +1524,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-sonnet-4-5",
-          "name": "Claude Sonnet 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
@@ -1546,15 +1574,29 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "gemini-4-neon-fast",
+          "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "glm-5.3",
           "name": "GLM-5.3",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 1048575,
+          "contextWindow": 1048576,
           "id": "glm-5.3-flash",
           "name": "GLM-5.3 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
           "provider": "radius"
         },
         {
@@ -1713,8 +1755,8 @@
     }
   ],
   "sourceSHA256": {
-    "providers/radius-config.ts": "0528344bb8f4685a619dad86de1a60ae2d3036d2c6ab07320e22d01ce9963641",
-    "providers/radius.ts": "165ea54768e5efa683116482fe33af5ea39e47a70ab45b78109137c9723ad098"
+    "providers/radius-config.ts": "57c177cabd244191ae1cf18b610809ee2370929fbb8129e13fa5b6d33ec9cc4e",
+    "providers/radius.ts": "66f3977c13ef11b8047b42076aa60038e0d55e212bb70e6e24fd280aafdd56c8"
   },
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe"
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
 }

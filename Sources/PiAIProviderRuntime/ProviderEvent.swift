@@ -326,6 +326,13 @@ struct ProviderUsagePricing: Sendable {
 
   let base: Rates
   let tiers: [Tier]
+  let imageOutputRate: Double?
+
+  init(base: Rates, tiers: [Tier], imageOutputRate: Double? = nil) {
+    self.base = base
+    self.tiers = tiers
+    self.imageOutputRate = imageOutputRate
+  }
 
   static func parse(
     metadata: [String: JSONValue],
@@ -344,7 +351,8 @@ struct ProviderUsagePricing: Sendable {
         inputTokensAbove: threshold,
         rates: try rates(object, providerID: providerID, operation: operation))
     }
-    return ProviderUsagePricing(base: base, tiers: tiers)
+    return ProviderUsagePricing(
+      base: base, tiers: tiers, imageOutputRate: number(cost["imageOutput"]))
   }
 
   func cost(
@@ -353,6 +361,7 @@ struct ProviderUsagePricing: Sendable {
     cacheRead: Int,
     cacheWrite: Int,
     cacheWrite1h: Int = 0,
+    imageOutput: Int? = nil,
     multiplier: Double = 1,
     useTiers: Bool = true
   ) -> ProviderUsageCost {
@@ -370,7 +379,10 @@ struct ProviderUsagePricing: Sendable {
     }
     let shortWrite = cacheWrite - cacheWrite1h
     let inputCost = selected.input / 1_000_000 * Double(input) * multiplier
-    let outputCost = selected.output / 1_000_000 * Double(output) * multiplier
+    let imageTokens = imageOutputRate == nil ? 0 : min(output, imageOutput ?? output)
+    let outputCost =
+      (selected.output * Double(output - imageTokens) + (imageOutputRate ?? 0) * Double(imageTokens))
+      / 1_000_000 * multiplier
     let cacheReadCost = selected.cacheRead / 1_000_000 * Double(cacheRead) * multiplier
     let cacheWriteCost =
       (selected.cacheWrite * Double(shortWrite) + selected.input * 2 * Double(cacheWrite1h))

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
   "responseCoverageStatus": "complete",
   "evidenceSources": [
     {
@@ -76,8 +76,10 @@
         "openai-codex-responses",
         "openai-completions",
         "openai-responses",
+        "openrouter-chat-images",
+        "pi-messages",
         "openrouter-images",
-        "pi-messages"
+        "pi-image"
       ],
       "variants": [
         "response-started",
@@ -104,8 +106,10 @@
             "openai-codex-responses",
             "openai-completions",
             "openai-responses",
+            "openrouter-chat-images",
+            "pi-messages",
             "openrouter-images",
-            "pi-messages"
+            "pi-image"
           ],
           "coversVariants": [
             "response-started",
@@ -185,8 +189,10 @@
         "openai-codex-responses",
         "openai-completions",
         "openai-responses",
+        "openrouter-chat-images",
+        "pi-messages",
         "openrouter-images",
-        "pi-messages"
+        "pi-image"
       ],
       "variants": [
         "input",
@@ -216,8 +222,10 @@
             "openai-codex-responses",
             "openai-completions",
             "openai-responses",
+            "openrouter-chat-images",
+            "pi-messages",
             "openrouter-images",
-            "pi-messages"
+            "pi-image"
           ],
           "coversVariants": [
             "input",
@@ -243,7 +251,9 @@
         "openai-codex-responses",
         "openai-completions",
         "openai-responses",
-        "openrouter-images"
+        "openrouter-chat-images",
+        "openrouter-images",
+        "pi-image"
       ],
       "variants": [
         "base-rates",
@@ -269,7 +279,9 @@
             "openai-codex-responses",
             "openai-completions",
             "openai-responses",
-            "openrouter-images"
+            "openrouter-chat-images",
+            "openrouter-images",
+            "pi-image"
           ],
           "coversVariants": [
             "base-rates",
@@ -862,10 +874,10 @@
       ]
     },
     {
-      "id": "openrouter-images.response-specials",
+      "id": "openrouter-chat-images.response-specials",
       "required": true,
       "protocols": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "variants": [
         "image-only",
@@ -886,7 +898,7 @@
         {
           "caseID": "openrouter-image-only",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "image-only",
@@ -896,7 +908,7 @@
         {
           "caseID": "openrouter-image-and-text",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "image-and-text"
@@ -905,7 +917,7 @@
         {
           "caseID": "openrouter-empty-output",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "empty-output"
@@ -914,7 +926,7 @@
         {
           "caseID": "openrouter-remote-image-skipped",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "remote-image-skipped"
@@ -923,7 +935,7 @@
         {
           "caseID": "openrouter-malformed-data-url-skipped",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "malformed-data-url-skipped"
@@ -1063,7 +1075,9 @@
       "protocols": [
         "anthropic-messages",
         "openai-completions",
-        "openrouter-images"
+        "openrouter-chat-images",
+        "openrouter-images",
+        "pi-image"
       ],
       "variants": [
         "server-alias-preserves-requested-start-and-terminal"
@@ -1096,7 +1110,25 @@
         {
           "caseID": "images.identity-alias",
           "protocols": [
+            "openrouter-chat-images"
+          ],
+          "coversVariants": [
+            "server-alias-preserves-requested-start-and-terminal"
+          ]
+        },
+        {
+          "caseID": "images.openrouter-images.identity-alias",
+          "protocols": [
             "openrouter-images"
+          ],
+          "coversVariants": [
+            "server-alias-preserves-requested-start-and-terminal"
+          ]
+        },
+        {
+          "caseID": "images.pi-image.identity-alias",
+          "protocols": [
+            "pi-image"
           ],
           "coversVariants": [
             "server-alias-preserves-requested-start-and-terminal"

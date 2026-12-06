@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "caseID": "response-rich-v1",
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
   "excludedProtocols": [],
   "protocols": [
     {
@@ -75,8 +75,22 @@
       "driver": "aws-eventstream"
     },
     {
+      "protocolID": "openrouter-chat-images",
+      "providerID": "openrouter",
+      "modelID": "fixture-image",
+      "baseURL": "https://openrouter.ai/api/v1",
+      "driver": "http-json"
+    },
+    {
       "protocolID": "openrouter-images",
       "providerID": "openrouter",
+      "modelID": "fixture-image",
+      "baseURL": "https://openrouter.ai/api/v1",
+      "driver": "http-json"
+    },
+    {
+      "protocolID": "pi-image",
+      "providerID": "radius",
       "modelID": "fixture-image",
       "baseURL": "https://openrouter.ai/api/v1",
       "driver": "http-json"
@@ -210,7 +224,7 @@
       }
     },
     {
-      "protocolID": "openrouter-images",
+      "protocolID": "openrouter-chat-images",
       "providerID": "openrouter",
       "modelID": "fixture-image",
       "baseURL": "https://openrouter.ai/api/v1",
@@ -1574,6 +1588,22 @@
           "ZGF0YTogeyJpZCI6InRvb2wtaWQiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsidG9vbF9jYWxscyI6W3siaWQiOiJvcmlnaW5hbC1jYWxsIiwiZnVuY3Rpb24iOnsiYXJndW1lbnRzIjoie1wieFwiOiIsIm5hbWUiOiJsb29rdXAifX1dfSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6InRvb2wtaWQiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsidG9vbF9jYWxscyI6W3siaWQiOiJvcmlnaW5hbC1jYWxsIiwiZnVuY3Rpb24iOnsiYXJndW1lbnRzIjoiMX0ifX1dfSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6InRvb2wtaWQiLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoyLCJjb21wbGV0aW9uX3Rva2VucyI6MywidG90YWxfdG9rZW5zIjo1fSwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImRlbHRhIjp7fSwiZmluaXNoX3JlYXNvbiI6InRvb2xfY2FsbHMifV19CgpkYXRhOiBbRE9ORV0KCg=="
         ]
       }
+    },
+    {
+      "protocolID": "openrouter-images",
+      "providerID": "openrouter",
+      "modelID": "fixture-image",
+      "baseURL": "https://openrouter.ai/api/v1",
+      "driver": "http-json",
+      "caseID": "images.openrouter-images.identity-alias"
+    },
+    {
+      "protocolID": "pi-image",
+      "providerID": "radius",
+      "modelID": "fixture-image",
+      "baseURL": "https://openrouter.ai/api/v1",
+      "driver": "http-json",
+      "caseID": "images.pi-image.identity-alias"
     }
   ]
 }

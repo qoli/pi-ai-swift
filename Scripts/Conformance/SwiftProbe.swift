@@ -51,6 +51,11 @@ struct SwiftConformanceProbe {
     lifetime: ProbeStreamLifetime = .shared
   ) async throws -> ProbeOutput? {
     let envelope = try JSONValue(jsonData: data).objectValue ?? [:]
+    if envelope.string("operation")?.hasPrefix("completions.signature.") == true {
+      FileHandle.standardOutput.write(
+        try JSONEncoder().encode(CompletionsReasoningProbe.execute(envelope)))
+      return nil
+    }
     if envelope.string("operation") == "sse" {
       var decoder =
         try envelope["state"].map {
@@ -319,7 +324,7 @@ struct SwiftConformanceProbe {
           pricing.cost(
             input: raw.int("input") ?? 0, output: raw.int("output") ?? 0,
             cacheRead: raw.int("cacheRead") ?? 0, cacheWrite: raw.int("cacheWrite") ?? 0,
-            cacheWrite1h: raw.int("cacheWrite1h") ?? 0)))
+            cacheWrite1h: raw.int("cacheWrite1h") ?? 0, imageOutput: raw.int("imageOutput"))))
       return nil
     }
     if envelope.string("operation") == "sampling.strict" {
@@ -507,7 +512,7 @@ struct SwiftConformanceProbe {
       capabilities: .init(
         textInput: true, imageInput: model.array("input")?.contains(.string("image")) == true,
         toolCalling: true, reasoning: model.bool("reasoning") == true,
-        structuredOutput: true, imageGeneration: api == "openrouter-images"),
+        structuredOutput: true, imageGeneration: ProviderImagesAdapter.protocolIDs.contains(api)),
       contextWindow: model.int("contextWindow"), maximumOutputTokens: model.int("maxTokens"),
       supportedReasoningEfforts: try ProviderReasoning.supportedEfforts(
         reasoning: model.bool("reasoning") == true, metadata: model,
@@ -574,7 +579,7 @@ struct SwiftConformanceProbe {
       reasoningEffort: effort.flatMap(ProviderReasoningEffort.init(rawValue:)),
       reasoningSummary: options.string("reasoningSummary"),
       responseSchema: options["responseSchema"], providerOptions: providerOptions,
-      outputModality: api == "openrouter-images" ? .image : .text,
+      outputModality: ProviderImagesAdapter.protocolIDs.contains(api) ? .image : .text,
       sessionID: options.string("sessionId"),
       cacheRetention: options.string("cacheRetention").flatMap(
         ProviderCacheRetention.init(rawValue:)) ?? .short,
@@ -750,7 +755,9 @@ struct SwiftConformanceProbe {
           baseURL: baseURL,
           headers: (model.object("headers") ?? [:]).compactMapValues(\.stringValue),
           modelConfigurations: [
-            .init(modelID: modelID, outputModality: api == "openrouter-images" ? .image : .text):
+            .init(
+              modelID: modelID,
+              outputModality: ProviderImagesAdapter.protocolIDs.contains(api) ? .image : .text):
               .init(
                 protocolID: api, baseURL: nil, headers: [:], metadata: model)
           ],

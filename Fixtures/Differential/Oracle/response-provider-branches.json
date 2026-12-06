@@ -2183,7 +2183,7 @@
       }
     },
     "openrouter-empty-output": {
-      "openrouter-images": {
+      "openrouter-chat-images": {
         "decoderInput": {
           "body": {
             "choices": [],
@@ -2194,33 +2194,15 @@
           "status": 200
         },
         "sourceOutcome": {
-          "events": [
-            {
-              "modelID": "fixture-image",
-              "providerID": "fixture-openrouter",
-              "responseID": "image-empty",
-              "type": "responseStarted"
-            },
-            {
-              "reason": "stop",
-              "type": "completed"
-            }
-          ],
-          "kind": "success",
-          "terminalReplay": {
-            "modelID": "fixture-image",
-            "output": [],
-            "providerID": "fixture-openrouter",
-            "responseID": "image-empty",
-            "stopReason": "stop",
-            "usage": null
-          }
+          "errorMessage": "Provider returned no choices",
+          "kind": "failure",
+          "stopReason": "error"
         },
         "swiftExplicitFailure": false
       }
     },
     "openrouter-http-error": {
-      "openrouter-images": {
+      "openrouter-chat-images": {
         "decoderInput": {
           "body": {
             "error": {
@@ -2231,7 +2213,7 @@
           "status": 429
         },
         "sourceOutcome": {
-          "errorMessage": "429: {\"message\":\"rate limited\"}",
+          "errorMessage": "429: {\"error\":{\"message\":\"rate limited\"}}",
           "kind": "failure",
           "stopReason": "error"
         },
@@ -2239,7 +2221,7 @@
       }
     },
     "openrouter-image-and-text": {
-      "openrouter-images": {
+      "openrouter-chat-images": {
         "decoderInput": {
           "body": {
             "choices": [
@@ -2277,7 +2259,6 @@
             },
             {
               "dataBase64": "/9g=",
-              "id": "image-text-image-0",
               "kind": "image",
               "mimeType": "image/jpeg",
               "type": "asset"
@@ -2311,7 +2292,7 @@
       }
     },
     "openrouter-image-only": {
-      "openrouter-images": {
+      "openrouter-chat-images": {
         "decoderInput": {
           "body": {
             "choices": [
@@ -2352,7 +2333,6 @@
             },
             {
               "dataBase64": "AQI=",
-              "id": "image-only-image-0",
               "kind": "image",
               "mimeType": "image/png",
               "type": "asset"
@@ -2361,7 +2341,7 @@
               "cachedInputTokens": 2,
               "inputTokens": 7,
               "outputTokens": 4,
-              "reasoningTokens": null,
+              "reasoningTokens": 0,
               "type": "usage"
             },
             {
@@ -2395,7 +2375,7 @@
       }
     },
     "openrouter-invalid-base64": {
-      "openrouter-images": {
+      "openrouter-chat-images": {
         "decoderInput": {
           "body": {
             "choices": [
@@ -2427,7 +2407,6 @@
             },
             {
               "dataBase64": "%%%",
-              "id": "image-invalid-base64-image-0",
               "kind": "image",
               "mimeType": "image/png",
               "type": "asset"
@@ -2457,7 +2436,7 @@
       }
     },
     "openrouter-malformed-data-url-skipped": {
-      "openrouter-images": {
+      "openrouter-chat-images": {
         "decoderInput": {
           "body": {
             "choices": [
@@ -2506,7 +2485,7 @@
       }
     },
     "openrouter-malformed-json": {
-      "openrouter-images": {
+      "openrouter-chat-images": {
         "decoderInput": {
           "kind": "http-raw",
           "rawBody": "not-json",
@@ -2521,7 +2500,7 @@
       }
     },
     "openrouter-missing-id": {
-      "openrouter-images": {
+      "openrouter-chat-images": {
         "decoderInput": {
           "body": {
             "choices": [],
@@ -2531,33 +2510,15 @@
           "status": 200
         },
         "sourceOutcome": {
-          "events": [
-            {
-              "modelID": "fixture-image",
-              "providerID": "fixture-openrouter",
-              "responseID": null,
-              "type": "responseStarted"
-            },
-            {
-              "reason": "stop",
-              "type": "completed"
-            }
-          ],
-          "kind": "success",
-          "terminalReplay": {
-            "modelID": "fixture-image",
-            "output": [],
-            "providerID": "fixture-openrouter",
-            "responseID": null,
-            "stopReason": "stop",
-            "usage": null
-          }
+          "errorMessage": "Provider returned no choices",
+          "kind": "failure",
+          "stopReason": "error"
         },
         "swiftExplicitFailure": false
       }
     },
     "openrouter-provider-error": {
-      "openrouter-images": {
+      "openrouter-chat-images": {
         "decoderInput": {
           "body": {
             "error": {
@@ -2569,7 +2530,7 @@
           "status": 200
         },
         "sourceOutcome": {
-          "errorMessage": "Cannot read properties of undefined (reading '0')",
+          "errorMessage": "provider rejected image",
           "kind": "failure",
           "stopReason": "error"
         },
@@ -2577,7 +2538,7 @@
       }
     },
     "openrouter-remote-image-skipped": {
-      "openrouter-images": {
+      "openrouter-chat-images": {
         "decoderInput": {
           "body": {
             "choices": [
@@ -2627,5 +2588,5 @@
     }
   },
   "schemaVersion": 1,
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe"
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
 }

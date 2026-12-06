@@ -55,7 +55,7 @@ const protocols = {};
 
 for (const protocol of fixture.protocols) {
   const observation = await runProtocol(protocol, fixtureCost());
-  if (!["pi-messages", "openrouter-images"].includes(protocol.protocolID)) {
+  if (!["pi-messages", "openrouter-chat-images", "openrouter-images", "pi-image"].includes(protocol.protocolID)) {
     const tiered = await runProtocol(protocol, tieredFixtureCost());
     observation.costVariants = {
       base: observation.terminalReplay.usage?.cost,
@@ -88,7 +88,7 @@ if (outputPath) await writeFile(outputPath, rendered, "utf8");
 else process.stdout.write(rendered);
 
 async function runProtocol(protocol, modelCost) {
-  if (protocol.protocolID === "openrouter-images") return runImages(protocol, modelCost);
+  if (["openrouter-chat-images", "openrouter-images", "pi-image"].includes(protocol.protocolID)) return runImages(protocol, modelCost);
   if (protocol.protocolID === "bedrock-converse-stream") return runBedrock(protocol, modelCost);
   const implementation = await providerStreams(
     upstreamRoot,
@@ -171,19 +171,19 @@ async function runBedrock(protocol, modelCost) {
 }
 
 async function runImages(protocol, modelCost) {
-  const implementation = await import(pathToFileURL(path.join(apiRoot, "openrouter-images.ts")).href);
+  const implementation = await import(pathToFileURL(path.join(apiRoot, `${protocol.protocolID}.ts`)).href);
   const decoderInput = protocol.decoderInput ?? decoderInputFor(protocol.protocolID);
   const output = await implementation.generateImages(
     imageModel(protocol, modelCost),
     { input: [{ type: "text", text: "create an image" }] },
     { apiKey: "fixture-key", maxRetries: 0, fetch: fakeFetch(decoderInput) },
   );
-  const events = [{ type: "responseStarted", responseID: output.responseId, providerID: output.provider, modelID: output.model }];
+  const events = [{ type: "responseStarted", responseID: output.responseId ?? null, providerID: output.provider, modelID: output.model }];
   for (let index = 0; index < output.output.length; index++) {
     const item = output.output[index];
     if (item.type === "text") events.push({ type: "textDelta", delta: item.text });
     if (item.type === "image") events.push({
-      type: "asset", id: `${output.responseId}-image-${index - output.output.filter((value, itemIndex) => itemIndex < index && value.type === "text").length}`,
+      type: "asset",
       kind: "image", mimeType: item.mimeType, dataBase64: item.data,
     });
   }
@@ -194,7 +194,7 @@ async function runImages(protocol, modelCost) {
     decoderInput: canonicalize(decoderInput),
     normalizedEvents: canonicalize(events),
     terminalReplay: canonicalTerminalImages(output),
-    source: { module: "packages/ai/src/api/openrouter-images.ts", entrypoint: "generateImages" },
+    source: { module: `packages/ai/src/api/${protocol.protocolID}.ts`, entrypoint: "generateImages" },
   };
 }
 
@@ -375,6 +375,17 @@ function decoderInputFor(protocolID) {
     };
   }
   if (protocolID === "openrouter-images") return {
+    kind: "http-json", status: 200, headers: {"content-type":"application/json"},
+    body: {model:"server-image-alias", data:[{b64_json:"iVA=",media_type:"image/png"}],
+      usage:{prompt_tokens:10,completion_tokens:4,prompt_tokens_details:{cached_tokens:3,cache_write_tokens:1},
+        completion_tokens_details:{reasoning_tokens:1,image_tokens:2}}},
+  };
+  if (protocolID === "pi-image") return {
+    kind: "http-json", status: 200, headers: {"content-type":"application/json"},
+    body: {model:"server-image-alias", responseId:"pi-image-response-1", output:[{type:"text",text:"created"},{type:"image",data:"iVA=",mimeType:"image/png"}],
+      usage:{input:7,output:4,cacheRead:2,cacheWrite:1,reasoning:1,imageOutput:2,totalTokens:14}},
+  };
+  if (protocolID === "openrouter-chat-images") return {
     kind: "http-json", status: 200, headers: { "content-type": "application/json" },
     body: { id: "image-response-1", model: "fixture-image", choices: [{ message: { role: "assistant", content: "created", images: [{ image_url: "data:image/png;base64,iVA=" }, { image_url: { url: "data:image/jpeg;base64,/9g=" } }, { image_url: "https://example.invalid/ignored" }] } }], usage: { prompt_tokens: 10, completion_tokens: 4, prompt_tokens_details: { cached_tokens: 3, cache_write_tokens: 1 } } },
   };

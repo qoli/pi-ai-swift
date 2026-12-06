@@ -51,6 +51,13 @@ extension JSONValue {
 }
 
 extension Dictionary where Key == String, Value == JSONValue {
+  func number(_ key: String) -> Double? {
+    switch self[key] {
+    case .integer(let value): Double(value)
+    case .number(let value): value
+    default: nil
+    }
+  }
   func string(_ key: String) -> String? { self[key]?.stringValue }
   func int(_ key: String) -> Int? { self[key]?.integerValue }
   func bool(_ key: String) -> Bool? { self[key]?.boolValue }

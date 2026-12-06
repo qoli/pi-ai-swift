@@ -102,7 +102,7 @@ struct ProviderResponseBranchClosureTests {
           #expect(
             providerBranchCanonicalSnapshot(
               snapshot,
-              images: protocolID == "openrouter-images"
+              images: ProviderImagesAdapter.protocolIDs.contains(protocolID)
             ) == expected.sourceOutcome.terminalReplay,
             "terminal replay drift for \(scenario.caseID)/\(protocolID)"
           )
@@ -208,7 +208,7 @@ private func providerResponseInput(
   protocolID: String,
   caseID: String
 ) -> (request: ProviderRequest, context: WireProtocolContext) {
-  let isImage = protocolID == "openrouter-images"
+  let isImage = ProviderImagesAdapter.protocolIDs.contains(protocolID)
   let providerID: String
   let modelID: String
   let baseURL: URL
@@ -333,7 +333,6 @@ private func providerBranchCanonicalEvent(_ event: ProviderEvent) -> JSONValue? 
   case .asset(let asset):
     return .object([
       "type": .string("asset"),
-      "id": .string(asset.id),
       "kind": .string(asset.kind.rawValue),
       "mimeType": .string(asset.mimeType),
       "dataBase64": .string(asset.data.base64EncodedString()),

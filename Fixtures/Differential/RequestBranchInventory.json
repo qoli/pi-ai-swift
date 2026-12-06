@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
   "requestCoverageStatus": "complete",
   "invalidSourceEvidence": {
     "tool-choice-required-request": "Pinned SimpleStreamOptions.toolChoice accepts only auto or none; required must be exercised through a protocol-specific stream oracle."
@@ -79,8 +79,10 @@
         "openai-codex-responses",
         "openai-completions",
         "openai-responses",
+        "openrouter-chat-images",
+        "pi-messages",
         "openrouter-images",
-        "pi-messages"
+        "pi-image"
       ],
       "variants": [
         "text",
@@ -97,8 +99,10 @@
           "openai-codex-responses",
           "openai-completions",
           "openai-responses",
+          "openrouter-chat-images",
+          "pi-messages",
           "openrouter-images",
-          "pi-messages"
+          "pi-image"
         ]
       },
       "sourceSymbols": [
@@ -122,8 +126,10 @@
             "openai-codex-responses",
             "openai-completions",
             "openai-responses",
+            "openrouter-chat-images",
+            "pi-messages",
             "openrouter-images",
-            "pi-messages"
+            "pi-image"
           ],
           "coversVariants": [
             "text"
@@ -150,7 +156,25 @@
         {
           "caseID": "openrouter-image-input",
           "protocols": [
+            "openrouter-chat-images"
+          ],
+          "coversVariants": [
+            "data-image"
+          ]
+        },
+        {
+          "caseID": "openrouter-images-mixed-input-options",
+          "protocols": [
             "openrouter-images"
+          ],
+          "coversVariants": [
+            "data-image"
+          ]
+        },
+        {
+          "caseID": "pi-image-mixed-input-options",
+          "protocols": [
+            "pi-image"
           ],
           "coversVariants": [
             "data-image"
@@ -1585,8 +1609,10 @@
         "openai-codex-responses",
         "openai-completions",
         "openai-responses",
+        "openrouter-chat-images",
+        "pi-messages",
         "openrouter-images",
-        "pi-messages"
+        "pi-image"
       ],
       "variants": [
         "max-present",
@@ -1669,8 +1695,10 @@
             "openai-codex-responses",
             "openai-completions",
             "openai-responses",
+            "openrouter-chat-images",
+            "pi-messages",
             "openrouter-images",
-            "pi-messages"
+            "pi-image"
           ],
           "coversVariants": [
             "max-present",
@@ -3558,10 +3586,10 @@
       ]
     },
     {
-      "id": "openrouter-images.input-output",
+      "id": "openrouter-chat-images.input-output",
       "required": true,
       "protocols": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "variants": [
         "text",
@@ -3572,7 +3600,7 @@
         "image-and-text-output"
       ],
       "sourceSymbols": [
-        "openrouter-images.buildParams"
+        "openrouter-chat-images.buildParams"
       ],
       "expected": "Image inputs become data URLs in order and modalities follow ImagesModel output capability.",
       "expressibility": "context",
@@ -3581,7 +3609,7 @@
         {
           "caseID": "openrouter-text-input",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "text"
@@ -3590,7 +3618,7 @@
         {
           "caseID": "openrouter-image-input",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "image"
@@ -3599,7 +3627,7 @@
         {
           "caseID": "openrouter-mixed-input",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "mixed"
@@ -3608,7 +3636,7 @@
         {
           "caseID": "openrouter-empty-input",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "empty"
@@ -3617,7 +3645,7 @@
         {
           "caseID": "openrouter-image-only-output",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "image-only-output"
@@ -3626,7 +3654,7 @@
         {
           "caseID": "openrouter-image-text-output",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "image-and-text-output"
@@ -4446,6 +4474,84 @@
         }
       ],
       "expressibility": "providerRequest"
+    },
+    {
+      "id": "images.explicit-options",
+      "required": true,
+      "protocols": [
+        "openrouter-chat-images",
+        "openrouter-images",
+        "pi-image"
+      ],
+      "variants": [
+        "inline-image",
+        "aspect-ratio",
+        "size",
+        "session"
+      ],
+      "variantProtocols": {
+        "inline-image": [
+          "openrouter-chat-images",
+          "openrouter-images",
+          "pi-image"
+        ],
+        "aspect-ratio": [
+          "openrouter-chat-images",
+          "openrouter-images",
+          "pi-image"
+        ],
+        "size": [
+          "openrouter-chat-images",
+          "openrouter-images",
+          "pi-image"
+        ],
+        "session": [
+          "pi-image"
+        ]
+      },
+      "sourceSymbols": [
+        "generateImages",
+        "postJsonRequest"
+      ],
+      "expected": "Each explicitly selected image API projects inline input, aspect ratio, size, and the supported session field.",
+      "status": "covered",
+      "expressibility": "providerRequest",
+      "cases": [
+        {
+          "caseID": "openrouter-chat-images-mixed-input-options",
+          "protocols": [
+            "openrouter-chat-images"
+          ],
+          "coversVariants": [
+            "inline-image",
+            "aspect-ratio",
+            "size"
+          ]
+        },
+        {
+          "caseID": "openrouter-images-mixed-input-options",
+          "protocols": [
+            "openrouter-images"
+          ],
+          "coversVariants": [
+            "inline-image",
+            "aspect-ratio",
+            "size"
+          ]
+        },
+        {
+          "caseID": "pi-image-mixed-input-options",
+          "protocols": [
+            "pi-image"
+          ],
+          "coversVariants": [
+            "inline-image",
+            "aspect-ratio",
+            "size",
+            "session"
+          ]
+        }
+      ]
     }
   ]
 }

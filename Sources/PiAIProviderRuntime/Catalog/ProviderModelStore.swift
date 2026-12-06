@@ -286,12 +286,12 @@ actor ProviderModelStore {
       imageGeneration = false
     case nil:
       // Accepted catalogs predate typed image records.
-      imageGeneration = protocolID == "openrouter-images"
+      imageGeneration = ProviderImagesAdapter.protocolIDs.contains(protocolID)
     default:
       return nil
     }
     let inputs = object.modelStoreStringArray("input")
-    guard !inputs.isEmpty, Set(inputs).isSubset(of: ["text", "image"]) else {
+    guard imageGeneration || !inputs.isEmpty, Set(inputs).isSubset(of: ["text", "image"]) else {
       throw failure(
         .upstreamDrift,
         providerID: providerID,
@@ -405,12 +405,29 @@ actor ProviderModelStore {
         metadata: raw.metadata
       )
     }
-    for raw in config.classifiers ?? [] {
+    for raw in config.decision ?? [] {
       guard var value = raw.objectValue, value.string("id") != nil, value.string("name") != nil,
         value.array("input") != nil, value.object("cost") != nil, value.int("contextWindow") != nil
       else { continue }
       value["type"] = .string("classifier")
       value["api"] = .string("pi-decision")
+      value["provider"] = .string(providerID)
+      value["baseUrl"] = .string(config.baseUrl)
+      if let record = try decodeBundledRecord(
+        .object(value), providerID: providerID, providerBaseURL: config.baseUrl)
+      {
+        records.append(record)
+      }
+    }
+    for raw in config.images ?? [] {
+      guard var value = raw.objectValue, value.string("id") != nil, value.string("name") != nil,
+        let input = value.array("input"), let output = value.array("output"),
+        output.contains(.string("image")), value.object("cost") != nil
+      else { continue }
+      value["input"] = .array(input.filter { [.string("text"), .string("image")].contains($0) })
+      value["output"] = .array(output.filter { [.string("text"), .string("image")].contains($0) })
+      value["type"] = .string("image")
+      value["api"] = .string("pi-image")
       value["provider"] = .string(providerID)
       value["baseUrl"] = .string(config.baseUrl)
       if let record = try decodeBundledRecord(
@@ -654,7 +671,8 @@ private struct BundledProviderDocument: Decodable {
 private struct RadiusGatewayConfigDocument: Decodable {
   let baseUrl: String
   let models: [RadiusGatewayModelDocument]
-  let classifiers: [JSONValue]?
+  let decision: [JSONValue]?
+  let images: [JSONValue]?
 }
 
 private struct RadiusGatewayModelDocument: Decodable {

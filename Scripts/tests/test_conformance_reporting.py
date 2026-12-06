@@ -369,6 +369,18 @@ class ConformanceReportingTests(unittest.TestCase):
             path.parent.mkdir(parents=True)
             path.write_text(json.dumps(audit))
             self.assertEqual(len(CONFORMANCE.load_scope_audit(repo, upstream, manifest, "0" * 40)), 1)
+            added = {**audit["cases"][0], "name": "new caller case"}
+            candidate = {"baseRevision": "0" * 40, "revision": "1" * 40,
+                         "scopeCaseAdditions": [added], "scopeSourceHashes": {},
+                         "scopeRuleReplacements": {}}
+            self.assertEqual(len(CONFORMANCE.load_scope_audit(
+                repo, upstream, manifest, "1" * 40, candidate=candidate)), 2)
+            candidate["scopeCaseAdditions"] = [audit["cases"][0]]
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                CONFORMANCE.load_scope_audit(repo, upstream, manifest, "1" * 40, candidate=candidate)
+            candidate["scopeCaseAdditions"] = [{**added, "testSHA256": "f" * 64}]
+            with self.assertRaisesRegex(ValueError, "source drift"):
+                CONFORMANCE.load_scope_audit(repo, upstream, manifest, "1" * 40, candidate=candidate)
             for changed in [contract, test, source]:
                 original = changed.read_bytes()
                 changed.write_text("changed")

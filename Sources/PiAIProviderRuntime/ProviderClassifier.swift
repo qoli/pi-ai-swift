@@ -98,15 +98,20 @@ public struct ProviderClassifierUsage: Sendable, Equatable, Codable {
   public let cacheReadTokens: Double?
   public let cacheWriteTokens: Double?
   public let totalTokens: Double?
+  public let reasoningTokens: Double?
+  public let imageOutputTokens: Double?
   public init(
     inputTokens: Double, outputTokens: Double, cost: ProviderUsageCost,
-    cacheReadTokens: Double = 0, cacheWriteTokens: Double = 0, totalTokens: Double? = nil
+    cacheReadTokens: Double = 0, cacheWriteTokens: Double = 0, totalTokens: Double? = nil,
+    reasoningTokens: Double? = nil, imageOutputTokens: Double? = nil
   ) {
     self.inputTokens = inputTokens
     self.outputTokens = outputTokens
     self.cost = cost
     self.cacheReadTokens = cacheReadTokens
     self.cacheWriteTokens = cacheWriteTokens
+    self.reasoningTokens = reasoningTokens
+    self.imageOutputTokens = imageOutputTokens
     self.totalTokens =
       totalTokens ?? inputTokens + outputTokens + cacheReadTokens + cacheWriteTokens
   }

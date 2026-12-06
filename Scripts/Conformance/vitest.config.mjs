@@ -204,6 +204,10 @@ export default defineConfig({
           appendGrammarToolInputJsonDelta: "sampling.grammar-buffer", closeGrammarToolInputJson: "sampling.grammar-buffer",
         } : {}),
         ...(id.endsWith("/openai-responses-shared.ts") ? { convertResponsesTools: "sampling.tools" } : {}),
+        ...(id.endsWith("/openai-completions-reasoning.ts") ? {
+          decodeThinkingSignature: "completions.signature.decode", encodeThinkingSignature: "completions.signature.encode",
+          decodeLegacyToolCallReasoningDetail: "completions.signature.legacy",
+        } : {}),
         ...(id.endsWith("/llama-cpp-classify.ts") ? Object.fromEntries(
           ["renderQuestion", "labelProbabilities", "peakConfidence", "answerFromProbabilities", "llamaServerRoot"].map(name => [name, "classifier." + name])) : {}),
       } : {};
@@ -230,6 +234,9 @@ export default defineConfig({
         return path.join(directory, "offline-credentials.mjs");
       }
       if (implementation !== "swift") return;
+      if (importer && path.resolve(path.dirname(importer), source) === path.join(upstream, "packages/ai/src/api/openai-completions-reasoning.ts")) {
+        return path.join(directory, "completions-reasoning.mjs");
+      }
       if (importer && path.resolve(path.dirname(importer), source) === path.join(upstream, "packages/ai/src/utils/sse.ts")) {
         return path.join(directory, "sse.mjs");
       }
@@ -337,7 +344,7 @@ export default defineConfig({
           ["anthropic-messages.ts", "openai-completions.ts", "openai-responses.ts",
            "azure-openai-responses.ts", "google-generative-ai.ts", "google-vertex.ts",
            "mistral-conversations.ts", "pi-messages.ts", "bedrock-converse-stream.ts",
-           "openai-codex-responses.ts", "openrouter-images.ts"].includes(path.basename(absolute))) {
+           "openai-codex-responses.ts", "openrouter-images.ts", "openrouter-chat-images.ts", "pi-image.ts"].includes(path.basename(absolute))) {
         return bridge;
       }
     },

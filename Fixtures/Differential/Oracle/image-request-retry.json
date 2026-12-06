@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "id": "pi-image-default",
+      "maximumRetries": null,
+      "protocolID": "pi-image",
+      "requests": 3,
+      "stopReason": "stop"
+    },
+    {
+      "id": "pi-image-zero",
+      "maximumRetries": 0,
+      "protocolID": "pi-image",
+      "requests": 1,
+      "stopReason": "error"
+    },
+    {
+      "id": "openrouter-images-default",
+      "maximumRetries": null,
+      "protocolID": "openrouter-images",
+      "requests": 1,
+      "stopReason": "error"
+    },
+    {
+      "id": "openrouter-images-zero",
+      "maximumRetries": 0,
+      "protocolID": "openrouter-images",
+      "requests": 1,
+      "stopReason": "error"
+    },
+    {
+      "id": "openrouter-chat-images-default",
+      "maximumRetries": null,
+      "protocolID": "openrouter-chat-images",
+      "requests": 1,
+      "stopReason": "error"
+    },
+    {
+      "id": "openrouter-chat-images-zero",
+      "maximumRetries": 0,
+      "protocolID": "openrouter-chat-images",
+      "requests": 1,
+      "stopReason": "error"
+    }
+  ],
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
+}

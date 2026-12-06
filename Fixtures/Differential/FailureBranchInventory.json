@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
   "failureCoverageStatus": "complete",
   "evidenceSources": [
     {
@@ -74,8 +74,10 @@
         "openai-codex-responses",
         "openai-completions",
         "openai-responses",
+        "openrouter-chat-images",
+        "pi-messages",
         "openrouter-images",
-        "pi-messages"
+        "pi-image"
       ],
       "variants": [
         "non-success-status",
@@ -100,8 +102,10 @@
             "openai-codex-responses",
             "openai-completions",
             "openai-responses",
+            "openrouter-chat-images",
+            "pi-messages",
             "openrouter-images",
-            "pi-messages"
+            "pi-image"
           ],
           "coversVariants": [
             "non-success-status",
@@ -123,8 +127,10 @@
         "openai-codex-responses",
         "openai-completions",
         "openai-responses",
+        "openrouter-chat-images",
+        "pi-messages",
         "openrouter-images",
-        "pi-messages"
+        "pi-image"
       ],
       "variants": [
         "malformed-syntax",
@@ -150,8 +156,10 @@
             "openai-codex-responses",
             "openai-completions",
             "openai-responses",
+            "openrouter-chat-images",
+            "pi-messages",
             "openrouter-images",
-            "pi-messages"
+            "pi-image"
           ],
           "coversVariants": [
             "malformed-syntax",
@@ -223,8 +231,10 @@
         "openai-codex-responses",
         "openai-completions",
         "openai-responses",
+        "openrouter-chat-images",
+        "pi-messages",
         "openrouter-images",
-        "pi-messages"
+        "pi-image"
       ],
       "variants": [
         "wire-declared-error",
@@ -250,8 +260,10 @@
             "openai-codex-responses",
             "openai-completions",
             "openai-responses",
+            "openrouter-chat-images",
+            "pi-messages",
             "openrouter-images",
-            "pi-messages"
+            "pi-image"
           ],
           "coversVariants": [
             "wire-declared-error",
@@ -273,8 +285,10 @@
         "openai-codex-responses",
         "openai-completions",
         "openai-responses",
+        "openrouter-chat-images",
+        "pi-messages",
         "openrouter-images",
-        "pi-messages"
+        "pi-image"
       ],
       "variants": [
         "source-aborted",
@@ -301,8 +315,10 @@
             "openai-codex-responses",
             "openai-completions",
             "openai-responses",
+            "openrouter-chat-images",
+            "pi-messages",
             "openrouter-images",
-            "pi-messages"
+            "pi-image"
           ],
           "coversVariants": [
             "source-aborted",
@@ -600,10 +616,10 @@
       ]
     },
     {
-      "id": "openrouter-images.failure-branches",
+      "id": "openrouter-chat-images.failure-branches",
       "required": true,
       "protocols": [
-        "openrouter-images"
+        "openrouter-chat-images"
       ],
       "variants": [
         "invalid-base64",
@@ -624,7 +640,7 @@
         {
           "caseID": "openrouter-invalid-base64",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "invalid-base64"
@@ -633,7 +649,7 @@
         {
           "caseID": "openrouter-missing-id",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "missing-id"
@@ -642,7 +658,7 @@
         {
           "caseID": "openrouter-provider-error",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "provider-error"
@@ -651,7 +667,7 @@
         {
           "caseID": "openrouter-http-error",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "http-error"
@@ -660,7 +676,7 @@
         {
           "caseID": "openrouter-malformed-json",
           "protocols": [
-            "openrouter-images"
+            "openrouter-chat-images"
           ],
           "coversVariants": [
             "malformed-json"

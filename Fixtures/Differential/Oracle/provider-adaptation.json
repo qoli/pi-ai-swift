@@ -1173,7 +1173,138 @@
         "provider": "radius",
         "stopReason": "error"
       }
+    },
+    {
+      "auxiliary": [],
+      "delays": [],
+      "id": "pi-decision-usage-splits",
+      "requests": [
+        {
+          "body": {
+            "context": {
+              "questions": {
+                "approved": {
+                  "criteria": {
+                    "false": "No",
+                    "true": "Yes"
+                  },
+                  "instructions": "Approve?",
+                  "type": "bool"
+                }
+              },
+              "state": {
+                "alpha": "synthetic state",
+                "zeta": 1
+              }
+            },
+            "model": "system-one-bool",
+            "options": {
+              "sessionId": "fixture-decision-session"
+            }
+          },
+          "headers": {
+            "authorization": "Bearer fixture-key",
+            "content-type": "application/json"
+          },
+          "url": "https://radius.example/v1/decision"
+        }
+      ],
+      "result": {
+        "answers": {
+          "approved": {
+            "probability": 0.8,
+            "type": "bool"
+          }
+        },
+        "api": "pi-decision",
+        "model": "system-one-bool",
+        "provider": "radius",
+        "stopReason": "stop",
+        "usage": {
+          "cacheRead": 3,
+          "cacheWrite": 1,
+          "cost": {
+            "cacheRead": 1.5e-06,
+            "cacheWrite": 7e-07,
+            "input": 1.2e-05,
+            "output": 1.6e-05,
+            "total": 3.02e-05,
+            "totalFromProvider": false
+          },
+          "imageOutput": 1.5,
+          "input": 12,
+          "output": 2,
+          "reasoning": 0.5,
+          "totalTokens": 18
+        }
+      }
+    },
+    {
+      "auxiliary": [],
+      "delays": [],
+      "id": "pi-decision-authoritative-usage-splits",
+      "requests": [
+        {
+          "body": {
+            "context": {
+              "questions": {
+                "approved": {
+                  "criteria": {
+                    "false": "No",
+                    "true": "Yes"
+                  },
+                  "instructions": "Approve?",
+                  "type": "bool"
+                }
+              },
+              "state": {
+                "alpha": "synthetic state",
+                "zeta": 1
+              }
+            },
+            "model": "system-one-bool",
+            "options": {
+              "sessionId": "fixture-decision-session"
+            }
+          },
+          "headers": {
+            "authorization": "Bearer fixture-key",
+            "content-type": "application/json"
+          },
+          "url": "https://radius.example/v1/decision"
+        }
+      ],
+      "result": {
+        "answers": {
+          "approved": {
+            "probability": 0.8,
+            "type": "bool"
+          }
+        },
+        "api": "pi-decision",
+        "model": "system-one-bool",
+        "provider": "radius",
+        "responseId": "fixture-decision-response",
+        "stopReason": "stop",
+        "usage": {
+          "cacheRead": 3,
+          "cacheWrite": 1,
+          "cost": {
+            "cacheRead": 0.3,
+            "cacheWrite": 0.4,
+            "input": 0.1,
+            "output": 0.2,
+            "total": 1,
+            "totalFromProvider": true
+          },
+          "imageOutput": 1.5,
+          "input": 12,
+          "output": 2,
+          "reasoning": 0.5,
+          "totalTokens": 18
+        }
+      }
     }
   ],
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe"
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
 }

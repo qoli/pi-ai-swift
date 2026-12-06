@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/earendil-works/pi.git",
-  "revision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
-  "packageVersion": "1.6.1",
+  "revision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
+  "packageVersion": "1.8.0",
   "entries": [
     {
       "protocolID": "anthropic-messages",
@@ -112,9 +112,9 @@
         "Scripts/Conformance/strict-tool-limits.mjs",
         "Scripts/Conformance/suites.json"
       ],
-      "upstreamSourceSHA256": "3b92693fde128dd67231444054c41c6486229957c2211534333b925e9253dce4",
+      "upstreamSourceSHA256": "14b7728e29eaee23ddf01755c5339f8af2905c9eb7004cf8eca2abc675ba887f",
       "upstreamTestSHA256": "01a9e30680f865834eac5ea8bbb1b09a06fe391a9e659f17a82e8c9d7712552d",
-      "swiftEvidenceSHA256": "1683b3cfc8f7bcb0a0b1e8d8ced853b37128c35b8dfc26bd4bdda994376554f8"
+      "swiftEvidenceSHA256": "08a20809d73cf05686b27d1b7737397f77ef70ade3dd72b0a110372ec953e14f"
     },
     {
       "protocolID": "azure-openai-responses",
@@ -182,8 +182,8 @@
         "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testClientIdentityHeadersMatchPinnedSource"
       ],
       "upstreamSourceSHA256": "ab23fbf9519209a5d96b0900fb3ec72c7234b782651289c43aa3017795777ba5",
-      "upstreamTestSHA256": "2630d5b6bc56090ac02bd9c23b228ee875b45c9f0122dc7a631da25c1fb6e773",
-      "swiftEvidenceSHA256": "e1cbbcb4bf2c08220eb98d0a61d2a5d26b8b3ec4728411389ef9d09634e1e9ba"
+      "upstreamTestSHA256": "015db0b54d643042bbcb249eb0cf1fcda23590c0f769d243098c97f1fcf60594",
+      "swiftEvidenceSHA256": "670743b8d2e3f8c051a7f88a35eab8f4ef804e4dfd4acc01784bb50afaf27d8c"
     },
     {
       "protocolID": "bedrock-converse-stream",
@@ -280,9 +280,9 @@
         "Scripts/Conformance/strict-tool-limits.mjs",
         "Scripts/Conformance/suites.json"
       ],
-      "upstreamSourceSHA256": "0a977ddeff811b11d63307b42f1d084642269123be8ea2486ef20fea55132d4e",
-      "upstreamTestSHA256": "fa735af08e7df5063caf3803fc1494e3ed52bf3f3538c12fee54819a430ee7f7",
-      "swiftEvidenceSHA256": "eb2bd34f4e3064c934e3061753b636ece981cf9b8b62e71c279a5abc9d26edca"
+      "upstreamSourceSHA256": "b5de39a6bf2188a6532dc97e6cffe7eb8eaaf29acb45dbf5785340b1a24392a6",
+      "upstreamTestSHA256": "b9ace5d56addc53adc0379f5822beb983b2c4b6601db928c674fd2751491e785",
+      "swiftEvidenceSHA256": "182ec4cd1735eeee6f8656720c8b835f4cea6df24c772e404121850e270f6711"
     },
     {
       "protocolID": "google-generative-ai",
@@ -345,9 +345,9 @@
         "Scripts/Conformance/memory-observer.mjs",
         "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testGooglePromptBlocksAndAdditionalStopReasonsMatchPinnedSource"
       ],
-      "upstreamSourceSHA256": "8e794a730a7f3b2970080556f14d49d5134cbc861d562463271ad1a56e80c514",
-      "upstreamTestSHA256": "ef74de947a5a724abc397abe11f7707196e7f69cced579f71ce5100baa0cefdd",
-      "swiftEvidenceSHA256": "d33cf3142cc75e17b8f4a3ac6d0bbb5f1d3fe15ab56251771139153998976da9"
+      "upstreamSourceSHA256": "966b5d035a5adf8ac8ea92ec4f42f4bbbe72be084af4916c02748651e4dc85d8",
+      "upstreamTestSHA256": "2fd53ea9556a6502a94cb8621f0fd66c25ffe74f97cf85a504774c8d20b0c00f",
+      "swiftEvidenceSHA256": "c2796a1da9abc8ae746a0de8e42f9c7f105cea6af7119d12167e6c3cf58c02c5"
     },
     {
       "protocolID": "google-vertex",
@@ -417,9 +417,9 @@
         "Tests/PiAIProviderRuntimeTests/CloudAuthorizationTests.swift#federationReusesOnlyTheCurrentCredentialSource",
         "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testGooglePromptBlocksAndAdditionalStopReasonsMatchPinnedSource"
       ],
-      "upstreamSourceSHA256": "a1e845c2ee2aabf9b0bca904ff87910fc4b4b92b8925ee3b86419b2145033a94",
-      "upstreamTestSHA256": "bf89285cd9942acdc2dcdfcb1001cb2f84e02f796252627dcef29f4966dcf9ef",
-      "swiftEvidenceSHA256": "249287081750bc2bed3cfbc3e7af784f2ab3b772a2e2f93dffc73da28ebaca8a"
+      "upstreamSourceSHA256": "9f3c479c28f6235c30add475c1738a1a2e4adba9fc7e71b1413269ee6a7b9195",
+      "upstreamTestSHA256": "1387465fc6f55ca13f42424dae78178e27660b2611cb18bb83c74448c3875d35",
+      "swiftEvidenceSHA256": "3662033472f990eb032ff279349eeb08f1ecded4b0fb49a5c9a4894f980b04e1"
     },
     {
       "protocolID": "mistral-conversations",
@@ -492,8 +492,8 @@
         "Scripts/Conformance/memory-observer.mjs"
       ],
       "upstreamSourceSHA256": "67a5628459b79f3bf5dc291d4c83c7260377753e140bbf5daee4882246d935ee",
-      "upstreamTestSHA256": "56e63207e5479c410465c6250b1698b1592e95292b99e32e38dcf329cc772e35",
-      "swiftEvidenceSHA256": "9a75c44d52e20c5ca1aa524eaff38505b6d3bdd134f125cbf09dd66ccb796f8b"
+      "upstreamTestSHA256": "d52f8de81895b99faf9956f97f5d610583031c25e11041fe98a25f09c658fd5e",
+      "swiftEvidenceSHA256": "a6a71625cc81d1ccd742aa6a089e20c4fa8b745b6443ca86cc4fd6e69a2cf3ed"
     },
     {
       "protocolID": "openai-codex-responses",
@@ -567,9 +567,9 @@
         "Tests/PiAIProviderRuntimeTests/CodexTransportTests.swift#toolCallbackFailureNeverSelectsAnotherTransport",
         "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testCodexToolCallbackFailureDoesNotSelectSSE"
       ],
-      "upstreamSourceSHA256": "2bfb018bf21b30386fc217e5d0c884e5e0a243b909a44703819c7b0af4d982da",
+      "upstreamSourceSHA256": "482d3db8d884a2fbd7ef1ffa311fd0e630c9e4ec54bc1009687543e14fe16c75",
       "upstreamTestSHA256": "2d17bfe31407a35ac0374f5f7f16c3034ffc9b8c033ab9cc3dd8c9a68a69637a",
-      "swiftEvidenceSHA256": "a68464aec08f2ee755a21ea3593fe450b61f9b4b2afaa79470668c09a2ba419d"
+      "swiftEvidenceSHA256": "87ec5b4355031f0f967deeee936b4795831b14a71d03ae6e97c4d749bd1f9041"
     },
     {
       "protocolID": "openai-completions",
@@ -582,7 +582,8 @@
         "packages/ai/src/api/simple-options.ts",
         "packages/ai/src/models.ts",
         "packages/ai/src/providers/opencode.ts",
-        "packages/ai/src/providers/opencode-headers.ts"
+        "packages/ai/src/providers/opencode-headers.ts",
+        "packages/ai/src/api/openai-completions-reasoning.ts"
       ],
       "upstreamTests": [
         "packages/ai/test/azure-openai-completions.test.ts",
@@ -600,7 +601,9 @@
         "packages/ai/test/streaming-tool-arguments.test.ts",
         "packages/ai/test/transcript-tool-changes.test.ts",
         "packages/ai/test/openai-completions-non-null-assistant-content.test.ts",
-        "packages/ai/test/openai-reasoning-replay-e2e.test.ts"
+        "packages/ai/test/openai-reasoning-replay-e2e.test.ts",
+        "packages/ai/test/openai-completions-reasoning.test.ts",
+        "packages/ai/test/openai-completions-reasoning-opaque.test.ts"
       ],
       "swiftEvidence": [
         "Tests/PiAIProviderRuntimeTests/OpenAICompletionsAdapterTests.swift#honorsModelCompatibilityAndNormalizesToolStream",
@@ -685,9 +688,9 @@
         "Scripts/Conformance/StreamLifetime.swift",
         "Scripts/Conformance/memory-observer.mjs"
       ],
-      "upstreamSourceSHA256": "b73ed60ca6bb45b4ae0d1449ab06beff51cec22a0578745d7627c68dfada2c1f",
-      "upstreamTestSHA256": "d077b8c7290139e90e62e598983e96c4b6f31ce3551068ec154f77567320f406",
-      "swiftEvidenceSHA256": "2cac88fefda505df64d782c923beb379e1e302a2da7acde5359c3c0060a6ea14"
+      "upstreamSourceSHA256": "bea194dfb2c2dd62268bb198db91ddbb0857625ba623516d11f058878a5b3912",
+      "upstreamTestSHA256": "c69bbfe5d70655b00c741d6581d31172353984bd38aa3c9f7f38305fdd185a5b",
+      "swiftEvidenceSHA256": "fabfd9ba2ab54e5ee9e9334377de49e8ba8dc509a75bda52f90e5f6f278e891c"
     },
     {
       "protocolID": "openai-responses",
@@ -773,20 +776,22 @@
       ],
       "upstreamSourceSHA256": "eb5a7c63b24465802d49340959436a99bdae82739316436bbd1a7f17138d1860",
       "upstreamTestSHA256": "1a4029ea9000fbfa3bdd5881b61a2d51c32794f0c7daa294b68bd4e0beb39f17",
-      "swiftEvidenceSHA256": "8c7a6ef8c71926df7d0d1c978d0e7b1a3ac3ec8e8de3fe6c49ba1daa9d1c515c"
+      "swiftEvidenceSHA256": "7ee3f13157f071ebc866ca2999102f02f39a6ff7130692e664e4297d7b9ae6a0"
     },
     {
-      "protocolID": "openrouter-images",
-      "areaID": "wire-openrouter-images",
+      "protocolID": "openrouter-chat-images",
+      "areaID": "wire-openrouter-chat-images",
       "upstreamSources": [
-        "packages/ai/src/api/openrouter-images.ts",
-        "packages/ai/src/api/openrouter-images.lazy.ts",
-        "packages/ai/src/providers/openrouter.ts"
+        "packages/ai/src/api/openrouter-chat-images.ts",
+        "packages/ai/src/api/openrouter-chat-images.lazy.ts",
+        "packages/ai/src/providers/openrouter.ts",
+        "packages/ai/src/api/openrouter-images-shared.ts"
       ],
       "upstreamTests": [
         "packages/ai/test/image-model-data.test.ts",
         "packages/ai/test/openrouter-images.test.ts",
-        "packages/ai/test/provider-error-body-passthrough.test.ts"
+        "packages/ai/test/provider-error-body-passthrough.test.ts",
+        "packages/ai/test/openrouter-chat-images.test.ts"
       ],
       "swiftEvidence": [
         "Tests/PiAIProviderRuntimeTests/OpenRouterImagesAdapterTests.swift#encodesImageRequestAndNormalizesTextAssetsUsageAndTerminal",
@@ -804,11 +809,95 @@
         "Scripts/pi-ai-tool-arguments-oracle.mjs",
         "Scripts/Conformance/provider-retry.mjs",
         "Scripts/Conformance/RetryProbe.swift",
-        "Tests/PiAIProviderRuntimeTests/FixtureHTTPBody.swift"
+        "Tests/PiAIProviderRuntimeTests/FixtureHTTPBody.swift",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryTests.swift#imageRetryDefaultsAndExplicitZeroMatchPinnedSource",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryFixtures.swift",
+        "Scripts/pi-ai-image-retry-oracle.mjs",
+        "Fixtures/Differential/Cases/image-request-retry.json",
+        "Fixtures/Differential/Oracle/image-request-retry.json"
       ],
-      "upstreamSourceSHA256": "231930633df0f323a68ac67524269a66a6177d2c0cdcab8a5b6bd8aa7b45f8cf",
-      "upstreamTestSHA256": "9a8ab6b6156e94356b98e80f058b02bf5f94ae45b50c940ae861a9f2c8384a94",
-      "swiftEvidenceSHA256": "1a8216fc5cd14a9d5427c0915e397af96c5a1b9454ad305451843a91a088ac8a"
+      "upstreamSourceSHA256": "6d884ca1c36d1c125453ec9d9465adab7ef21033c16c1b418484b811766de7ad",
+      "upstreamTestSHA256": "39d40bd9af04793e6b0c8bf8e472095daa49cf269842c12682d0d07b202182d3",
+      "swiftEvidenceSHA256": "51d96598fdaa90e5f70de1e84e8a8138bb7754858fb1ff00e31e430424252f1b"
+    },
+    {
+      "protocolID": "openrouter-images",
+      "areaID": "wire-openrouter-images",
+      "upstreamSources": [
+        "packages/ai/src/api/openrouter-images.ts",
+        "packages/ai/src/api/openrouter-images.lazy.ts",
+        "packages/ai/src/api/json-request.ts",
+        "packages/ai/src/api/openrouter-images-shared.ts"
+      ],
+      "upstreamTests": [
+        "packages/ai/test/openrouter-images.test.ts",
+        "packages/ai/test/fetch-option.test.ts"
+      ],
+      "swiftEvidence": [
+        "Tests/PiAIProviderRuntimeTests/OpenRouterImagesAdapterTests.swift#encodesImageRequestAndNormalizesTextAssetsUsageAndTerminal",
+        "Tests/PiAIProviderRuntimeTests/SourceDerivedResponseDifferentialTests.swift#responseIdentityMatchesSourceForAliasesAndLateModelMetadata",
+        "Fixtures/Differential/Cases/response-rich.json",
+        "Fixtures/Differential/Oracle/response-rich.json",
+        "Scripts/pi-ai-response-oracle.mjs",
+        "Scripts/check-differential-coverage.py",
+        "Scripts/tests/test_identity_coverage.py",
+        "Scripts/pi-ai-emission-snapshots.mjs",
+        "Tests/PiAIProviderRuntimeTests/SourceDerivedResponseDifferentialTests.swift",
+        "Tests/PiAIProviderRuntimeTests/CompletedToolArgumentsTests.swift",
+        "Fixtures/Differential/Cases/tool-arguments.json",
+        "Fixtures/Differential/Oracle/tool-arguments.json",
+        "Scripts/pi-ai-tool-arguments-oracle.mjs",
+        "Scripts/Conformance/provider-retry.mjs",
+        "Scripts/Conformance/RetryProbe.swift",
+        "Tests/PiAIProviderRuntimeTests/FixtureHTTPBody.swift",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryTests.swift#imageRetryDefaultsAndExplicitZeroMatchPinnedSource",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryFixtures.swift",
+        "Scripts/pi-ai-image-retry-oracle.mjs",
+        "Fixtures/Differential/Cases/image-request-retry.json",
+        "Fixtures/Differential/Oracle/image-request-retry.json"
+      ],
+      "upstreamSourceSHA256": "d70ff1555a4558e4296a5e2026cbba70fbb5a1774606ca53e8f9fe9b78ee62a8",
+      "upstreamTestSHA256": "687fb117ebd662b79ef8cf134ef2ffc68793ac87de00a9c0a7238ebe36823c60",
+      "swiftEvidenceSHA256": "51d96598fdaa90e5f70de1e84e8a8138bb7754858fb1ff00e31e430424252f1b"
+    },
+    {
+      "protocolID": "pi-image",
+      "areaID": "wire-pi-image",
+      "upstreamSources": [
+        "packages/ai/src/api/pi-image.ts",
+        "packages/ai/src/api/pi-image.lazy.ts",
+        "packages/ai/src/api/json-request.ts"
+      ],
+      "upstreamTests": [
+        "packages/ai/test/pi-image.test.ts",
+        "packages/ai/test/fetch-option.test.ts"
+      ],
+      "swiftEvidence": [
+        "Tests/PiAIProviderRuntimeTests/OpenRouterImagesAdapterTests.swift#encodesImageRequestAndNormalizesTextAssetsUsageAndTerminal",
+        "Tests/PiAIProviderRuntimeTests/SourceDerivedResponseDifferentialTests.swift#responseIdentityMatchesSourceForAliasesAndLateModelMetadata",
+        "Fixtures/Differential/Cases/response-rich.json",
+        "Fixtures/Differential/Oracle/response-rich.json",
+        "Scripts/pi-ai-response-oracle.mjs",
+        "Scripts/check-differential-coverage.py",
+        "Scripts/tests/test_identity_coverage.py",
+        "Scripts/pi-ai-emission-snapshots.mjs",
+        "Tests/PiAIProviderRuntimeTests/SourceDerivedResponseDifferentialTests.swift",
+        "Tests/PiAIProviderRuntimeTests/CompletedToolArgumentsTests.swift",
+        "Fixtures/Differential/Cases/tool-arguments.json",
+        "Fixtures/Differential/Oracle/tool-arguments.json",
+        "Scripts/pi-ai-tool-arguments-oracle.mjs",
+        "Scripts/Conformance/provider-retry.mjs",
+        "Scripts/Conformance/RetryProbe.swift",
+        "Tests/PiAIProviderRuntimeTests/FixtureHTTPBody.swift",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryTests.swift#imageRetryDefaultsAndExplicitZeroMatchPinnedSource",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryFixtures.swift",
+        "Scripts/pi-ai-image-retry-oracle.mjs",
+        "Fixtures/Differential/Cases/image-request-retry.json",
+        "Fixtures/Differential/Oracle/image-request-retry.json"
+      ],
+      "upstreamSourceSHA256": "01a8d2930367168599dbbaea19fe93c6668680ecda68a2fd6edf43361ae2a613",
+      "upstreamTestSHA256": "c3156418380cf1622ff1d35a8b4a7549bfe594f86f02829e6f8d83e28ef62a4e",
+      "swiftEvidenceSHA256": "51d96598fdaa90e5f70de1e84e8a8138bb7754858fb1ff00e31e430424252f1b"
     },
     {
       "protocolID": "pi-messages",
@@ -840,8 +929,8 @@
         "Scripts/Conformance/memory-observer.mjs"
       ],
       "upstreamSourceSHA256": "8b8a112cde40a648738d5112911d185464744c1f15813633432b975931d62f51",
-      "upstreamTestSHA256": "468f74470e7b4594228cb7a415a449b2e0967385a51015622746094664589f22",
-      "swiftEvidenceSHA256": "cf6972c77d889cdbbb15084a534ad18c690d17e02a2f234b072290ee631193f4"
+      "upstreamTestSHA256": "d1820a336acd032ca314cfa4ac9dfdfb1f00e2418685140700fe964a87b4c4fb",
+      "swiftEvidenceSHA256": "65c26ee8c5309328eb50425cfebe88824cb973c1884215fbc24489dbf265b86e"
     }
   ]
 }

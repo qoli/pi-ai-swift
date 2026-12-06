@@ -25,7 +25,9 @@ async function capture(item) {
   switch (item.protocolID) {
     case "pi-messages": return capturePi(item.caseID);
     case "mistral-conversations": return captureMistral(item.caseID);
-    case "openrouter-images": return captureOpenRouter(item.caseID);
+    case "openrouter-chat-images":
+    case "openrouter-images":
+    case "pi-image": return captureOpenRouter(item.caseID, item.protocolID);
     default: throw new Error(`unsupported protocol: ${item.protocolID}`);
   }
 }
@@ -179,25 +181,26 @@ function mistralOptions(caseID) {
   return options;
 }
 
-async function captureOpenRouter(caseID) {
-  const api = await import(pathToFileURL(path.join(upstreamRoot, "packages/ai/src/api/openrouter-images.ts")).href);
+async function captureOpenRouter(caseID, protocolID) {
+  const api = await import(pathToFileURL(path.join(upstreamRoot, `packages/ai/src/api/${protocolID}.ts`)).href);
   const input = caseID.includes("empty") ? []
     : caseID.includes("mixed") ? [{ type: "text", text: "Draw" }, { type: "image", data: "AQI=", mimeType: "image/png" }]
       : caseID.includes("image-input") ? [{ type: "image", data: "AQI=", mimeType: "image/png" }]
         : [{ type: "text", text: "Draw" }];
   const output = caseID === "openrouter-image-text-output" ? ["image", "text"] : ["image"];
   const model = {
-    id: "openrouter/fixture-image", name: "Fixture Image", api: "openrouter-images", provider: "openrouter",
+    id: "openrouter/fixture-image", name: "Fixture Image", api: protocolID, provider: "openrouter",
     baseUrl: "https://openrouter.ai/api/v1", input: ["text", "image"], output,
     cost: zeroCost(),
   };
   let payload;
   await api.generateImages(model, { input }, {
     apiKey: "fixture-key",
+    ...(caseID.endsWith("-options") ? {aspectRatio:"16:9", size:"2K", sessionId:"image-session", metadata:{fixture:true}} : {}),
     onPayload(value) { payload = value; throw new CaptureComplete(); },
   });
   if (!payload) throw new Error(`${caseID} did not capture OpenRouter request`);
-  return { protocolID: "openrouter-images", requestBody: canonicalize(payload) };
+  return { protocolID, requestBody: canonicalize(payload) };
 }
 
 function mistralWirePayload(payload) {

@@ -425,7 +425,7 @@
         ]
       }
     },
-    "openrouter-images": {
+    "openrouter-chat-images": {
       "requestBody": {
         "messages": [
           {
@@ -444,6 +444,29 @@
         ],
         "model": "fixture-image-model",
         "stream": false
+      }
+    },
+    "openrouter-images": {
+      "requestBody": {
+        "model": "fixture-image-model",
+        "prompt": "Use the echo tool",
+        "response_format": "b64_json"
+      }
+    },
+    "pi-image": {
+      "requestBody": {
+        "context": {
+          "input": [
+            {
+              "text": "Use the echo tool",
+              "type": "text"
+            }
+          ]
+        },
+        "model": "fixture-image-model",
+        "options": {
+          "sessionId": "fixture-session"
+        }
       }
     },
     "pi-messages": {
@@ -492,5 +515,5 @@
   },
   "schemaVersion": 1,
   "upstreamRepository": "https://github.com/earendil-works/pi.git",
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe"
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
 }

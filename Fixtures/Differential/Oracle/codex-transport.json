@@ -82,7 +82,35 @@
         }
       ],
       "stopReason": "stop"
+    },
+    {
+      "id": "cached-output-limit-shrinks",
+      "requests": [
+        {
+          "headers": {
+            "openai-beta": "responses_websockets=2026-02-06",
+            "originator": "pi"
+          },
+          "input": [],
+          "maximumOutputTokens": 4096,
+          "previousResponseID": null,
+          "transport": "websocket",
+          "type": "response.create"
+        },
+        {
+          "headers": {
+            "openai-beta": "responses_websockets=2026-02-06",
+            "originator": "pi"
+          },
+          "input": [],
+          "maximumOutputTokens": 2048,
+          "previousResponseID": "fixture",
+          "transport": "websocket",
+          "type": "response.create"
+        }
+      ],
+      "stopReason": "stop"
     }
   ],
-  "upstreamRevision": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe"
+  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
 }

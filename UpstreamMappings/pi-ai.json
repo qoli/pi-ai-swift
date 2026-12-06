@@ -790,7 +790,8 @@
         "builtin-provider-registry",
         "catalog-model-store",
         "credential-store-auth-resolution",
-        "wire-openai-completions"
+        "wire-openai-completions",
+        "provider-typesafe-classifiers"
       ],
       "evidence": [
         "Tests/PiAIProviderRuntimeTests/BuiltinProviderRegistryTests.swift#bundledCatalogPreservesPinnedProviderAndModelInventory",
@@ -1612,7 +1613,8 @@
         "credential-store-auth-resolution",
         "wire-anthropic-messages",
         "wire-openai-completions",
-        "wire-openai-responses"
+        "wire-openai-responses",
+        "provider-typesafe-classifiers"
       ],
       "evidence": [
         "Tests/PiAIProviderRuntimeTests/BuiltinProviderRegistryTests.swift#bundledCatalogPreservesPinnedProviderAndModelInventory",
@@ -1627,7 +1629,7 @@
       ],
       "supportDisposition": "supported",
       "liveVerificationStatus": "notRun",
-      "verificationBoundary": "The request-scoped routing ID for missing sessionId is a local extension. See Docs/OPENCODE_GO_SESSION_EXTENSION.md for scope and evidence. Catalog replay uses the frozen OpenCode Go gateway inventory for membership and retains the previously frozen metadata for shared models."
+      "verificationBoundary": "The request-scoped routing ID for missing sessionId is a local extension. See Docs/OPENCODE_GO_SESSION_EXTENSION.md for scope and evidence. The current catalog is projected from the checksum-verified release artifact at the locked revision. Frozen Schema6 gateway inputs remain historical regression evidence."
     },
     {
       "id": "provider-openrouter",
@@ -1658,7 +1660,8 @@
         "builtin-provider-registry",
         "catalog-model-store",
         "credential-store-auth-resolution",
-        "wire-openai-completions"
+        "wire-openai-completions",
+        "wire-openrouter-images"
       ],
       "evidence": [
         "Tests/PiAIProviderRuntimeTests/BuiltinProviderRegistryTests.swift#bundledCatalogPreservesPinnedProviderAndModelInventory",
@@ -1828,7 +1831,9 @@
         "packages/ai/src/providers/radius.models.ts",
         "packages/ai/src/providers/radius.ts",
         "packages/ai/src/api/pi-decision.ts",
-        "packages/ai/src/api/pi-decision.lazy.ts"
+        "packages/ai/src/api/pi-decision.lazy.ts",
+        "packages/ai/src/api/pi-image.ts",
+        "packages/ai/src/api/pi-image.lazy.ts"
       ],
       "upstreamTestPaths": [
         "packages/ai/test/providers.test.ts",
@@ -1840,7 +1845,8 @@
         "builtin-provider-registry",
         "catalog-model-store",
         "credential-store-auth-resolution",
-        "wire-pi-messages"
+        "wire-pi-messages",
+        "wire-pi-image"
       ],
       "evidence": [
         "Tests/PiAIProviderRuntimeTests/RadiusProviderRuntimeTests.swift#deviceOAuthStoresGatewayAndHandlesPendingPolling",
@@ -2678,7 +2684,9 @@
         "Sources/PiAIProviderRuntime/Wire/Common/ProviderRequestRetry.swift",
         "Sources/PiAIProviderRuntime/Wire/Common/ProviderToolDeclarationMode.swift",
         "Sources/PiAIProviderRuntime/ProviderToolArgumentsUpdate.swift",
-        "Tests/PiAIProviderRuntimeTests/OracleProcess.swift"
+        "Tests/PiAIProviderRuntimeTests/OracleProcess.swift",
+        "Sources/PiAIProviderRuntime/Wire/Common/ProviderJSONRequest.swift",
+        "Sources/PiAIProviderRuntime/Wire/Common/ProviderPiUsage.swift"
       ],
       "plannedSwiftPaths": [],
       "upstreamPaths": [
@@ -3186,7 +3194,8 @@
         "packages/ai/src/api/simple-options.ts",
         "packages/ai/src/models.ts",
         "packages/ai/src/providers/opencode.ts",
-        "packages/ai/src/providers/opencode-headers.ts"
+        "packages/ai/src/providers/opencode-headers.ts",
+        "packages/ai/src/api/openai-completions-reasoning.ts"
       ],
       "upstreamTestPaths": [
         "packages/ai/test/azure-openai-completions.test.ts",
@@ -3204,7 +3213,9 @@
         "packages/ai/test/streaming-tool-arguments.test.ts",
         "packages/ai/test/transcript-tool-changes.test.ts",
         "packages/ai/test/openai-completions-non-null-assistant-content.test.ts",
-        "packages/ai/test/openai-reasoning-replay-e2e.test.ts"
+        "packages/ai/test/openai-reasoning-replay-e2e.test.ts",
+        "packages/ai/test/openai-completions-reasoning.test.ts",
+        "packages/ai/test/openai-completions-reasoning-opaque.test.ts"
       ],
       "dependsOn": [
         "canonical-request-event-dtos",
@@ -3414,24 +3425,27 @@
       ]
     },
     {
-      "id": "wire-openrouter-images",
-      "protocolID": "openrouter-images",
+      "id": "wire-openrouter-chat-images",
+      "protocolID": "openrouter-chat-images",
       "responsibility": "OpenRouter image-generation request encoding, response decoding, assets, usage, errors, and cancellation.",
       "status": "landed",
       "swiftPaths": [
-        "Sources/PiAIProviderRuntime/Wire/OpenRouterImages/OpenRouterImagesAdapter.swift",
-        "Sources/PiAIProviderRuntime/Wire/Common/ProviderRequestRetry.swift"
+        "Sources/PiAIProviderRuntime/Wire/OpenRouterImages/ProviderImagesAdapter.swift",
+        "Sources/PiAIProviderRuntime/Wire/Common/ProviderJSONRequest.swift",
+        "Sources/PiAIProviderRuntime/Wire/Common/ProviderPiUsage.swift"
       ],
       "plannedSwiftPaths": [],
       "upstreamPaths": [
-        "packages/ai/src/api/openrouter-images.ts",
-        "packages/ai/src/api/openrouter-images.lazy.ts",
-        "packages/ai/src/providers/openrouter.ts"
+        "packages/ai/src/api/openrouter-chat-images.ts",
+        "packages/ai/src/api/openrouter-chat-images.lazy.ts",
+        "packages/ai/src/providers/openrouter.ts",
+        "packages/ai/src/api/openrouter-images-shared.ts"
       ],
       "upstreamTestPaths": [
         "packages/ai/test/image-model-data.test.ts",
         "packages/ai/test/openrouter-images.test.ts",
-        "packages/ai/test/provider-error-body-passthrough.test.ts"
+        "packages/ai/test/provider-error-body-passthrough.test.ts",
+        "packages/ai/test/openrouter-chat-images.test.ts"
       ],
       "imageProviderID": "openrouter",
       "dependsOn": [
@@ -3455,7 +3469,12 @@
         "Scripts/pi-ai-tool-arguments-oracle.mjs",
         "Scripts/Conformance/provider-retry.mjs",
         "Scripts/Conformance/RetryProbe.swift",
-        "Tests/PiAIProviderRuntimeTests/FixtureHTTPBody.swift"
+        "Tests/PiAIProviderRuntimeTests/FixtureHTTPBody.swift",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryTests.swift#imageRetryDefaultsAndExplicitZeroMatchPinnedSource",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryFixtures.swift",
+        "Scripts/pi-ai-image-retry-oracle.mjs",
+        "Fixtures/Differential/Cases/image-request-retry.json",
+        "Fixtures/Differential/Oracle/image-request-retry.json"
       ],
       "requiredGates": [
         "swift-test"
@@ -3836,7 +3855,11 @@
         "packages/ai/test/openai-responses-tool-call-replay.test.ts",
         "packages/ai/test/pi-decision.test.ts",
         "packages/ai/test/provider-error-response.test.ts",
-        "packages/ai/test/sse.test.ts"
+        "packages/ai/test/sse.test.ts",
+        "packages/ai/test/openai-completions-reasoning-opaque.test.ts",
+        "packages/ai/test/openai-completions-reasoning.test.ts",
+        "packages/ai/test/openrouter-chat-images.test.ts",
+        "packages/ai/test/pi-image.test.ts"
       ],
       "dependsOn": [
         "differential-fixture-harness"
@@ -3894,7 +3917,9 @@
         ".github/workflows/ci.yml",
         "Scripts/Conformance/ci.py",
         "Scripts/tests/test_conformance_ci.py",
-        "Scripts/Conformance/strict-tool-limits.mjs"
+        "Scripts/Conformance/strict-tool-limits.mjs",
+        "Scripts/Conformance/CompletionsReasoningProbe.swift",
+        "Scripts/Conformance/completions-reasoning.mjs"
       ],
       "requiredGates": [
         "unchanged-upstream-conformance",
@@ -3904,6 +3929,117 @@
       "supportDisposition": "planned",
       "liveVerificationStatus": "notRequired",
       "conformanceBoundary": "Unchanged upstream suites run against both implementations; only matching assertions with corresponding Native invocation and dispatch evidence count as passed. Selected-suite skips, bridge/interface gaps, missing cases, and mismatches remain incomplete."
+    },
+    {
+      "id": "wire-openrouter-images",
+      "protocolID": "openrouter-images",
+      "responsibility": "Exact openrouter-images image request, response, usage, errors and cancellation.",
+      "status": "landed",
+      "swiftPaths": [
+        "Sources/PiAIProviderRuntime/Wire/OpenRouterImages/ProviderImagesAdapter.swift",
+        "Sources/PiAIProviderRuntime/Wire/Common/ProviderJSONRequest.swift",
+        "Sources/PiAIProviderRuntime/Wire/Common/ProviderPiUsage.swift"
+      ],
+      "plannedSwiftPaths": [],
+      "upstreamPaths": [
+        "packages/ai/src/api/openrouter-images.ts",
+        "packages/ai/src/api/openrouter-images.lazy.ts",
+        "packages/ai/src/api/json-request.ts",
+        "packages/ai/src/api/openrouter-images-shared.ts"
+      ],
+      "upstreamTestPaths": [
+        "packages/ai/test/openrouter-images.test.ts",
+        "packages/ai/test/fetch-option.test.ts"
+      ],
+      "imageProviderID": "openrouter",
+      "dependsOn": [
+        "canonical-request-event-dtos",
+        "http-transport",
+        "wire-common"
+      ],
+      "evidence": [
+        "Tests/PiAIProviderRuntimeTests/OpenRouterImagesAdapterTests.swift#encodesImageRequestAndNormalizesTextAssetsUsageAndTerminal",
+        "Tests/PiAIProviderRuntimeTests/SourceDerivedResponseDifferentialTests.swift#responseIdentityMatchesSourceForAliasesAndLateModelMetadata",
+        "Fixtures/Differential/Cases/response-rich.json",
+        "Fixtures/Differential/Oracle/response-rich.json",
+        "Scripts/pi-ai-response-oracle.mjs",
+        "Scripts/check-differential-coverage.py",
+        "Scripts/tests/test_identity_coverage.py",
+        "Scripts/pi-ai-emission-snapshots.mjs",
+        "Tests/PiAIProviderRuntimeTests/SourceDerivedResponseDifferentialTests.swift",
+        "Tests/PiAIProviderRuntimeTests/CompletedToolArgumentsTests.swift",
+        "Fixtures/Differential/Cases/tool-arguments.json",
+        "Fixtures/Differential/Oracle/tool-arguments.json",
+        "Scripts/pi-ai-tool-arguments-oracle.mjs",
+        "Scripts/Conformance/provider-retry.mjs",
+        "Scripts/Conformance/RetryProbe.swift",
+        "Tests/PiAIProviderRuntimeTests/FixtureHTTPBody.swift",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryTests.swift#imageRetryDefaultsAndExplicitZeroMatchPinnedSource",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryFixtures.swift",
+        "Scripts/pi-ai-image-retry-oracle.mjs",
+        "Fixtures/Differential/Cases/image-request-retry.json",
+        "Fixtures/Differential/Oracle/image-request-retry.json"
+      ],
+      "requiredGates": [
+        "swift-test"
+      ],
+      "supportDisposition": "supported",
+      "liveVerificationStatus": "notRequired"
+    },
+    {
+      "id": "wire-pi-image",
+      "protocolID": "pi-image",
+      "responsibility": "Exact pi-image image request, response, usage, errors and cancellation.",
+      "status": "landed",
+      "swiftPaths": [
+        "Sources/PiAIProviderRuntime/Wire/OpenRouterImages/ProviderImagesAdapter.swift",
+        "Sources/PiAIProviderRuntime/Wire/Common/ProviderJSONRequest.swift",
+        "Sources/PiAIProviderRuntime/Wire/Common/ProviderPiUsage.swift"
+      ],
+      "plannedSwiftPaths": [],
+      "upstreamPaths": [
+        "packages/ai/src/api/pi-image.ts",
+        "packages/ai/src/api/pi-image.lazy.ts",
+        "packages/ai/src/api/json-request.ts"
+      ],
+      "upstreamTestPaths": [
+        "packages/ai/test/pi-image.test.ts",
+        "packages/ai/test/fetch-option.test.ts"
+      ],
+      "imageProviderID": "radius",
+      "dependsOn": [
+        "canonical-request-event-dtos",
+        "http-transport",
+        "wire-common"
+      ],
+      "evidence": [
+        "Tests/PiAIProviderRuntimeTests/OpenRouterImagesAdapterTests.swift#encodesImageRequestAndNormalizesTextAssetsUsageAndTerminal",
+        "Tests/PiAIProviderRuntimeTests/SourceDerivedResponseDifferentialTests.swift#responseIdentityMatchesSourceForAliasesAndLateModelMetadata",
+        "Fixtures/Differential/Cases/response-rich.json",
+        "Fixtures/Differential/Oracle/response-rich.json",
+        "Scripts/pi-ai-response-oracle.mjs",
+        "Scripts/check-differential-coverage.py",
+        "Scripts/tests/test_identity_coverage.py",
+        "Scripts/pi-ai-emission-snapshots.mjs",
+        "Tests/PiAIProviderRuntimeTests/SourceDerivedResponseDifferentialTests.swift",
+        "Tests/PiAIProviderRuntimeTests/CompletedToolArgumentsTests.swift",
+        "Fixtures/Differential/Cases/tool-arguments.json",
+        "Fixtures/Differential/Oracle/tool-arguments.json",
+        "Scripts/pi-ai-tool-arguments-oracle.mjs",
+        "Scripts/Conformance/provider-retry.mjs",
+        "Scripts/Conformance/RetryProbe.swift",
+        "Tests/PiAIProviderRuntimeTests/FixtureHTTPBody.swift",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryTests.swift#imageRetryDefaultsAndExplicitZeroMatchPinnedSource",
+        "Tests/PiAIProviderRuntimeTests/ImageRequestRetryFixtures.swift",
+        "Scripts/pi-ai-image-retry-oracle.mjs",
+        "Fixtures/Differential/Cases/image-request-retry.json",
+        "Fixtures/Differential/Oracle/image-request-retry.json"
+      ],
+      "requiredGates": [
+        "swift-test"
+      ],
+      "supportDisposition": "supported",
+      "liveVerificationStatus": "notRequired"
     }
   ]
 }

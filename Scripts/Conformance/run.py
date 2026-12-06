@@ -49,6 +49,7 @@ def load_scope_audit(repo, upstream, manifest, revision, *, candidate=None):
     if candidate:
         if candidate["baseRevision"] != audit["upstreamRevision"] or candidate["revision"] != revision:
             raise ValueError("Candidate scope review revision drift")
+        audit["cases"].extend(candidate.get("scopeCaseAdditions", []))
         hashes = candidate["scopeSourceHashes"]
         for case in audit["cases"]:
             case["testSHA256"] = hashes.get(case["upstreamTest"], case["testSHA256"])
