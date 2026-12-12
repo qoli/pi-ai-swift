@@ -139,8 +139,8 @@ class ConformanceReportingTests(unittest.TestCase):
                      "protocol": "anthropic-messages"},
                     {"file": self.file, "test": "schema > preserves input", "operation": "identity.merge",
                      "ownership": "caller"}]
-        call = {**self.call, "entrypoint": "stream"}
-        conformant, cases = CONFORMANCE.evaluate(self.upstream, self.reports, [call],
+        call = {**self.call, "entrypoint": "stream", "streamID": "one"}
+        conformant, cases = CONFORMANCE.evaluate(self.upstream, self.reports, [call, {**call, "operation": "decode"}],
             {"upstream": 0, "swift": 0}, original)
         self.assertTrue(conformant)
         self.assertEqual(cases[0]["upstreamCallerOperations"], ["identity.merge"])
@@ -201,8 +201,48 @@ class ConformanceReportingTests(unittest.TestCase):
             self.upstream, self.reports, calls, {"upstream": 0, "swift": 0}, original)
 
     def test_matching_wire_dispatch_can_pass(self):
-        conformant, _ = self.evaluate_dispatch([{**self.call, "entrypoint": "stream"}])
-        self.assertTrue(conformant)
+        start = {**self.call, "entrypoint": "stream", "streamID": "one"}
+        finish = {**start, "operation": "decode"}
+        self.assertTrue(self.evaluate_dispatch([start, finish])[0])
+        for code in ("cancelled", "providerError"):
+            self.assertTrue(self.evaluate_dispatch([start, {**finish, "failure": {"code": code}}])[0])
+
+    def test_stream_records_must_pair_in_order_within_each_call(self):
+        start = {**self.call, "entrypoint": "stream", "streamID": "one"}
+        finish = {**start, "operation": "decode"}
+        second = {**start, "streamID": "two"}
+        end = {**finish, "streamID": "two"}
+        original = {"file": self.file, "test": "schema > preserves input", "operation": "stream",
+                    "protocol": "anthropic-messages"}
+        self.assertTrue(CONFORMANCE.evaluate(self.upstream, self.reports, [start, second, end, finish],
+                                             {"upstream": 0, "swift": 0}, [original, original])[0])
+        for records in ([start], [finish], [finish, start], [start, end], [start, start, finish],
+                        [start, finish, finish], [start, finish, start, finish],
+                        [start, second, finish], [start, second, finish, finish],
+                        [{**start, "streamID": None}, {**finish, "streamID": None}],
+                        [start, {**finish, "entrypoint": "helper"}]):
+            with self.subTest(records=records):
+                ok, cases = self.evaluate_dispatch(records)
+                self.assertFalse(ok)
+                self.assertEqual(cases[0]["conformanceStatus"], "bridge_gap")
+                self.assertFalse(CONFORMANCE.offline_conformant({
+                    **self.offline_report(), "cases": [{"conformanceStatus": "passed"}, *cases]}))
+
+    def test_repeated_dispatch_cannot_lose_an_entire_native_stream(self):
+        original = {"file": self.file, "test": "schema > preserves input", "operation": "stream",
+                    "protocol": "anthropic-messages"}
+        start = {**self.call, "entrypoint": "stream", "streamID": "one"}
+        ok, cases = CONFORMANCE.evaluate(self.upstream, self.reports, [start, {**start, "operation": "decode"}],
+                                         {"upstream": 0, "swift": 0}, [original, original])
+        self.assertFalse(ok)
+        self.assertEqual(cases[0]["conformanceStatus"], "bridge_gap")
+
+    def test_only_synchronous_missing_auth_can_end_before_dispatch(self):
+        rejection = {**self.call, "entrypoint": "stream", "operation": "preflight",
+                     "streamID": "one", "failure": {"code": "missingCredential"}}
+        self.assertTrue(self.evaluate_dispatch([rejection])[0])
+        self.assertFalse(self.evaluate_dispatch([{**rejection, "failure": {"code": "providerError"}}])[0])
+        self.assertFalse(self.evaluate_dispatch([{**rejection, "operation": "encode"}])[0])
 
     def test_passing_assertions_cannot_hide_wrong_wire_dispatch(self):
         call = {**self.call, "entrypoint": "stream", "protocol": "openai-responses"}

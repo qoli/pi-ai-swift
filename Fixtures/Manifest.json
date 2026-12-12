@@ -183,7 +183,7 @@
       ],
       "upstreamSourceSHA256": "ab23fbf9519209a5d96b0900fb3ec72c7234b782651289c43aa3017795777ba5",
       "upstreamTestSHA256": "015db0b54d643042bbcb249eb0cf1fcda23590c0f769d243098c97f1fcf60594",
-      "swiftEvidenceSHA256": "670743b8d2e3f8c051a7f88a35eab8f4ef804e4dfd4acc01784bb50afaf27d8c"
+      "swiftEvidenceSHA256": "fcc5044b5d56c717fb4fe31a2394910c96bf1c816fd728f3fc74f371a25a9216"
     },
     {
       "protocolID": "bedrock-converse-stream",
@@ -282,7 +282,7 @@
       ],
       "upstreamSourceSHA256": "b5de39a6bf2188a6532dc97e6cffe7eb8eaaf29acb45dbf5785340b1a24392a6",
       "upstreamTestSHA256": "b9ace5d56addc53adc0379f5822beb983b2c4b6601db928c674fd2751491e785",
-      "swiftEvidenceSHA256": "182ec4cd1735eeee6f8656720c8b835f4cea6df24c772e404121850e270f6711"
+      "swiftEvidenceSHA256": "60633c755331a72f2e03580545a38be1f520b7da648b589f6007ccb02e50b02f"
     },
     {
       "protocolID": "google-generative-ai",
@@ -493,7 +493,7 @@
       ],
       "upstreamSourceSHA256": "67a5628459b79f3bf5dc291d4c83c7260377753e140bbf5daee4882246d935ee",
       "upstreamTestSHA256": "d52f8de81895b99faf9956f97f5d610583031c25e11041fe98a25f09c658fd5e",
-      "swiftEvidenceSHA256": "a6a71625cc81d1ccd742aa6a089e20c4fa8b745b6443ca86cc4fd6e69a2cf3ed"
+      "swiftEvidenceSHA256": "09bdcd869da3b913e6ddcdf24b70a578b474f9b17fcd7cc3ec98cf9daaaf7a58"
     },
     {
       "protocolID": "openai-codex-responses",
@@ -569,7 +569,7 @@
       ],
       "upstreamSourceSHA256": "482d3db8d884a2fbd7ef1ffa311fd0e630c9e4ec54bc1009687543e14fe16c75",
       "upstreamTestSHA256": "2d17bfe31407a35ac0374f5f7f16c3034ffc9b8c033ab9cc3dd8c9a68a69637a",
-      "swiftEvidenceSHA256": "87ec5b4355031f0f967deeee936b4795831b14a71d03ae6e97c4d749bd1f9041"
+      "swiftEvidenceSHA256": "9b17b8435fcbca022d4c8a63b3ee0823d5d7c2ab6294a5ce25064ed4d45cdefa"
     },
     {
       "protocolID": "openai-completions",
@@ -690,7 +690,7 @@
       ],
       "upstreamSourceSHA256": "bea194dfb2c2dd62268bb198db91ddbb0857625ba623516d11f058878a5b3912",
       "upstreamTestSHA256": "c69bbfe5d70655b00c741d6581d31172353984bd38aa3c9f7f38305fdd185a5b",
-      "swiftEvidenceSHA256": "fabfd9ba2ab54e5ee9e9334377de49e8ba8dc509a75bda52f90e5f6f278e891c"
+      "swiftEvidenceSHA256": "5b851e74249772090cd2ad39f40c769f0d5a59cf72512f4ebc867603f3c1c0b7"
     },
     {
       "protocolID": "openai-responses",
@@ -776,7 +776,7 @@
       ],
       "upstreamSourceSHA256": "eb5a7c63b24465802d49340959436a99bdae82739316436bbd1a7f17138d1860",
       "upstreamTestSHA256": "1a4029ea9000fbfa3bdd5881b61a2d51c32794f0c7daa294b68bd4e0beb39f17",
-      "swiftEvidenceSHA256": "7ee3f13157f071ebc866ca2999102f02f39a6ff7130692e664e4297d7b9ae6a0"
+      "swiftEvidenceSHA256": "79521770b0fa88edc326e9c326d8cef1e0b8e602adaed1cc14fabf8fa731a167"
     },
     {
       "protocolID": "openrouter-chat-images",

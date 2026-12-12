@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { appendFileSync } from "node:fs";
@@ -216,7 +217,7 @@ export function stream(model, context, options = {}, requestSource = "api", gene
   if (!credential.key && synchronousAuth) {
     const result = probe(model, context, options, [], credential);
     if (result.failure?.code === "missingCredential") {
-      record("encode", model.api, result.failure, [], "stream");
+      record("preflight", model.api, result.failure, [], "stream", undefined, randomUUID());
       throw new Error(`No API key for provider: ${model.provider}`);
     }
   }
@@ -279,7 +280,8 @@ async function nativeStream(model, context, options, emitEvent, requestSource, g
   child.stdin.on("error", () => {});
   const cancel = () => send({ kind: "cancel" });
   options.signal?.addEventListener("abort", cancel, { once: true });
-  record("encode", model.api, undefined, capabilities(options, model), "stream");
+  const streamID = randomUUID();
+  record("encode", model.api, undefined, capabilities(options, model), "stream", undefined, streamID);
   send({ ...fixtureInput(model, context, options, [], credential, requestSource, generationMode), measureHeap: !!heapSamples });
   const serve = async request => {
     const controller = new AbortController();
@@ -413,7 +415,7 @@ async function nativeStream(model, context, options, emitEvent, requestSource, g
       } else if (frame.kind === "finished") {
         finished = true;
         failure = frame.payload;
-        record("decode", model.api, failure, failure?.unrepresentedCapability ? [failure.unrepresentedCapability] : [], "stream");
+        record("decode", model.api, failure, failure?.unrepresentedCapability ? [failure.unrepresentedCapability] : [], "stream", undefined, streamID);
         child.stdin.end();
       } else throw new Error(`Unknown Swift probe frame: ${frame.kind}`);
     }

@@ -130,6 +130,28 @@ def skip_evidence(upstream, reports, observations):
     return result
 
 
+def stream_evidence_gaps(calls, original_calls):
+    streams = {}
+    for call in calls:
+        if call.get("entrypoint") == "stream":
+            streams.setdefault(call.get("streamID"), []).append(call)
+    expected = Counter(call["protocol"] for call in original_calls
+                       if call["operation"] == "stream" and call.get("protocol"))
+    observed = Counter(records[0].get("protocol") for records in streams.values())
+    gaps = []
+    if expected != observed:
+        gaps.append({"expectedStreams": dict(expected), "observedStreams": dict(observed)})
+    for identity, records in streams.items():
+        operations = [record["operation"] for record in records]
+        protocols = {record.get("protocol") for record in records}
+        rejected = (operations == ["preflight"]
+                    and records[0].get("failure", {}).get("code") == "missingCredential")
+        if (not identity or len(protocols) != 1 or not records[0].get("protocol")
+                or not (rejected or operations == ["encode", "decode"])):
+            gaps.append({"streamID": identity, "operations": operations})
+    return gaps
+
+
 def evaluate(upstream, reports, invocations, exit_codes, upstream_invocations=(), *, require_case_instances=False,
              scope_audit=None):
     cases = []
@@ -187,11 +209,11 @@ def evaluate(upstream, reports, invocations, exit_codes, upstream_invocations=()
             operations = {call["operation"] for call in original_calls
                           if not (call.get("ownership") == "caller"
                                   and call["operation"] in ["identity.merge", "identity.session-headers"])}
-            swift_operations = {"stream" if call.get("operation") in ["encode", "decode"]
+            swift_operations = {"stream" if call.get("operation") in ["encode", "decode", "preflight"]
                                 else call.get("operation") for call in calls}
             upstream_protocols = {call["protocol"] for call in original_calls if call.get("protocol")}
             swift_protocols = {call["protocol"] for call in calls
-                               if (call.get("entrypoint") == "stream" and call.get("operation") in ["encode", "decode"])
+                               if (call.get("entrypoint") == "stream" and call.get("operation") in ["encode", "decode", "preflight"])
                                or (call.get("entrypoint") == "classify" and call.get("operation") == "classify")}
             missing_protocols = upstream_protocols - swift_protocols
             unexpected_protocols = swift_protocols - upstream_protocols if upstream_protocols else set()
@@ -212,6 +234,7 @@ def evaluate(upstream, reports, invocations, exit_codes, upstream_invocations=()
                 "upstreamCallerOperations": sorted(caller_operations),
                 "upstreamProtocols": sorted(upstream_protocols),
                 "swiftDispatchProtocols": sorted(swift_protocols),
+                "streamEvidenceGaps": stream_evidence_gaps(calls, original_calls),
                 "missingSwiftProtocols": sorted(missing_protocols),
                 "unexpectedSwiftProtocols": sorted(unexpected_protocols),
                 "missingSwiftOperations": sorted(operations - swift_operations),
@@ -247,6 +270,8 @@ def evaluate(upstream, reports, invocations, exit_codes, upstream_invocations=()
                 item["conformanceStatus"] = "bridge_gap"
             elif missing_protocols or unexpected_protocols:
                 item["conformanceStatus"] = "dispatch_mismatch"
+            elif item["streamEvidenceGaps"]:
+                item["conformanceStatus"] = "bridge_gap"
             elif item["status"] != "passed" or item["bridgeFailures"]:
                 item["conformanceStatus"] = "mismatch"
             else:
