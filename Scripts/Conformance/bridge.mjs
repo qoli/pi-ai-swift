@@ -155,14 +155,14 @@ let catalog;
 export function getModel(provider, id) {
   catalog ??= invoke({ operation: "catalog" });
   const model = catalog[`${provider}/${id}`];
-  record("catalog", model?.api ?? "*");
+  record("catalog", model?.api ?? "*", undefined, [], "helper", undefined, { providerID: model?.provider });
   return structuredClone(model);
 }
 
 export function getModels(provider) {
   catalog ??= invoke({ operation: "catalog" });
-  record("catalog", provider);
   const models = Object.values(catalog).filter(model => model.provider === provider).map(model => structuredClone(model));
+  record("catalog", provider, undefined, [], "helper", undefined, { providerID: models[0]?.provider });
   return observeNativeCatalogValue(models, "catalog", provider);
 }
 
@@ -217,7 +217,7 @@ export function stream(model, context, options = {}, requestSource = "api", gene
   if (!credential.key && synchronousAuth) {
     const result = probe(model, context, options, [], credential);
     if (result.failure?.code === "missingCredential") {
-      record("preflight", model.api, result.failure, [], "stream", undefined, randomUUID());
+      record("preflight", model.api, result.failure, [], "stream", undefined, { streamID: randomUUID(), providerID: model.provider });
       throw new Error(`No API key for provider: ${model.provider}`);
     }
   }
@@ -280,8 +280,8 @@ async function nativeStream(model, context, options, emitEvent, requestSource, g
   child.stdin.on("error", () => {});
   const cancel = () => send({ kind: "cancel" });
   options.signal?.addEventListener("abort", cancel, { once: true });
-  const streamID = randomUUID();
-  record("encode", model.api, undefined, capabilities(options, model), "stream", undefined, streamID);
+  const observation = { streamID: randomUUID(), providerID: model.provider };
+  record("encode", model.api, undefined, capabilities(options, model), "stream", undefined, observation);
   send({ ...fixtureInput(model, context, options, [], credential, requestSource, generationMode), measureHeap: !!heapSamples });
   const serve = async request => {
     const controller = new AbortController();
@@ -343,6 +343,7 @@ async function nativeStream(model, context, options, emitEvent, requestSource, g
     for await (const line of lines) {
       const frame = JSON.parse(line);
       if (frame.kind === "request") {
+        observation.requestObserved = true;
         transportOperations.push(serve(frame.payload).catch(error => {
           if (error.name === "AssertionError") {
             record("assertion", model.api, {
@@ -395,6 +396,7 @@ async function nativeStream(model, context, options, emitEvent, requestSource, g
       } else if (frame.kind === "readBody") {
         requestBodyRead?.();
       } else if (frame.kind === "event") {
+        observation.eventObserved = true;
         const id = frame.payload.toolCallStarted?.id ?? frame.payload.toolInputDelta?.id;
         if (id) {
           const update = argumentUpdates.get(id)?.shift();
@@ -415,7 +417,7 @@ async function nativeStream(model, context, options, emitEvent, requestSource, g
       } else if (frame.kind === "finished") {
         finished = true;
         failure = frame.payload;
-        record("decode", model.api, failure, failure?.unrepresentedCapability ? [failure.unrepresentedCapability] : [], "stream", undefined, streamID);
+        record("decode", model.api, failure, failure?.unrepresentedCapability ? [failure.unrepresentedCapability] : [], "stream", undefined, observation);
         child.stdin.end();
       } else throw new Error(`Unknown Swift probe frame: ${frame.kind}`);
     }

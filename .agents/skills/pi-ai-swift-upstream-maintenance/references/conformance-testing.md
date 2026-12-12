@@ -175,6 +175,14 @@ Interpret the current per-case `conformanceStatus` without collapsing failures:
 | `dispatch_mismatch` | The selected Swift wire protocol differs from the reference dispatch. |
 | `mismatch` | The reference passed and Swift assertions failed; investigate bridge and runtime ownership. |
 
+For a complete accepted run, inspect `providerAudit` and its mapping hash.
+`caseCounts` counts passed cases with provider-specific native observations.
+`mappedCaseCounts` restricts them to each area's upstream suites. Missing
+`requiredOfflineEvidence` or native request and event evidence for a provider
+marked `missing` blocks acceptance. These counts establish exercised paths
+only. Review support, platform gates and live verification independently.
+Candidate and focused runs do not evaluate the accepted provider mapping.
+
 The runner's `conformant` applies only to the selected suites. Inspect
 `notAdoptedSuites` and the complete inventory separately: omitted suites do not
 automatically make that Boolean false. Passing the selected manifest supports

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import hashlib
 import json
 import os
@@ -137,6 +137,54 @@ def skip_evidence(upstream, reports, observations):
     return result
 
 
+def provider_observations(calls, operations):
+    observations = defaultdict(set)
+    for call in calls:
+        provider = call.get("providerID")
+        if not provider:
+            continue
+        operation = call["operation"]
+        if operation in operations and operation == "catalog":
+            observations[provider].add("catalog")
+        if operation in operations and operation in {"environment.api-key", "environment.names",
+                                                     "authorization.resolve", "authorization.refresh-stored"}:
+            observations[provider].add("authentication")
+        if "stream" in operations and call.get("entrypoint") == "stream" and operation in {"decode", "preflight"}:
+            if call.get("requestObserved"):
+                observations[provider].add("request")
+            if call.get("eventObserved"):
+                observations[provider].add("response")
+            if call.get("failure"):
+                observations[provider].add("failure")
+    return {provider: sorted(values) for provider, values in observations.items()}
+
+
+def provider_audit(areas, cases):
+    by_provider = defaultdict(list)
+    for case in cases:
+        if case["conformanceStatus"] == "passed":
+            for provider, dimensions in case["observedProviders"].items():
+                by_provider[provider].append((case["upstreamTest"], dimensions))
+    providers, conflicts = {}, {}
+    for area in areas:
+        if "providerID" not in area:
+            continue
+        evidence = by_provider[area["providerID"]]
+        counts = Counter(value for _, values in evidence for value in values)
+        mapped = Counter(value for suite, values in evidence if suite in area["upstreamTestPaths"] for value in values)
+        missing = sorted(set(area.get("requiredOfflineEvidence", [])) - mapped.keys())
+        if missing:
+            conflicts[area["id"]] = {"missingMappedEvidence": missing}
+        if area["status"] == "missing" and any({"request", "response"} <= set(values) for _, values in evidence):
+            conflicts.setdefault(area["id"], {})["nativeStreamObserved"] = True
+        providers[area["id"]] = {
+            **{key: area[key] for key in ("providerID", "status", "supportDisposition", "liveVerificationStatus",
+                                         "requiredGates")},
+            "caseCounts": dict(counts), "mappedCaseCounts": dict(mapped),
+        }
+    return {"providers": providers, "conflicts": conflicts}
+
+
 def stream_evidence_gaps(calls, original_calls):
     streams = {}
     for call in calls:
@@ -154,6 +202,7 @@ def stream_evidence_gaps(calls, original_calls):
         rejected = (operations == ["preflight"]
                     and records[0].get("failure", {}).get("code") == "missingCredential")
         if (not identity or len(protocols) != 1 or not records[0].get("protocol")
+                or len({record.get("providerID") for record in records}) != 1
                 or not (rejected or operations == ["encode", "decode"])):
             gaps.append({"streamID": identity, "operations": operations})
     return gaps
@@ -283,6 +332,8 @@ def evaluate(upstream, reports, invocations, exit_codes, upstream_invocations=()
                 item["conformanceStatus"] = "mismatch"
             else:
                 item["conformanceStatus"] = "passed"
+            if item["conformanceStatus"] == "passed":
+                item["observedProviders"] = provider_observations(calls, operations)
             cases.append(item)
     baseline_names = Counter(
         (file["name"], " > ".join([*case["ancestorTitles"], case["title"]]))
@@ -315,6 +366,8 @@ def evaluate(upstream, reports, invocations, exit_codes, upstream_invocations=()
 
 
 def offline_conformant(report):
+    if report.get("providerAudit", {}).get("conflicts"):
+        return False
     if not report["sourceStableDuringRun"] or report["casePattern"] is not None:
         return False
     if any(report["exitCodes"].values()):
@@ -558,6 +611,13 @@ def main():
         } for path in sorted((upstream / "packages/ai/test").glob("*.test.ts")) if path.name not in suites],
         "cases": cases,
     }
+    if not review and sorted(suites) == sorted(manifest["suites"]) and args.case_pattern is None:
+        mapping = (repo / "UpstreamMappings/pi-ai.json").read_bytes()
+        report["providerAudit"] = provider_audit(json.loads(mapping)["areas"], cases)
+        report["providerAudit"]["mappingSHA256"] = hashlib.sha256(mapping).hexdigest()
+        if report["providerAudit"]["conflicts"]:
+            print("Provider mapping conflicts:", report["providerAudit"]["conflicts"])
+            report["conformant"] = conformant = False
     report["offlineConformant"] = offline_conformant(report)
     (build / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"Conformance: {conformant}; upstream suites={len(suites)}; cases={len(cases)}; Native evidence records={len(invocations)}")

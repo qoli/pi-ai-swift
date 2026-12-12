@@ -96,7 +96,7 @@ function request(operation, provider, credentials, authContext, overrides, needs
         if (payload.error) reply?.reject(decodeError(payload.error)); else reply?.resolve(payload.value);
       } else if (kind === "authorizationResult") {
         finished = true; signal.removeEventListener("abort", cancel);
-        recordNative(operation, "*", undefined, payload.unrepresentedCapabilities ?? []);
+        recordNative(operation, "*", undefined, payload.unrepresentedCapabilities ?? [], "helper", undefined, { providerID: provider.id });
         if (payload.error) reject(decodeError(payload.error));
         else resolve(operation === "authorization.refresh-stored" ? credentialValue(payload.value) : payload.value ?? undefined);
       } else if (!["callComplete", "lifetime"].includes(kind)) {

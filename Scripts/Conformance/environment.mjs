@@ -6,7 +6,7 @@ function lookup(operation, provider, env) {
   const values = { ...process.env };
   for (const [name, value] of Object.entries(env ?? {})) if (value) values[name] = value;
   const result = invokeNative({ operation, provider, values });
-  recordNative(operation, "*");
+  recordNative(operation, "*", undefined, [], "helper", undefined, { providerID: provider });
   return result === null ? undefined : result;
 }
 

@@ -219,6 +219,7 @@ class ConformanceReportingTests(unittest.TestCase):
         for records in ([start], [finish], [finish, start], [start, end], [start, start, finish],
                         [start, finish, finish], [start, finish, start, finish],
                         [start, second, finish], [start, second, finish, finish],
+                        [{**start, "providerID": "a"}, {**finish, "providerID": "b"}],
                         [{**start, "streamID": None}, {**finish, "streamID": None}],
                         [start, {**finish, "entrypoint": "helper"}]):
             with self.subTest(records=records):
@@ -459,3 +460,44 @@ class ConformanceReportingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProviderMappingTests(unittest.TestCase):
+    def setUp(self):
+        self.area = {"id": "provider-a", "providerID": "a", "status": "partial",
+                     "supportDisposition": "planned", "liveVerificationStatus": "notRun",
+                     "requiredGates": ["swift-test"], "upstreamTestPaths": ["a.test.ts"],
+                     "requiredOfflineEvidence": ["request", "response"]}
+        self.case = {"conformanceStatus": "passed", "upstreamTest": "a.test.ts",
+                     "observedProviders": {"a": ["request", "response"]}}
+
+    def test_mapping_uses_only_passed_native_observations_from_mapped_suites(self):
+        audit = CONFORMANCE.provider_audit([self.area], [self.case])
+        self.assertFalse(audit["conflicts"])
+        self.assertEqual(audit["providers"]["provider-a"]["caseCounts"], {"request": 1, "response": 1})
+        self.assertEqual(audit["providers"]["provider-a"]["supportDisposition"], "planned")
+        for change in ({"conformanceStatus": "outside_scope"}, {"conformanceStatus": "not_executed"},
+                       {"conformanceStatus": "bridge_gap"}, {"upstreamTest": "unrelated.test.ts"},
+                       {"observedProviders": {"b": ["request", "response"]}},
+                       {"observedProviders": {"a": ["catalog", "request"]}}):
+            with self.subTest(change=change):
+                self.assertTrue(CONFORMANCE.provider_audit([self.area], [{**self.case, **change}])["conflicts"])
+
+    def test_missing_status_conflicts_with_native_transport_but_not_catalog_alone(self):
+        area = {**self.area, "status": "missing", "requiredOfflineEvidence": []}
+        audit = CONFORMANCE.provider_audit([area], [self.case])
+        self.assertIn("provider-a", audit["conflicts"])
+        report = ConformanceReportingTests().offline_report()
+        self.assertFalse(CONFORMANCE.offline_conformant({**report, "providerAudit": audit}))
+        catalog = {**self.case, "observedProviders": {"a": ["catalog"]}}
+        self.assertFalse(CONFORMANCE.provider_audit([area], [catalog])["conflicts"])
+
+    def test_observations_do_not_infer_consumption_from_a_test_name_or_protocol(self):
+        calls = [{"operation": "catalog", "protocol": "a"},
+                 {"operation": "encode", "entrypoint": "stream", "providerID": "a"},
+                 {"operation": "decode", "entrypoint": "helper", "providerID": "a", "eventObserved": True}]
+        self.assertEqual(CONFORMANCE.provider_observations(calls, {"stream"}), {})
+        calls.extend([{"operation": "decode", "entrypoint": "stream", "providerID": "a",
+                       "requestObserved": True, "failure": {"code": "cancelled"}},
+                      {"operation": "environment.api-key", "providerID": "a"}])
+        self.assertEqual(CONFORMANCE.provider_observations(calls, {"stream"}), {"a": ["failure", "request"]})

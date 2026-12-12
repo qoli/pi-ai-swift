@@ -4,11 +4,12 @@ import path from "node:path";
 import { expect } from "vitest";
 import { getCurrentTest } from "@vitest/runner";
 
-export function recordNative(operation, protocol, failure, unrepresentedCapabilities = [], entrypoint = "helper", valueOrigin, streamID) {
+export function recordNative(operation, protocol, failure, unrepresentedCapabilities = [], entrypoint = "helper", valueOrigin,
+  { streamID, providerID, requestObserved, eventObserved } = {}) {
   const state = expect.getState();
   appendFileSync(path.join(process.env.PI_CONFORMANCE_OUTPUT, "swift-invocations.jsonl"), JSON.stringify({
     file: state.testPath, test: state.currentTestName, caseInstanceID: getCurrentTest()?.id,
-    operation, protocol, entrypoint, streamID,
+    operation, protocol, entrypoint, streamID, providerID, requestObserved, eventObserved,
     ...(valueOrigin ? { valueOrigin } : {}),
     ...(failure ? { failure } : {}),
     ...(unrepresentedCapabilities.length ? { unrepresentedCapabilities } : {}),

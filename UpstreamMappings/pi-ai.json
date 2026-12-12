@@ -1784,13 +1784,13 @@
       "id": "provider-qwen-token-plan-individual-cn",
       "providerID": "qwen-token-plan-individual-cn",
       "responsibility": "Provider definition, authorization composition, catalog, endpoint, headers, and wire protocol selection for qwen-token-plan-individual-cn.",
-      "status": "missing",
-      "swiftPaths": [],
-      "plannedSwiftPaths": [
+      "status": "partial",
+      "swiftPaths": [
         "Sources/PiAIProviderRuntime/BuiltinProviderRuntime.swift",
         "Sources/PiAIProviderRuntime/Catalog/BuiltinProviderRegistry.swift",
         "Sources/PiAIProviderRuntime/Authorization/ProviderEnvironmentKeys.swift"
       ],
+      "plannedSwiftPaths": [],
       "upstreamPaths": [
         "packages/ai/src/providers/qwen-token-plan-individual-cn.models.ts",
         "packages/ai/src/providers/qwen-token-plan-individual-cn.ts"
@@ -1804,12 +1804,25 @@
         "credential-store-auth-resolution",
         "wire-openai-completions"
       ],
-      "evidence": [],
+      "evidence": [
+        "Tests/PiAIProviderRuntimeTests/BuiltinProviderRegistryTests.swift#bundledCatalogPreservesPinnedProviderAndModelInventory",
+        "Tests/PiAIProviderRuntimeTests/ProviderVerticalSliceTests.swift#everyCompletedAuthorizationProviderRoutesARealTextVerticalSlice",
+        "Scripts/Conformance/bridge.mjs",
+        "Scripts/Conformance/environment.mjs",
+        "Scripts/Conformance/auth-resolution.mjs"
+      ],
       "requiredGates": [
-        "swift-test"
+        "swift-test",
+        "unchanged-upstream-conformance"
       ],
       "supportDisposition": "planned",
-      "liveVerificationStatus": "notRun"
+      "liveVerificationStatus": "notRun",
+      "requiredOfflineEvidence": [
+        "catalog",
+        "authentication",
+        "request",
+        "response"
+      ]
     },
     {
       "id": "provider-radius",
