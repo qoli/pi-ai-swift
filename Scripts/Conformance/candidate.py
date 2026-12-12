@@ -25,8 +25,50 @@ def profile(repo, revision, accepted):
     return data
 
 
+def reviewed_mapping(path, review):
+    source = path.read_bytes()
+    if hashlib.sha256(source).hexdigest() != review.get("baseMappingSHA256"):
+        raise ValueError("Candidate mapping needs rebasing")
+    mapping = json.loads(source)
+    changes = review["mappingChanges"]
+    updates = changes.get("update", {})
+    removed = changes.get("remove", [])
+    known = {area["id"] for area in mapping["areas"]}
+    if (changes.keys() - {"update", "remove", "add"} or len(known) != len(mapping["areas"])
+            or (set(updates) | set(removed)) - known or set(updates) & set(removed)
+            or len(removed) != len(set(removed))):
+        raise ValueError("Invalid mapping change targets")
+    areas = [area for area in mapping["areas"] if area["id"] not in removed]
+    for area in areas:
+        change = updates.get(area["id"], {})
+        replacements = change.get("set", {})
+        additions = change.get("append", {})
+        if change.keys() - {"set", "append"} or replacements.keys() & additions.keys():
+            raise ValueError(f"Invalid mapping update for {area['id']}")
+        area.update(replacements)
+        for field, values in additions.items():
+            if not isinstance(area.get(field), list) or not isinstance(values, list):
+                raise ValueError(f"Expected list for {field}")
+            area[field].extend(values)
+    areas.extend(changes.get("add", []))
+    ids = {area["id"] for area in areas}
+    if len(ids) != len(areas):
+        raise ValueError("Duplicate mapping area after migration")
+    for area in areas:
+        if set(area["dependsOn"]) - ids:
+            raise ValueError(f"Unknown dependency in {area['id']}")
+        for field in ("dependsOn", "swiftPaths", "plannedSwiftPaths", "upstreamPaths", "upstreamTestPaths", "evidence"):
+            values = area.get(field, [])
+            if len(values) != len(set(values)):
+                raise ValueError(f"Duplicate {field} in {area['id']}")
+    return {**mapping, "areas": areas}
+
+
 def inventory(upstream, manifest, review):
-    suites = sorted(manifest["suites"] + review["addSuites"])
+    suites = list(manifest["suites"])
+    for name in review.get("removeSuites", []):
+        suites.remove(name)
+    suites = sorted(suites + review["addSuites"])
     excluded = {**manifest["excludedSuites"], **review["excludedSuites"]}
     for name in review["removeExcludedSuites"]:
         del excluded[name]

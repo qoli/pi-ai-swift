@@ -66,3 +66,38 @@ class CandidateConformanceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "inventory"):
                 CANDIDATE.inventory(upstream, manifest, review)
             self.assertIn("retired.test.ts", manifest["excludedSuites"])
+            retired = {**review, "removeSuites": ["existing.test.ts"]}
+            self.assertEqual(CANDIDATE.inventory(upstream, manifest, retired)["suites"], ["new.test.ts"])
+            self.assertEqual(manifest["suites"], ["existing.test.ts"])
+
+    def test_mapping_changes_are_exact_repeatable_and_scoped_to_the_review(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "mapping.json"
+            original = {"areas": [{"id": "a", "evidence": ["first"], "dependsOn": []},
+                                  {"id": "b", "dependsOn": ["a"]}, {"id": "removed", "dependsOn": []}]}
+            path.write_text(json.dumps(original))
+            changes = {"update": {"a": {"set": {"id": "new"}, "append": {"evidence": ["next"]}},
+                                  "b": {"set": {"dependsOn": ["new"]}}},
+                       "remove": ["removed"], "add": [{"id": "a", "dependsOn": ["new"]}]}
+            review = {"baseMappingSHA256": CANDIDATE.sha256(path), "mappingChanges": changes}
+            mapped = CANDIDATE.reviewed_mapping(path, review)
+            self.assertEqual([item["id"] for item in mapped["areas"]], ["new", "b", "a"])
+            self.assertEqual(mapped["areas"][0]["evidence"], ["first", "next"])
+            self.assertEqual(CANDIDATE.reviewed_mapping(path, review), mapped)
+            self.assertEqual(json.loads(path.read_text()), original)
+            for invalid in ({"add": [{"id": "a"}]}, {"remove": ["a"]}, {"update": {"absent": {}}},
+                            {"update": {"a": {"append": {"evidence": ["first"]}}}},
+                            {"renamee": {}}, {"remove": ["absent"]}):
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    CANDIDATE.reviewed_mapping(path, {**review, "mappingChanges": invalid})
+            path.write_text(json.dumps(mapped))
+            with self.assertRaisesRegex(ValueError, "rebasing"):
+                CANDIDATE.reviewed_mapping(path, review)
+
+    def test_new_review_must_not_repeat_the_image_migration(self):
+        path = ROOT / "UpstreamMappings/pi-ai.json"
+        review = {"baseMappingSHA256": CANDIDATE.sha256(path), "mappingChanges": {}}
+        self.assertEqual(CANDIDATE.reviewed_mapping(path, review), json.loads(path.read_text()))
+        previous = json.loads((ROOT / "Scripts/Conformance/candidate-v1.8.0.json").read_text())
+        with self.assertRaisesRegex(ValueError, "rebasing"):
+            CANDIDATE.reviewed_mapping(path, previous)

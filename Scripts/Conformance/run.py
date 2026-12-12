@@ -41,7 +41,7 @@ def evidence_digests(repo):
     return digests
 
 
-def load_scope_audit(repo, upstream, manifest, revision, *, candidate=None):
+def reviewed_scope(repo, revision, candidate):
     audit = json.loads((repo / "Scripts/Conformance/scope-audit.json").read_text())
     if audit["schemaVersion"] != 1 or audit["upstreamRevision"] != (candidate["baseRevision"] if candidate else revision):
         raise ValueError("Conformance scope audit revision/schema drift")
@@ -60,6 +60,13 @@ def load_scope_audit(repo, upstream, manifest, revision, *, candidate=None):
                 replacement = candidate["scopeRuleReplacements"].get(existing["suite"])
                 if replacement:
                     existing.update(replacement)
+
+        audit["upstreamRevision"] = revision
+    return audit
+
+
+def load_scope_audit(repo, upstream, manifest, revision, *, candidate=None):
+    audit = reviewed_scope(repo, revision, candidate)
 
     def verify_file(root, reference):
         if hashlib.sha256((root / reference["path"]).read_bytes()).hexdigest() != reference["sha256"]:
