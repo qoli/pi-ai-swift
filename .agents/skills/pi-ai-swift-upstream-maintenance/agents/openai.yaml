@@ -1,0 +1,6 @@
+interface:
+  display_name: "Maintain pi-ai-swift Upstream"
+  short_description: "Sync, repair, and verify pi-ai Swift conformance"
+  default_prompt: "Use $pi-ai-swift-upstream-maintenance to sync upstream, repair a semantic defect, or verify Swift conformance against pinned upstream tests within the repository maintenance boundaries."
+policy:
+  allow_implicit_invocation: true
