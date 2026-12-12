@@ -73,6 +73,14 @@ a sync or candidate audit and the accepted SHA for repair or accepted replay.
   updates, and final acceptance. Do not stop after presenting the plan when the
   remaining work is authorized Class A/B maintenance.
 
+For revision sync, after fetching the candidate, run
+`python3 -B Scripts/analyze-upstream.py --upstream "$checkout" --candidate "$candidate"`
+against a Git repository containing both commits. It reads the two trees
+without switching revisions. Review direct owners, dependent areas, new
+suites, unmapped files, and provider and protocol changes. The impact report
+uses accepted mappings. Check the published catalog and upstream intent
+separately before classifying changes or moving the pin.
+
 The signal is not a diagnosis. Never edit, bypass, or weaken it to obtain
 `YES`. Use `--explain` only to diagnose the accepted checked-in state.
 
