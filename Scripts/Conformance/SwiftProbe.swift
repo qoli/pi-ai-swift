@@ -231,6 +231,53 @@ struct SwiftConformanceProbe {
       await RetryConformanceProbe.run(envelope, incoming: incoming, server: wireServer)
       return nil
     }
+    if envelope.string("operation") == "catalog.implementations" {
+      func entries(_ name: String) -> [String: Bool] {
+        (envelope.object(name) ?? [:]).compactMapValues(\.boolValue)
+      }
+      let projection = ProviderImplementations(
+        models: envelope.array("models")?.compactMap(\.objectValue) ?? [],
+        single: envelope.bool("single") == true, chat: entries("chat"), images: entries("images"),
+        classifiers: entries("classifiers"),
+        keys: (envelope.object("keys") ?? [:]).mapValues {
+          $0.arrayValue?.compactMap(\.stringValue) ?? []
+        })
+      FileHandle.standardOutput.write(try JSONEncoder().encode(projection))
+      return nil
+    }
+    if envelope.string("operation") == "catalog.default" {
+      let descriptor = ProviderDescriptor(
+        id: try envelope.required("provider"), name: "", authorizationMethods: [], models: [],
+        defaultModelID: envelope.string("defaultModelId"))
+      FileHandle.standardOutput.write(try JSONEncoder().encode(descriptor.defaultModelID))
+      return nil
+    }
+    if envelope.string("operation") == "catalog.registry" {
+      let api = try envelope.required("api")
+      let known =
+        envelope.bool("images") == true
+        ? ProviderImagesAdapter.protocolIDs : ProviderClassifierAdapter.protocolIDs
+      FileHandle.standardOutput.write(
+        try JSONEncoder().encode(
+          known.contains(api) && StandardWireProtocols.supportedProtocolIDs.contains(api)
+            ? api : nil))
+      return nil
+    }
+    if envelope.string("operation") == "google.interactions-error",
+      let status = envelope.int("status"), let body = envelope.string("body"),
+      let model = envelope.string("modelId")
+    {
+      let result = GoogleInteractionsError.classify(
+        status: status, headers: envelope.object("headers")?.compactMapValues(\.stringValue) ?? [:],
+        body: body, modelID: model)
+      FileHandle.standardOutput.write(try JSONEncoder().encode(result))
+      return nil
+    }
+    if envelope.string("operation") == "strict.reason", let message = envelope.string("message") {
+      FileHandle.standardOutput.write(
+        try JSONEncoder().encode(PreferredStrictToolFallback.rejectionReason(message)))
+      return nil
+    }
     if envelope.string("operation") == "strict.session" {
       for item in envelope.array("operations") ?? [] {
         guard let op = item.objectValue else { throw ProbeError.unsupported("strict.session") }
@@ -519,7 +566,8 @@ struct SwiftConformanceProbe {
         protocolID: api, providerID: provider, modelID: modelID,
         modelName: model.string("name") ?? modelID))
     if envelope.string("operation") == "reasoning-clamp" {
-      let level = ProviderReasoningEffort(rawValue: envelope.string("level")!)!
+      guard let level = envelope.string("level").flatMap(ProviderReasoningEffort.init(rawValue:))
+      else { throw ProbeError.unsupported("reasoning level") }
       FileHandle.standardOutput.write(
         try JSONEncoder().encode(providerModel.clampReasoningEffort(level)))
       return nil
@@ -668,9 +716,21 @@ struct SwiftConformanceProbe {
         if let value = value.stringValue { clientHeaders[name] = value }
       }
     }
-    let cloudConfiguration = cloudPlan.map {
+    var sdkConfiguration = cloudPlan.map {
       CloudConformanceProbe.configuration($0, headers: clientHeaders)
     }
+    if api == "bedrock-converse-stream" {
+      var configuration = sdkConfiguration ?? [:]
+      switch ProviderClientIdentity.bedrockAgent(options.object("identity")) {
+      case .custom(let value): configuration["customUserAgent"] = .string(value)
+      case .pi(let version):
+        configuration["customUserAgent"] = .array([
+          .array([.string("pi")] + (version.map { [.string($0)] } ?? []))
+        ])
+      }
+      sdkConfiguration = configuration
+    }
+    let cloudConfiguration = sdkConfiguration
     let azureConfiguration =
       api == "azure-openai-responses"
       ? try? ResolvedAzureOpenAIResponsesConfiguration.resolve(
@@ -765,7 +825,7 @@ struct SwiftConformanceProbe {
           endpointPolicy: .httpOrHTTPS,
           authorization: authorization)
       ],
-      wireProtocols: StandardWireProtocols.make(),
+      wireProtocols: StandardWireProtocols.make(includeUltra: api == "google-interactions"),
       credentialStore: InMemoryProviderCredentialStore(
         credentials: credential.map { [provider: $0] } ?? [:]),
       transport: transport, wireObserver: wireObserver,

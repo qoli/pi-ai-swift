@@ -9,14 +9,14 @@ struct ProviderIdentityHost: Sendable, Equatable, Codable {
 }
 
 enum ProviderClientIdentity {
-  static let upstreamVersion = "1.8.0"
+  static let upstreamVersion = "1.12.0"
 
   static func merge(_ sources: [[String: JSONValue]?]) -> [String: JSONValue]? {
     var result: [String: JSONValue]?
     for source in sources {
       guard let source else { continue }
       if result == nil { result = [:] }
-      for key in ["userAgent", "attribution", "version"] {
+      for key in ["userAgent", "attribution", "version", "client"] {
         if let value = source[key] { result?[key] = value }
       }
     }
@@ -33,9 +33,31 @@ enum ProviderClientIdentity {
     return ["x-opencode-session": sessionID]
   }
 
-  static func userAgent(_ identity: [String: JSONValue]?, host: ProviderIdentityHost) -> String {
+  enum BedrockAgent {
+    case custom(String)
+    case pi(version: String?)
+
+    var header: String {
+      switch self {
+      case .custom(let value): value
+      case .pi(let version): version.map { "pi/\($0)" } ?? "pi"
+      }
+    }
+  }
+
+  static func bedrockAgent(_ identity: [String: JSONValue]?) -> BedrockAgent {
+    if let custom = identity?.object("userAgent")?.string("custom") { return .custom(custom) }
+    if identity?.string("userAgent") == "short" { return .pi(version: nil) }
+    return .pi(version: identity?.string("version") ?? upstreamVersion)
+  }
+
+  static func userAgent(
+    _ identity: [String: JSONValue]?, host: ProviderIdentityHost, firstParty: Bool = true
+  ) -> String {
     if let custom = identity?.object("userAgent")?.string("custom") { return custom }
-    if identity?.string("userAgent") == "short" { return "pi" }
+    let client = firstParty ? (identity?.string("client") ?? "pi-ai") : ""
+    let suffix = client.isEmpty ? "" : " " + client
+    if identity?.string("userAgent") == "short" { return "pi" + suffix }
     let product = "pi/\(identity?.string("version") ?? upstreamVersion)"
     let runtime: String?
     if let bun = host.bun, !bun.isEmpty {
@@ -45,8 +67,9 @@ enum ProviderClientIdentity {
     } else {
       runtime = nil
     }
-    guard let runtime else { return "\(product) (browser)" }
+    guard let runtime else { return "\(product) (browser)" + suffix }
     return "\(product) (\(host.platform ?? "undefined"); \(runtime); \(host.arch ?? "undefined"))"
+      + suffix
   }
 
   static func attributionHeaders(
@@ -78,7 +101,9 @@ enum ProviderClientIdentity {
     host: ProviderIdentityHost = .init()
   ) -> [String: String] {
     var headers = attributionHeaders(providerID: providerID, baseURL: baseURL, identity: identity)
-    headers["User-Agent"] = userAgent(identity, host: host)
+    let domain = URL(string: baseURL)?.host?.lowercased() ?? ""
+    headers["User-Agent"] = userAgent(
+      identity, host: host, firstParty: domain == "pi.dev" || domain.hasSuffix(".pi.dev"))
     return headers
   }
 }

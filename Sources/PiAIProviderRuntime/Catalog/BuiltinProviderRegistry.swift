@@ -4,7 +4,7 @@ struct BuiltinProviderRegistry: Sendable {
   let upstreamRevision: String
   let providers: [BuiltinProviderRecord]
 
-  static func load() throws -> BuiltinProviderRegistry {
+  static func load(includeUltra: Bool = false) throws -> BuiltinProviderRegistry {
     guard
       let url = Bundle.module.url(
         forResource: "BuiltinCatalog",
@@ -13,7 +13,15 @@ struct BuiltinProviderRegistry: Sendable {
     else {
       throw failure("bundled provider catalog is missing")
     }
-    return try load(data: Data(contentsOf: url))
+    let base = try load(data: Data(contentsOf: url))
+    guard includeUltra else { return base }
+    guard let optional = Bundle.module.url(forResource: "GoogleAIUltra", withExtension: "json")
+    else { throw failure("Missing Google AI Ultra catalog") }
+    let document = try JSONDecoder().decode(
+      BuiltinProviderDocument.self, from: Data(contentsOf: optional))
+    return .init(
+      upstreamRevision: base.upstreamRevision,
+      providers: base.providers + [try BuiltinProviderRecord(document: document)])
   }
 
   static func load(data: Data) throws -> BuiltinProviderRegistry {
@@ -160,7 +168,8 @@ struct BuiltinProviderRecord: Sendable {
         promptCache: try Self.promptCache(object["promptCache"], providerID: document.id),
         supportedReasoningEfforts: try ProviderReasoning.supportedEfforts(
           reasoning: reasoning, metadata: object, protocolID: protocolID,
-          providerID: providerID, modelID: modelID, modelName: object.string("name") ?? modelID)
+          providerID: providerID, modelID: modelID, modelName: object.string("name") ?? modelID),
+        rank: object.number("rank"), label: object.string("label")
       )
       let route = ProviderModelRoute(
         modelID: modelID,

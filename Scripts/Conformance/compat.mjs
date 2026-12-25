@@ -23,3 +23,13 @@ export function complete(model, context, options) {
 export function completeSimple(model, context, options) {
   return streamSimple(model, context, options).result();
 }
+
+import { invokeNative, recordNative } from "./bridge.mjs";
+import { getClassifierApiProvider as classifier, getImagesApiProvider as images } from "pi-conformance:upstream-compat";
+function registered(api, image) {
+  const result = invokeNative({operation: "catalog.registry", api, images: image});
+  recordNative("catalog.registry", "*", result?.failure);
+  if (typeof result === "string") return { ...(image ? images : classifier)(api), api: result };
+}
+export const getClassifierApiProvider = api => registered(api, false);
+export const getImagesApiProvider = api => registered(api, true);

@@ -73,6 +73,11 @@
       "request",
       "responseEvents",
       "typedFailures"
+    ],
+    "google-interactions": [
+      "request",
+      "responseEvents",
+      "typedFailures"
     ]
   }
 }

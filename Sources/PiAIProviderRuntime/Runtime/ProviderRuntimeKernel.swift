@@ -360,6 +360,12 @@ struct ProviderRuntimeKernel: ProviderRuntime {
       )
     }
     let override = try await requestTransportResolver?(request)
+    if override != nil && modelConfiguration.protocolID == "bedrock-converse-stream" {
+      throw ProviderRuntimeFailure(
+        code: .unsupportedCapability,
+        message: "Custom fetch is not supported by the Amazon Bedrock adapter",
+        providerID: request.providerID, operation: "bedrock.transport", causeDescription: nil)
+    }
     let resolved: ProviderResolvedAuthorization<KernelResolvedAuthorization>?
     do {
       resolved = try await ProviderAuthorizationResolution.resolve(
@@ -485,6 +491,7 @@ struct ProviderRuntimeKernel: ProviderRuntime {
     } else if modelConfiguration.protocolID == "bedrock-converse-stream" {
       headers = ProviderClientIdentity.attributionHeaders(
         providerID: request.providerID, baseURL: baseURL.absoluteString, identity: identity)
+      headers["User-Agent"] = ProviderClientIdentity.bedrockAgent(identity).header
     } else {
       headers = ProviderClientIdentity.headers(
         providerID: request.providerID, baseURL: baseURL.absoluteString, identity: identity,
@@ -497,7 +504,7 @@ struct ProviderRuntimeKernel: ProviderRuntime {
     headers = headers.filter { !providerHeaderNames.contains($0.key.lowercased()) }
     headers.merge(provider.headers) { _, providerValue in providerValue }
     if [
-      "google-generative-ai", "google-vertex", "openrouter-images",
+      "google-generative-ai", "google-vertex", "google-interactions", "openrouter-images",
       "openai-completions", "openai-responses", "openai-codex-responses", "anthropic-messages",
       "mistral-conversations",
     ].contains(modelConfiguration.protocolID) {
@@ -688,7 +695,7 @@ extension ProviderModel {
       capabilities: capabilities,
       contextWindow: contextWindow,
       maximumOutputTokens: maximumOutputTokens,
-      supportedReasoningEfforts: supportedReasoningEfforts
+      supportedReasoningEfforts: supportedReasoningEfforts, rank: rank, label: label
     )
   }
 }

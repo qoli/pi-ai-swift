@@ -19,7 +19,7 @@ class ProviderIntentCoverageTests(unittest.TestCase):
         shutil.copyfile(ROOT / "Upstream.lock.json", self.root / "Upstream.lock.json")
         for directory in ["Fixtures/Differential", "Fixtures/OpenAIRequestBranches", "Fixtures/AzureOpenAIConfiguration"]:
             shutil.copytree(ROOT / directory, self.root / directory)
-        for name in ["ProviderIntentDifferentialTests.swift", "StrictFallbackDifferentialTests.swift"]:
+        for name in ["ProviderIntentDifferentialTests.swift", "StrictFallbackDifferentialTests.swift", "GoogleAIUltraTests.swift"]:
             target = self.root / "Tests/PiAIProviderRuntimeTests" / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / "Tests/PiAIProviderRuntimeTests" / name, target)
@@ -49,4 +49,9 @@ class ProviderIntentCoverageTests(unittest.TestCase):
         self.edit("Fixtures/Differential/Cases/provider-intent.json",
                   lambda value: value.update(upstreamRevision="stale"))
         with self.assertRaisesRegex(SystemExit, "identity/test drift"):
+            GATE.executable_request_cases(self.root)
+
+    def test_missing_interactions_replay_is_rejected(self):
+        (self.root / "Tests/PiAIProviderRuntimeTests/GoogleAIUltraTests.swift").unlink()
+        with self.assertRaisesRegex(SystemExit, "google-interactions request evidence"):
             GATE.executable_request_cases(self.root)

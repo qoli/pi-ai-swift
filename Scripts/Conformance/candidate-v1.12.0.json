@@ -1,0 +1,359 @@
+{
+  "version": "1.12.0",
+  "repository": "https://github.com/earendil-works/pi.git",
+  "revision": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
+  "publishedPackage": {
+    "tarball": "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.12.0.tgz",
+    "integrity": "sha512-JaQvaX24cTrreTFmMI9MvU2ISXCHlUe+S5NYRLhdjXkwpUEwUF8JWhNig3bqcZmQqWVj5Mvx+hMqkeWL28zSMw=="
+  },
+  "catalogSHA256": "6c605ae78acb51359a056899419fe0895836371289679e68672bdeeaf0b3b85b",
+  "archive": "pi-ai-1.12.0.tgz",
+  "baseRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
+  "baseMappingSHA256": "6c1aae4d2e59b0b220e835b62ea665492b8be3c197a60774800e1352d53b7ea6",
+  "baseManifestSHA256": "2baaf75b4c71b3e40249c7576c192293983886af8139c9b22caa25a54ab4ac51",
+  "baseScopeAuditSHA256": "c6b8ad672e6d67aad136c2d834f53f7ed58eee0d49e1621ae74520af4d75ad06",
+  "addSuites": [
+    "anthropic-claude-code-tool-names.test.ts",
+    "bedrock-user-agent.test.ts",
+    "google-ai-ultra-oauth.test.ts",
+    "google-interactions-errors.test.ts",
+    "google-interactions-replay.test.ts",
+    "google-interactions.test.ts",
+    "google-model-generation.test.ts",
+    "strict-tool-rejections.test.ts"
+  ],
+  "removeSuites": [
+    "strict-tool-limits.test.ts"
+  ],
+  "removeExcludedSuites": [],
+  "excludedSuites": {
+    "preferred-providers.test.ts": "Outside provider runtime scope: preferred partner display sorting belongs to the host UI.",
+    "catalog-import-boundary.test.ts": "Outside provider runtime scope: esbuild workspace import boundaries concern the TypeScript generator."
+  },
+  "scopeRuleReplacements": {},
+  "scopeSourceHashes": {
+    "packages/ai/test/fireworks-model-generation.test.ts": "c04eb61f45055fb8dc127e9047e9788dc033c19721e4c2e8c0a6fc5dc3d72476",
+    "packages/ai/catalog/generate.ts": "216abe76de82ca57c3e4b425d088c0cca8eafd28ebaa2a33bc8bba825d617cd5",
+    "packages/ai/catalog/sources/models-dev.ts": "46ba5b32221d727a27e37f40aaccee61be366f1c829ba79d064a9ba58fb82666",
+    "packages/ai/catalog/providers/fireworks.ts": "9f09b1e9473af78983b7267059bce3971636cfc19a9163f4a12cc117586140e2",
+    "packages/ai/test/oauth-auth.test.ts": "cf48a806cd38f76c5cb3a38921672acc8d665fab57d6beb7111ca51e4bc43991",
+    "packages/ai/src/oauth.ts": "1250a2a276dc310849e64a0fd306a896d42e47ad0fc8d9394279eaee4e11cdff",
+    "packages/ai/test/openrouter-reasoning-options.test.ts": "75358f2a0014328d3818bad2fa429c32aeddc60ce41a4e236d5a7ecf3902bc2f",
+    "packages/ai/catalog/sources/openrouter.ts": "458dbe076aad2b73da0e6808e233336d7364da366dadbd001978eaf86ae8ff2b",
+    "packages/ai/test/overflow.test.ts": "e5c5b91246482defd8bd790a472242f7dc0457c16b5da113e0ac777a3e5dc26f",
+    "packages/ai/src/utils/overflow.ts": "9fe33ab02f5690879c9a521ccf79487fb8e9d8ec2aa18cc6c7a41342eedc9975",
+    "packages/ai/test/classifier-models.test.ts": "86338773f38f58a19d0ca5dca6b4f8454ca13d6ea28c7dd8d4e69bf1b95fd1fb",
+    "packages/ai/src/utils/model-operations.ts": "d8a7bb663ad3b97253f03b424c6d9e821ed066c8c0449aa00e1f06b75f41115b",
+    "packages/ai/src/models.ts": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b",
+    "packages/ai/test/identity.test.ts": "95ea970e0b319e64c1d93fdc1cf232ff8a081650906b8102da6d5b7964c4ee43",
+    "packages/ai/src/utils/version.ts": "339690f28293ff8a247bdd559ffeb1e14e75060ac904a068711dd5196ba97e8f",
+    "packages/ai/package.json": "461899ec5dbcdb81c659a4fedacb39458a596a0ac7e8f56259625e28b316239e",
+    "packages/ai/test/images-models.test.ts": "9ea7e184f1b6b4a8113359869401a7c36829167bc7d8cc008988da75e9a8e781",
+    "packages/ai/test/model-types.test.ts": "cc934baaea086f058fdba2cc7cccaf57045092843cfec8fba6eea0b5fa5aa3ee",
+    "packages/ai/test/models-runtime.test.ts": "61b23eb2b3f69f6cbef9d19660d5625d893b003d9250798671871edcfa0258ec",
+    "packages/ai/test/pi-messages.test.ts": "32b5010505812ed8d27fb33319d322d14f720b81de4c384eb98b170047f29125",
+    "packages/ai/src/types.ts": "c5b8184d7665c75fc10b499377df3ae997f159670caa75bd88565fd1264e2aac",
+    "packages/ai/test/providers.test.ts": "49eea7194af553ff3eb9c463fe38c4228ed2d6edd77708ba3d09963da6783e2c",
+    "packages/ai/src/api/lazy.ts": "c96f02c439e513b3b855535578148c167c75008ea406f6da19e2d2671d0c8195",
+    "packages/ai/test/transcript-tool-changes.test.ts": "95e287e77f81bcbd4fb48cc9d18fc7ff48769221d0e40589a994a97cdd84a24c",
+    "packages/ai/src/utils/transcript.ts": "1a99597907e03b3716de601e3beff5b97698f8b1d5ba67f71f37eeea57b92218",
+    "packages/ai/test/radius-provider.test.ts": "7b9f81a8836dd9005dd15deeb3f04155dc8eda51ad2e3039d83f05544f34193b",
+    "packages/ai/catalog/sources/index.ts": "dd9d1b4e82ce006b3efaa8ae3e459156a06e9f305411567e9cd069faf1eb02f8",
+    "packages/ai/catalog/providers/radius.ts": "36b61ae938afb18e516a11b1e9c52ce3000add2a8b178e04393f27e784232bbd"
+  },
+  "mappingChanges": {
+    "update": {
+      "catalog-model-store": {
+        "set": {
+          "upstreamTestPaths": [
+            "packages/ai/test/model-catalog-types.test.ts",
+            "packages/ai/test/model-data-validation.test.ts",
+            "packages/ai/test/models-runtime.test.ts",
+            "packages/ai/test/google-model-generation.test.ts"
+          ],
+          "upstreamPaths": [
+            "packages/ai/src/model-catalog.ts",
+            "packages/ai/src/models-store.ts",
+            "packages/ai/src/models.ts",
+            "packages/ai/src/providers/compat-schema.ts",
+            "packages/ai/src/providers/model-data-generated-at.ts",
+            "packages/ai/src/providers/model-schema.ts",
+            "packages/ai/src/utils/model-operations.ts",
+            "packages/ai/src/utils/models-error.ts"
+          ]
+        }
+      },
+      "credential-store-auth-resolution": {
+        "set": {
+          "upstreamTestPaths": [
+            "packages/ai/test/oauth-auth.test.ts",
+            "packages/ai/test/oauth-device-code.test.ts",
+            "packages/ai/test/abort.test.ts",
+            "packages/ai/test/env-api-keys.test.ts",
+            "packages/ai/test/baseten-models.test.ts",
+            "packages/ai/test/fireworks-models.test.ts",
+            "packages/ai/test/together-models.test.ts",
+            "packages/ai/test/qwen-token-plan-models.test.ts",
+            "packages/ai/test/models-runtime.test.ts",
+            "packages/ai/test/google-ai-ultra-oauth.test.ts"
+          ],
+          "upstreamPaths": [
+            "packages/ai/src/auth/context.ts",
+            "packages/ai/src/auth/credential-store.ts",
+            "packages/ai/src/auth/helpers.ts",
+            "packages/ai/src/auth/oauth/anthropic.ts",
+            "packages/ai/src/auth/oauth/callback-server.ts",
+            "packages/ai/src/auth/oauth/device-code.ts",
+            "packages/ai/src/auth/oauth/github-copilot.ts",
+            "packages/ai/src/auth/oauth/google-ai-ultra.ts",
+            "packages/ai/src/auth/oauth/kimi-coding.ts",
+            "packages/ai/src/auth/oauth/load.ts",
+            "packages/ai/src/auth/oauth/meta.ts",
+            "packages/ai/src/auth/oauth/openai-chatgpt.ts",
+            "packages/ai/src/auth/oauth/openai-codex.ts",
+            "packages/ai/src/auth/oauth/openrouter.ts",
+            "packages/ai/src/auth/oauth/pkce.ts",
+            "packages/ai/src/auth/oauth/xai.ts",
+            "packages/ai/src/auth/resolve.ts",
+            "packages/ai/src/auth/types.ts",
+            "packages/ai/src/env-api-keys.ts",
+            "packages/ai/src/lazy-oauth.ts",
+            "packages/ai/src/providers/amazon-bedrock.ts",
+            "packages/ai/src/providers/anthropic.ts",
+            "packages/ai/src/providers/cloudflare-auth.ts",
+            "packages/ai/src/providers/google-vertex.ts",
+            "packages/ai/src/utils/abort.ts",
+            "packages/ai/src/utils/oauth-page.ts"
+          ]
+        },
+        "append": {
+          "swiftPaths": [
+            "Sources/PiAIProviderRuntime/Authorization/UltraAuthorization.swift"
+          ]
+        }
+      },
+      "wire-anthropic-messages": {
+        "set": {
+          "upstreamPaths": [
+            "packages/ai/src/api/anthropic-messages.ts",
+            "packages/ai/src/api/anthropic-messages.lazy.ts",
+            "packages/ai/src/utils/diagnostics.ts",
+            "packages/ai/src/providers/data/opencode-go.json",
+            "packages/ai/src/utils/retry.ts",
+            "packages/ai/src/api/strict-tool-rejections.ts",
+            "packages/ai/src/session-resources.ts",
+            "packages/ai/src/utils/sse.ts"
+          ],
+          "upstreamTestPaths": [
+            "packages/ai/test/anthropic-empty-thinking-signature-compat.test.ts",
+            "packages/ai/test/anthropic-force-adaptive-thinking.test.ts",
+            "packages/ai/test/anthropic-mid-conversation-effort.test.ts",
+            "packages/ai/test/anthropic-sse-parsing.test.ts",
+            "packages/ai/test/anthropic-tool-name-normalization.test.ts",
+            "packages/ai/test/anthropic-cache-write-1h-cost.test.ts",
+            "packages/ai/test/anthropic-strict-tool-fallback.test.ts",
+            "packages/ai/test/anthropic-error-tool-result-images.test.ts",
+            "packages/ai/test/anthropic-strict-tool-schema.test.ts",
+            "packages/ai/test/openrouter-cost.test.ts",
+            "packages/ai/test/opencode-provider-headers.test.ts",
+            "packages/ai/test/streaming-tool-arguments.test.ts",
+            "packages/ai/test/anthropic-message-threads.test.ts",
+            "packages/ai/test/strict-tool-rejections.test.ts",
+            "packages/ai/test/anthropic-claude-code-tool-names.test.ts"
+          ]
+        }
+      },
+      "wire-bedrock-converse-stream": {
+        "set": {
+          "upstreamPaths": [
+            "packages/ai/src/api/bedrock-converse-stream.ts",
+            "packages/ai/src/api/bedrock-converse-stream.lazy.ts",
+            "packages/ai/src/api/strict-tool-rejections.ts",
+            "packages/ai/src/lazy-bedrock-provider.ts"
+          ],
+          "upstreamTestPaths": [
+            "packages/ai/test/stream.test.ts",
+            "packages/ai/test/bedrock-strict-tool-fallback.test.ts",
+            "packages/ai/test/anthropic-error-tool-result-images.test.ts",
+            "packages/ai/test/bedrock-cache-write-1h-cost.test.ts",
+            "packages/ai/test/bedrock-convert-messages.test.ts",
+            "packages/ai/test/bedrock-stream-state.test.ts",
+            "packages/ai/test/bedrock-error-metadata.test.ts",
+            "packages/ai/test/bedrock-custom-headers.test.ts",
+            "packages/ai/test/bedrock-response-headers.test.ts",
+            "packages/ai/test/bedrock-endpoint-resolution.test.ts",
+            "packages/ai/test/streaming-tool-arguments.test.ts",
+            "packages/ai/test/bedrock-user-agent.test.ts"
+          ]
+        }
+      },
+      "wire-google-generative-ai": {
+        "set": {
+          "upstreamTestPaths": [
+            "packages/ai/test/google-shared-convert-tools.test.ts",
+            "packages/ai/test/google-shared-gemini3-unsigned-tool-call.test.ts",
+            "packages/ai/test/google-shared-signed-empty-blocks.test.ts",
+            "packages/ai/test/google-thinking-level-map.test.ts",
+            "packages/ai/test/google-thinking-signature.test.ts",
+            "packages/ai/test/opencode-provider-headers.test.ts",
+            "packages/ai/test/stream.test.ts",
+            "packages/ai/test/streaming-tool-arguments.test.ts",
+            "packages/ai/test/google-stop-reason-continuation.test.ts",
+            "packages/ai/test/google-stream-errors.test.ts",
+            "packages/ai/test/google-interactions.test.ts",
+            "packages/ai/test/google-interactions-errors.test.ts",
+            "packages/ai/test/google-interactions-replay.test.ts"
+          ],
+          "upstreamPaths": [
+            "packages/ai/src/api/google-generative-ai.lazy.ts",
+            "packages/ai/src/api/google-generative-ai.ts",
+            "packages/ai/src/api/google-model-id.ts",
+            "packages/ai/src/api/google-shared.ts"
+          ]
+        }
+      },
+      "wire-google-vertex": {
+        "set": {
+          "upstreamPaths": [
+            "packages/ai/src/api/google-model-id.ts",
+            "packages/ai/src/api/google-shared.ts",
+            "packages/ai/src/api/google-vertex.lazy.ts",
+            "packages/ai/src/api/google-vertex.ts"
+          ]
+        }
+      },
+      "provider-openrouter": {
+        "set": {
+          "upstreamPaths": [
+            "packages/ai/src/auth/oauth/openrouter.ts",
+            "packages/ai/src/providers/openrouter-api.ts",
+            "packages/ai/src/providers/openrouter-user-models.ts",
+            "packages/ai/src/providers/openrouter.models.ts",
+            "packages/ai/src/providers/openrouter.ts"
+          ]
+        }
+      },
+      "provider-google": {
+        "set": {
+          "upstreamPaths": [
+            "packages/ai/src/api/google-interactions-errors.ts",
+            "packages/ai/src/api/google-interactions.lazy.ts",
+            "packages/ai/src/api/google-interactions.ts",
+            "packages/ai/src/providers/data/google-ai-ultra.json",
+            "packages/ai/src/providers/google-ai-ultra.models.ts",
+            "packages/ai/src/providers/google-ai-ultra.ts",
+            "packages/ai/src/providers/google.models.ts",
+            "packages/ai/src/providers/google.ts"
+          ]
+        },
+        "append": {
+          "dependsOn": [
+            "wire-google-interactions"
+          ]
+        }
+      }
+    },
+    "add": [
+      {
+        "id": "wire-google-interactions",
+        "protocolID": "google-interactions",
+        "responsibility": "Optional Google AI Ultra stateless interactions, step streaming, replay and quota errors.",
+        "status": "landed",
+        "swiftPaths": [
+          "Sources/PiAIProviderRuntime/Wire/Google/GoogleInteractionsAdapter.swift",
+          "Sources/PiAIProviderRuntime/Wire/Google/GoogleInteractionsError.swift"
+        ],
+        "plannedSwiftPaths": [],
+        "upstreamPaths": [
+          "packages/ai/src/api/google-interactions-errors.ts",
+          "packages/ai/src/api/google-interactions.lazy.ts",
+          "packages/ai/src/api/google-interactions.ts"
+        ],
+        "upstreamTestPaths": [
+          "packages/ai/test/google-interactions.test.ts",
+          "packages/ai/test/google-interactions-errors.test.ts",
+          "packages/ai/test/google-interactions-replay.test.ts"
+        ],
+        "dependsOn": [
+          "canonical-request-event-dtos",
+          "wire-common"
+        ],
+        "evidence": [
+          "Tests/PiAIProviderRuntimeTests/GoogleAIUltraTests.swift",
+          "Fixtures/Differential/Cases/google-interactions.json",
+          "Fixtures/Differential/Oracle/google-interactions.json",
+          "Scripts/pi-ai-interactions-oracle.mjs"
+        ],
+        "requiredGates": [
+          "swift-test"
+        ],
+        "supportDisposition": "supported",
+        "liveVerificationStatus": "notRun"
+      }
+    ]
+  },
+  "removeSourcePaths": [
+    "packages/ai/src/api/strict-tool-limits.ts",
+    "packages/ai/src/providers/data-json.d.ts",
+    "packages/ai/test/strict-tool-limits.test.ts"
+  ],
+  "scopeCaseAdditions": [
+    {
+      "upstreamTest": "packages/ai/test/google-model-generation.test.ts",
+      "name": "Google model generation > sets the Gemini API flags on google and google-vertex models, also for IDs without a version",
+      "occurrence": 0,
+      "testSHA256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196",
+      "rule": "catalog-publication",
+      "references": [
+        {
+          "path": "packages/ai/test/google-model-generation.test.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196"
+        },
+        {
+          "path": "packages/ai/catalog/families/google.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "384c0e96a54b40a3d170e9c702623b7cd3068ce21d4408eac28c953dbb6be013"
+        }
+      ]
+    },
+    {
+      "upstreamTest": "packages/ai/test/google-model-generation.test.ts",
+      "name": "applyGoogleFamilyRules > treats a versioned Gemini 3+ ID as Gemini 3+ when models.dev lists no levels for it",
+      "occurrence": 0,
+      "testSHA256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196",
+      "rule": "catalog-publication",
+      "references": [
+        {
+          "path": "packages/ai/test/google-model-generation.test.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196"
+        },
+        {
+          "path": "packages/ai/catalog/families/google.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "384c0e96a54b40a3d170e9c702623b7cd3068ce21d4408eac28c953dbb6be013"
+        }
+      ]
+    },
+    {
+      "upstreamTest": "packages/ai/test/google-model-generation.test.ts",
+      "name": "applyGoogleFamilyRules > keeps the flags the provider set",
+      "occurrence": 0,
+      "testSHA256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196",
+      "rule": "catalog-publication",
+      "references": [
+        {
+          "path": "packages/ai/test/google-model-generation.test.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196"
+        },
+        {
+          "path": "packages/ai/catalog/families/google.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "384c0e96a54b40a3d170e9c702623b7cd3068ce21d4408eac28c953dbb6be013"
+        }
+      ]
+    }
+  ]
+}

@@ -47,8 +47,7 @@ function googleRequest(model, context, operation, options = {}) {
   return result.request.body;
 }
 
-export function requiresToolCallId(modelId) {
-  const model = googleModel(modelId);
+export function requiresToolCallId(model) {
   const body = googleRequest(model, { messages: [{ role: "assistant", api: model.api,
     provider: model.provider, model: model.id, stopReason: "toolUse", timestamp: 0,
     content: [{ type: "toolCall", id: "native-call", name: "probe", arguments: {} }],
@@ -99,4 +98,11 @@ export function retainThoughtSignature(existing, incoming) {
     { text: "a", thoughtSignature: existing }, { text: "b", thoughtSignature: incoming },
   ], "google.thought-signature");
   return events.find(event => event.responseSnapshot)?.responseSnapshot._0.content[0]?.text?._0.signature;
+}
+
+export function classifyGoogleInteractionsError({status, headers, body, modelId}) {
+  const result = invokeNative({operation: "google.interactions-error", status, headers: Object.fromEntries(headers), body, modelId});
+  recordNative("google.interactions-error", "google-interactions", result?.failure);
+  if (result?.failure) throw new Error(result.failure.message);
+  return result;
 }

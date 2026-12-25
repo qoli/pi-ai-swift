@@ -35,7 +35,7 @@ enum PreferredStrictToolFallback {
       try Task.checkCancellation()
       if !downgraded,
         hasPreferredStrictTool(request: request, wire: wire, api: api),
-        isLimitRejection(response: response, body: body, api: api)
+        let reason = rejectionReason(response: response, body: body, api: api)
       {
         downgraded = true
         let message: String
@@ -54,7 +54,7 @@ enum PreferredStrictToolFallback {
                 ? "anthropic_strict_tools_fallback" : "bedrock_strict_tools_fallback"),
             "timestamp": .integer(Int64(Date().timeIntervalSince1970 * 1_000)),
             "error": .object(["message": .string(message)]),
-            "details": .object(["reason": .string("strict_tool_limits_exceeded")]),
+            "details": .object(["reason": .string(reason)]),
           ]))
         ProviderSessionResources.markStrictToolLimitsExceeded(request.options.sessionID)
         current = withoutPreferredStrict(request)
@@ -142,7 +142,7 @@ enum PreferredStrictToolFallback {
     }
   }
 
-  private static func hasPreferredStrictTool(
+  static func hasPreferredStrictTool(
     request: ProviderRequest, wire: URLRequest, api: API
   ) -> Bool {
     guard let data = wire.httpBody,
@@ -180,30 +180,40 @@ enum PreferredStrictToolFallback {
     }
   }
 
-  private static func isLimitRejection(
+  private static func rejectionReason(
     response: ProviderHTTPStreamingResponse, body: String?, api: API
-  ) -> Bool {
+  ) -> String? {
     guard let body,
       let object = try? JSONDecoder().decode(JSONValue.self, from: Data(body.utf8)).objectValue
-    else { return false }
+    else { return nil }
     let message: String?
     switch api {
     case .anthropic:
       guard response.statusCode == 400, let error = object.object("error"),
         error.string("type") == "invalid_request_error"
-      else { return false }
+      else { return nil }
       message = error.string("message")
     case .bedrock:
       let header = response.headers.first { $0.key.lowercased() == "x-amzn-errortype" }?.value
       let type = (header ?? object.string("__type") ?? object.string("code"))?
         .split(separator: "#").last?.split(separator: ":").first.map(String.init)
-      guard type == "ValidationException" else { return false }
+      guard type == "ValidationException" else { return nil }
       message = object.string("message") ?? object.string("Message")
     }
-    guard let message else { return false }
-    return [
+    guard let message else { return nil }
+    return rejectionReason(message)
+  }
+
+  static func rejectionReason(_ message: String) -> String? {
+    if [
       "The compiled grammar is too large", "Too many strict tools (",
       "Schemas contains too many parameters with union types (",
-    ].contains { message.contains($0) }
+    ].contains(where: { message.contains($0) }) {
+      return "strict_tool_limits_exceeded"
+    }
+    if message.contains("is not supported, because it is not a JSON Schema keyword") {
+      return "strict_tool_schema_unsupported"
+    }
+    return nil
   }
 }

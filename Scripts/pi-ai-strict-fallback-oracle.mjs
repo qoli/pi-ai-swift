@@ -76,7 +76,7 @@ for (const test of fixture.cases) {
       apiKey:test.apiKey??"synthetic-fixture-key",maxTokens:100,maxRetries:0,cacheRetention:test.cacheRetention??"none",
       signal:controller.signal,env:{AWS_BEDROCK_SKIP_AUTH:"1",AWS_REGION:"us-east-1"},
       ...(fixture.observeLogicalPayload ? {onPayload: payload => { Object.assign(payload, test.payloadChanges); logicalPayloads.push(structuredClone(payload)); }} : {}),
-      fetch:async (url,init)=> {
+      fetch:model.api === "bedrock-converse-stream" ? undefined : async (url,init)=> {
         if (fixture.observeHTTPRequests) httpRequests.push({url:String(url),body:JSON.parse(init.body),headers:Object.fromEntries(
           [...new Headers(init.headers)].filter(([name]) => ["anthropic-beta","anthropic-user-profile-id","anthropic-workspace-id"].includes(name)))});
         const failure=responseFor(JSON.parse(init.body));

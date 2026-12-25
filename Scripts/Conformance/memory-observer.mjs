@@ -29,3 +29,9 @@ export async function collectGarbage() {
 export function allocatedBytes(operation) {
   return measureNativeAllocatedBytes(operation);
 }
+
+import { collectUntilReleased as collectWrapperReferences } from "pi-conformance:upstream-memory-observer";
+export async function collectUntilReleased(references, rounds) {
+  await collectWrapperReferences(references, rounds);
+  await collectGarbage();
+}

@@ -11,6 +11,7 @@ struct ProviderModelStoreEntry: Sendable, Equatable, Codable {
   let lastModified: Date?
   let checkedAt: Date?
   let etag: String?
+  var source: String? = nil
 }
 
 struct ProviderModelRefreshPayload: Sendable {
@@ -36,6 +37,7 @@ actor ProviderModelStore {
   static let persistenceSchemaVersion = 3
 
   private let expectedRevision: String
+  let radiusOrigin: String
   private let persistenceURL: URL?
   private let bundledEntries: [String: ProviderModelStoreEntry]
   private var persistedEntries: [String: ProviderModelStoreEntry]
@@ -57,6 +59,8 @@ actor ProviderModelStore {
       )
     }
     self.expectedRevision = expectedRevision
+    radiusOrigin = try RadiusOAuthAuthorizationAdapter.origin(
+      radiusGateway ?? RadiusOAuthAuthorizationAdapter.defaultGateway)
     self.persistenceURL = persistenceURL
     var bundled = try Self.decodeBundled(
       bundledData,
@@ -75,6 +79,9 @@ actor ProviderModelStore {
       now: now,
       maximumAge: maximumPersistedAge
     )
+    if persistedEntries["radius"]?.source != radiusOrigin {
+      persistedEntries.removeValue(forKey: "radius")
+    }
   }
 
   init(
@@ -138,10 +145,11 @@ actor ProviderModelStore {
     try Task.checkCancellation()
     guard refreshGenerations[providerID] == generation else { return false }
 
-    let entry = try Self.decodeRadius(
+    var entry = try Self.decodeRadius(
       payload,
       providerID: providerID
     )
+    entry.source = radiusOrigin
     var candidate = persistedEntries
     candidate[providerID] = entry
     try Task.checkCancellation()
@@ -331,7 +339,8 @@ actor ProviderModelStore {
         supportedReasoningEfforts: try ProviderReasoning.supportedEfforts(
           reasoning: object.bool("reasoning") ?? false, metadata: object,
           protocolID: protocolID, providerID: providerID, modelID: modelID,
-          modelName: object.string("name") ?? modelID)
+          modelName: object.string("name") ?? modelID), rank: object.number("rank"),
+        label: object.string("label")
       ),
       baseURL: baseURL,
       metadata: object
@@ -399,7 +408,8 @@ actor ProviderModelStore {
           maximumOutputTokens: raw.maxTokens,
           supportedReasoningEfforts: try ProviderReasoning.supportedEfforts(
             reasoning: raw.reasoning, metadata: raw.metadata, protocolID: "pi-messages",
-            providerID: providerID, modelID: raw.id, modelName: raw.name)
+            providerID: providerID, modelID: raw.id, modelName: raw.name),
+          rank: raw.metadata.number("rank"), label: raw.metadata.string("label")
         ),
         baseURL: config.baseUrl,
         metadata: raw.metadata

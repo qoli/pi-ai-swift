@@ -37,7 +37,7 @@ for (const spec of fixture.cases) {
     ...(spec.options ?? {}),
     env: { AWS_REGION: "us-east-1", AWS_BEDROCK_SKIP_AUTH: "1", ...(spec.options?.env ?? {}) },
     onPayload(value) { body = value; if (spec.model.api !== "mistral-conversations") throw new Error("fixture capture complete"); },
-    ...(spec.model.api.startsWith("google-") ? {} : {
+    ...(spec.model.api.startsWith("google-") || spec.model.api === "bedrock-converse-stream" ? {} : {
       fetch(_url, init) { body = JSON.parse(init.body); throw new Error("fixture wire capture complete"); },
     }),
   }).result();

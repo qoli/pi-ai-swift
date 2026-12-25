@@ -85,9 +85,29 @@ enum AuthorizationConformanceProbe {
           adapter = OpenAICodexAuthorizationAdapter(
             transport: transport, clock: clock, agentName: input.string("agentName") ?? "pi")
         case "xai": adapter = XAIOAuthAuthorizationAdapter(transport: transport, clock: clock)
+        case "google-ai-ultra":
+          guard let id = input.string("clientId"), let secret = input.string("clientSecret") else {
+            throw AuthorizationProbeError("Missing Ultra client")
+          }
+          let callback = URL(
+            string: input.string("callbackURL") ?? "http://127.0.0.1/oauth2callback")!
+          adapter = UltraAuthorization(
+            client: .init(clientID: id, clientSecret: secret, redirectURL: callback),
+            transport: transport, clock: clock)
         case "radius":
           adapter = RadiusOAuthAuthorizationAdapter(
-            transport: transport, clock: clock, gateway: input.string("gateway"))
+            transport: transport, clock: clock, gateway: input.string("gateway"),
+            product: input.string("product"),
+            redirect: { state in
+              let result = try await rpc.exchange(
+                "authInteraction", ["type": .string("redirect"), "state": .string(state)])
+              return result.objectValue?.string("uri").flatMap(URL.init(string:))
+            },
+            deviceLink: { _, link in
+              _ = try await rpc.exchange(
+                "authInteraction",
+                ["type": .string("deviceLink"), "url": .string(link.absoluteString)])
+            })
         case "meta": adapter = MetaOAuthAuthorizationAdapter(transport: transport, clock: clock)
         case "openai-chatgpt":
           adapter = OpenAIChatGPTAuthorizationAdapter(
@@ -108,7 +128,12 @@ enum AuthorizationConformanceProbe {
         var stored: ProviderCredential?
         if let raw = input.object("credential") {
           var metadata = (raw.object("metadata") ?? [:]).compactMapValues(\.stringValue)
-          for key in ["gateway", "baseURL", "enterpriseDomain"] {
+          if let key = raw["dpopKey"] {
+            metadata["dpopKey"] = String(decoding: try JSONEncoder().encode(key), as: UTF8.self)
+          }
+          metadata["dpopNonce"] = raw.string("dpopNonce")
+          if let issuer = raw.string("gateway") { metadata["gateway"] = issuer }
+          for key in ["baseURL", "enterpriseDomain"] {
             if let value = input.string(key) ?? raw.string(key) { metadata[key] = value }
           }
           if let accountID = raw.string("accountId") { metadata["accountID"] = accountID }
@@ -265,6 +290,7 @@ enum AuthorizationConformanceProbe {
     -> [String: JSONValue]
   {
     [
+      "default": options.first(where: { $0.isDefault == true }).map { .string($0.id) } ?? .null,
       "type": .string("select"), "id": .string(id), "message": .string(message),
       "options": .array(
         options.map { .object(["id": .string($0.id), "label": .string($0.label)]) }),
@@ -292,6 +318,7 @@ enum AuthorizationConformanceProbe {
     }
     guard raw.string("type") == "oauth" else { return nil }
     var metadata = (raw.object("metadata") ?? [:]).compactMapValues(\.stringValue)
+    if let issuer = raw.string("gateway") { metadata["gateway"] = issuer }
     if let ids = raw["availableModelIds"] {
       metadata["availableModelIDsJSON"] = String(
         decoding: try JSONEncoder().encode(ids), as: UTF8.self)

@@ -26,6 +26,14 @@ def verify(repo, upstream, lock, catalog):
                             '--output', str(output)], check=True)
             if hashlib.sha256(output.read_bytes()).hexdigest() != lock['generatedCatalogSHA256'] or json.loads(output.read_bytes()) != catalog:
                 raise ValueError('Bundled release catalog differs from exact-source replay')
+        ultra = repo / "Sources/PiAIProviderRuntime/Resources/GoogleAIUltra.json"
+        source = upstream / "packages/ai/src/providers/data/google-ai-ultra.json"
+        if source.exists() or ultra.exists():
+            models = list(json.loads(source.read_bytes())["google-interactions"].values())
+            expected = dict(id="google-ai-ultra", name="Google AI Ultra plan", baseURL=models[0]["baseUrl"],
+                            headers={}, authorizationMethods=["oauth"], models=models)
+            if json.loads(ultra.read_bytes()) != expected:
+                raise ValueError("Optional Google AI Ultra catalog differs from pinned source")
         return
     if evidence['candidate'] != lock['revision'] or evidence['repository'] != lock['repository'] or evidence['package'] != lock['package']:
         raise ValueError('Source catalog evidence identity differs from upstream lock')

@@ -17,7 +17,9 @@ enum RadiusCatalogConformanceProbe {
     let revision = try BuiltinProviderRegistry.load().upstreamRevision
     let gateway = input.string("gateway")
     let owner = input.string("catalogProvider") ?? "radius"
-    if let cached = input.array("cachedModels") {
+    let origin = try RadiusOAuthAuthorizationAdapter.origin(
+      gateway ?? RadiusOAuthAuthorizationAdapter.defaultGateway)
+    if let cached = input.array("cachedModels"), input.string("cachedSource") == origin {
       let models = cached.filter { $0.objectValue?.string("provider") == owner }
       let baseURL =
         models.first?.objectValue?.string("baseUrl")
@@ -58,8 +60,10 @@ enum RadiusCatalogConformanceProbe {
     }
     var result: [String: JSONValue] = [
       "models": .array(models.filter { ($0.objectValue?.string("type") ?? "chat") == "chat" }),
-      "allModels": .array(models),
+      "source": .string(origin), "allModels": .array(models),
     ]
+    result["defaultModel"] = catalog.providers.first { $0.id == "radius" }?.defaultModelID.map(
+      JSONValue.string)
     if FileManager.default.fileExists(atPath: persistence.path) {
       result["state"] = .string(try Data(contentsOf: persistence).base64EncodedString())
     }

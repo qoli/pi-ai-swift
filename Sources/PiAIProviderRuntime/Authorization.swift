@@ -32,7 +32,9 @@ public enum AuthorizationChallenge: Sendable, Equatable {
 public struct AuthorizationChoice: Sendable, Equatable, Codable {
   public let id: String
   public let label: String
-  public init(id: String, label: String) {
+  public let isDefault: Bool?
+  public init(id: String, label: String, isDefault: Bool? = nil) {
+    self.isDefault = isDefault
     self.id = id
     self.label = label
   }

@@ -26,15 +26,15 @@ struct BuiltinProviderRegistryTests {
   @Test
   func bundledCatalogPreservesPinnedProviderAndModelInventory() throws {
     let registry = try BuiltinProviderRegistry.load()
-    #expect(registry.upstreamRevision == "867444aa64f64a5dd69efe74a620530fa5fd37ea")
+    #expect(registry.upstreamRevision == "145f6b3a1f9239e82e587ad60a17290227ae1b55")
     #expect(registry.providers.count == 43)
-    #expect(registry.providers.flatMap(\.models).count == 1_839)
+    #expect(registry.providers.flatMap(\.models).count == 1_967)
 
     let kimi = try #require(
       registry.providers.first { $0.id == "kimi-coding" }
     )
     #expect(kimi.authorizationMethodIDs == ["apiKey", "oauth"])
-    #expect(kimi.models.count == 6)
+    #expect(kimi.models.count == 7)
     #expect(Set(kimi.models.map(\.protocolID)) == ["openai-completions"])
     let k3 = try #require(kimi.models.first { $0.id == "k3-256k" })
     #expect(k3.contextWindow == 262_144)
@@ -47,19 +47,19 @@ struct BuiltinProviderRegistryTests {
     #expect(fable.promptCache?.longLifetimeSeconds == 3_600)
 
     let radius = try #require(registry.providers.first { $0.id == "radius" })
-    #expect(radius.models.count == 54)
+    #expect(radius.models.count == 62)
     #expect(Set(radius.models.map(\.protocolID)) == ["pi-messages", "pi-decision", "pi-image"])
 
     let meta = try #require(registry.providers.first { $0.id == "meta" })
     #expect(meta.authorizationMethodIDs == ["apiKey", "oauth"])
-    #expect(meta.models.count == 7)
+    #expect(meta.models.count == 6)
     #expect(Set(meta.models.map(\.protocolID)) == ["openai-responses"])
 
     let openRouter = try #require(
       registry.providers.first { $0.id == "openrouter" }
     )
-    #expect(openRouter.models.count == 523)
-    #expect(openRouter.modelConfigurations.count == 528)
+    #expect(openRouter.models.count == 565)
+    #expect(openRouter.modelConfigurations.count == 573)
     let overlapping = try #require(
       openRouter.models.first { $0.id == "google/gemini-3-pro-image" }
     )

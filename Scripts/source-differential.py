@@ -276,6 +276,7 @@ def main() -> int:
             ('pi-ai-auth-url-oracle.mjs',
              'Fixtures/Differential/Cases/auth-verification-urls.json',
              'Fixtures/Differential/Oracle/auth-verification-urls.json', 'OAuth verification URL acceptance'),
+            ('pi-ai-interactions-oracle.mjs', 'Fixtures/Differential/Cases/google-interactions.json', 'Fixtures/Differential/Oracle/google-interactions.json', 'Google AI Ultra interactions'),
             ('pi-ai-provider-intent-oracle.mjs',
              'Fixtures/Differential/Cases/provider-intent.json',
              'Fixtures/Differential/Oracle/provider-intent.json', 'provider-owned October request intent'),

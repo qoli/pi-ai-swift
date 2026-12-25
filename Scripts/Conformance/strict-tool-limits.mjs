@@ -1,11 +1,15 @@
 import { registerSessionResourceCleanup } from "pi-conformance:session-resources";
 import { invokeNative, recordNative } from "./native-operations.mjs";
-export { isStrictToolLimitErrorMessage } from "pi-conformance:upstream-strict-tools";
+export function strictToolRejectionReason(message) {
+  const result = invokeNative({ operation: "strict.reason", message });
+  recordNative("strict.reason", "*");
+  return result ?? undefined;
+}
 
 const operations = [];
-export function markStrictToolLimitsExceeded(session) { operations.push({ mark: true, session }); }
+export function markStrictToolsRejected(session) { operations.push({ mark: true, session }); }
 registerSessionResourceCleanup(session => operations.push({ cleanup: true, session }));
-export function hasExceededStrictToolLimits(session) {
+export function haveStrictToolsBeenRejected(session) {
   const result = invokeNative({ operation: "strict.session", operations, session });
   recordNative("strict.session", "*");
   return result;

@@ -3,6 +3,7 @@
     "abort.test.ts",
     "anthropic-auth-token.test.ts",
     "anthropic-cache-write-1h-cost.test.ts",
+    "anthropic-claude-code-tool-names.test.ts",
     "anthropic-eager-tool-input-compat.test.ts",
     "anthropic-eager-tool-input-e2e.test.ts",
     "anthropic-empty-thinking-signature-compat.test.ts",
@@ -41,6 +42,7 @@
     "bedrock-stream-state.test.ts",
     "bedrock-strict-tool-fallback.test.ts",
     "bedrock-thinking-payload.test.ts",
+    "bedrock-user-agent.test.ts",
     "cache-retention.test.ts",
     "clamp-max-tokens.test.ts",
     "classifier-images-live.test.ts",
@@ -60,6 +62,11 @@
     "github-copilot-anthropic.test.ts",
     "github-copilot-oauth.test.ts",
     "github-copilot-request-size-overflow.test.ts",
+    "google-ai-ultra-oauth.test.ts",
+    "google-interactions-errors.test.ts",
+    "google-interactions-replay.test.ts",
+    "google-interactions.test.ts",
+    "google-model-generation.test.ts",
     "google-raw-stop-reason.test.ts",
     "google-shared-convert-tools.test.ts",
     "google-shared-gemini3-unsigned-tool-call.test.ts",
@@ -156,7 +163,7 @@
     "stream.test.ts",
     "streaming-json.test.ts",
     "streaming-tool-arguments.test.ts",
-    "strict-tool-limits.test.ts",
+    "strict-tool-rejections.test.ts",
     "supports-xhigh.test.ts",
     "together-models.test.ts",
     "tokens.test.ts",
@@ -203,6 +210,8 @@
     "uuid.test.ts": "Outside provider runtime scope: src/utils/uuid.ts guarantees JavaScript uuidv7 randomness and timestamp ordering; Native request IDs are provided by the caller.",
     "validation.test.ts": "Outside provider runtime scope: src/utils/validation.ts uses pi-schema for caller-owned tool execution validation and coercion.",
     "azure-models.test.ts": "Outside provider runtime scope: catalog/providers/azure.ts copies pricing tiers during catalog generation. Native consumes the generated catalog.",
-    "validation-probes.test.ts": "Outside provider runtime scope: src/utils/validation.ts validates and coerces tool execution arguments for the caller."
+    "validation-probes.test.ts": "Outside provider runtime scope: src/utils/validation.ts validates and coerces tool execution arguments for the caller.",
+    "preferred-providers.test.ts": "Outside provider runtime scope: preferred partner display sorting belongs to the host UI.",
+    "catalog-import-boundary.test.ts": "Outside provider runtime scope: esbuild workspace import boundaries concern the TypeScript generator."
   }
 }

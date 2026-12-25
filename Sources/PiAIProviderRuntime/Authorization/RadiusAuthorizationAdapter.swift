@@ -14,12 +14,58 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
   private let transport: any ProviderHTTPTransport
   private let clock: any ProviderOAuthClock
   private let configuredGateway: String?
+  private let product: String?
+  private let redirect: ProviderAuthorizationConfiguration.RadiusRedirect?
+  private let deviceLink: ProviderAuthorizationConfiguration.DeviceLink?
+
+  private static func endpoint(_ gateway: URL) throws -> URL {
+    let origin = try Self.origin(gateway.absoluteString)
+    guard let url = URL(string: origin) else {
+      throw oauthFailure(
+        .invalidCredential, providerID: providerID, operation: "radius.gateway",
+        message: "Radius gateway URL is invalid")
+    }
+    return url
+  }
+
+  static func origin(_ raw: String) throws -> String {
+    guard let url = URL(string: normalizeGateway(raw)), let scheme = url.scheme?.lowercased(),
+      ["http", "https"].contains(scheme), let host = url.host?.lowercased(), !host.isEmpty
+    else {
+      throw oauthFailure(
+        .invalidCredential, providerID: providerID, operation: "radius.gateway",
+        message: "Radius gateway URL is invalid")
+    }
+    var origin = scheme + "://" + host
+    if let port = url.port, port != (scheme == "https" ? 443 : 80) { origin += ":\(port)" }
+    return origin
+  }
+
+  private func validate(_ credential: OAuthCredential) throws {
+    let origin = try Self.origin(configuredGateway ?? Self.defaultGateway)
+    if let issuer = credential.metadata["gateway"], issuer != origin {
+      throw failure(
+        "This Radius sign-in is from \(issuer), not \(origin). Sign in to Radius again.")
+    }
+  }
+
+  func requestAuthorization(for credential: ProviderCredential?) throws
+    -> ProviderRequestAuthorization
+  {
+    if case .oauth(let value) = credential { try validate(value) }
+    return .init(credential: credential, headers: [:])
+  }
 
   init(
     transport: any ProviderHTTPTransport,
     clock: any ProviderOAuthClock = SystemProviderOAuthClock(),
-    gateway: String? = nil
+    gateway: String? = nil, product: String? = nil,
+    redirect: ProviderAuthorizationConfiguration.RadiusRedirect? = nil,
+    deviceLink: ProviderAuthorizationConfiguration.DeviceLink? = nil
   ) {
+    self.product = product
+    self.redirect = redirect
+    self.deviceLink = deviceLink
     self.transport = transport
     self.clock = clock
     configuredGateway = gateway.map(Self.normalizeGateway)
@@ -72,8 +118,8 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
 
   var oauthRefresh: CredentialRefreshCoordinator.RefreshOperation? {
     { credential in
-      guard let rawGateway = configuredGateway ?? credential.metadata["gateway"],
-        let gateway = URL(string: rawGateway),
+      try validate(credential)
+      guard let gateway = URL(string: configuredGateway ?? Self.defaultGateway),
         let scheme = gateway.scheme?.lowercased(),
         ["http", "https"].contains(scheme),
         gateway.host != nil
@@ -108,12 +154,14 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
       return nil
     }
     guard case .oauth(let optimistic) = stored else { return stored }
+    try validate(optimistic)
     let refreshed = try await refreshCoordinator.credential(
       providerID: providerID,
       optimisticCredential: optimistic,
       now: oauthNow,
       refresh: oauthRefresh!
     )
+    if let refreshed { try validate(refreshed) }
     return refreshed.map(ProviderCredential.oauth)
   }
 
@@ -170,7 +218,10 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
         providerID: Self.providerID,
         id: "radius-login-method",
         message: "Sign in:",
-        options: [.init(id: "browser", label: "Browser"), .init(id: "device-code", label: "Code")]
+        options: [
+          .init(id: "browser", label: "Browser", isDefault: true),
+          .init(id: "device-code", label: "Code"),
+        ]
       )
     )
     guard case .value(let method) = response else {
@@ -186,8 +237,10 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
   ) async throws -> OAuthCredential {
     let response = try await transport.send(
       oauthFormRequest(
-        url: gateway.appending(path: "v1/oauth/device"),
-        fields: ["client_id": Self.clientID, "scope": Self.scope]
+        url: try Self.endpoint(gateway).appending(path: "v1/oauth/device"),
+        fields: ["client_id": Self.clientID, "scope": Self.scope].merging(
+          product.map { ["product": $0] } ?? [:]
+        ) { _, new in new }
       )
     )
     let body = try oauthResponseObject(
@@ -205,6 +258,11 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
       ["http", "https"].contains(verificationScheme), verificationURL.host != nil
     else {
       throw failure("Untrusted verification_uri in Radius OAuth device authorization response")
+    }
+    if let raw = body.string("verification_uri_complete"), let link = URL(string: raw),
+      ["https", "http"].contains(link.scheme?.lowercased() ?? ""), link.host != nil
+    {
+      try await deviceLink?(Self.providerID, link)
     }
     var interval = body.int("interval") ?? 5
     guard interval > 0 else { throw failure("Radius device polling interval is invalid") }
@@ -225,7 +283,7 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
       try Task.checkCancellation()
       let tokenResponse = try await transport.send(
         oauthFormRequest(
-          url: gateway.appending(path: "v1/oauth/token"),
+          url: try Self.endpoint(gateway).appending(path: "v1/oauth/token"),
           fields: [
             "grant_type": "urn:ietf:params:oauth:grant-type:device_code",
             "client_id": Self.clientID,
@@ -263,7 +321,7 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
     gateway: URL,
     interaction: @escaping AuthorizationInteraction
   ) async throws -> OAuthCredential {
-    var discoveryRequest = URLRequest(url: gateway.appending(path: "v1/oauth"))
+    var discoveryRequest = URLRequest(url: try Self.endpoint(gateway).appending(path: "v1/oauth"))
     discoveryRequest.setValue("application/json", forHTTPHeaderField: "Accept")
     let discovery = try oauthResponseObject(
       try await transport.send(discoveryRequest),
@@ -276,16 +334,18 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
       ["http", "https"].contains(authorizationScheme)
     else { throw failure("Invalid Radius OAuth config from \(gateway.absoluteString)") }
     let pkce = try OAuthPKCE.make()
+    let redirectURI = try await redirect?(pkce.state)?.absoluteString ?? Self.redirectURI
     components.queryItems = [
       URLQueryItem(name: "response_type", value: "code"),
       URLQueryItem(name: "client_id", value: Self.clientID),
-      URLQueryItem(name: "redirect_uri", value: Self.redirectURI),
+      URLQueryItem(name: "redirect_uri", value: redirectURI),
       URLQueryItem(name: "scope", value: Self.scope),
       URLQueryItem(name: "code_challenge", value: pkce.challenge),
       URLQueryItem(name: "code_challenge_method", value: "S256"),
       URLQueryItem(name: "handoff", value: "url"),
       URLQueryItem(name: "state", value: pkce.state),
     ]
+    if let product { components.queryItems?.append(.init(name: "product", value: product)) }
     guard let authorizationURL = components.url else {
       throw failure("Radius authorization URL is invalid")
     }
@@ -296,6 +356,24 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
         callbackScheme: nil
       )
     )
+    let raw: String
+    switch callback {
+    case .callbackURL(let value): raw = value.absoluteString
+    case .value(let value): raw = value.trimmingCharacters(in: .whitespacesAndNewlines)
+    default: throw failure("Expected the full address")
+    }
+    guard let url = URLComponents(string: raw), url.scheme != nil else {
+      throw failure("Expected the full address")
+    }
+    let items = url.queryItems ?? []
+    if let error = items.first(where: { $0.name == "error" })?.value {
+      throw failure(
+        "Radius authorization failed: "
+          + (items.first(where: { $0.name == "error_description" })?.value ?? error))
+    }
+    guard items.first(where: { $0.name == "state" })?.value == pkce.state else {
+      throw failure("State mismatch")
+    }
     let code = try oauthAuthorizationCode(
       callback,
       expectedState: pkce.state,
@@ -306,7 +384,7 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
       fields: [
         "grant_type": "authorization_code",
         "client_id": Self.clientID,
-        "redirect_uri": Self.redirectURI,
+        "redirect_uri": redirectURI,
         "code": code,
         "code_verifier": pkce.verifier,
       ],
@@ -320,7 +398,7 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
     operation: String
   ) async throws -> OAuthCredential {
     let request = try oauthFormRequest(
-      url: gateway.appending(path: "v1/oauth/token"),
+      url: try Self.endpoint(gateway).appending(path: "v1/oauth/token"),
       fields: fields
     )
     let response = try await transport.send(request)
@@ -356,7 +434,7 @@ struct RadiusOAuthAuthorizationAdapter: ProviderAuthorizationAdapter {
       providerID: Self.providerID,
       operation: operation
     )
-    var metadata = ["gateway": gateway.absoluteString]
+    var metadata = ["gateway": try Self.origin(gateway.absoluteString)]
     if let scope = body.string("scope") { metadata["scope"] = scope }
     return try oauthCredential(
       body,

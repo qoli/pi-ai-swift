@@ -176,6 +176,7 @@ def executable_request_cases(repo: pathlib.Path) -> dict[str, set[str]]:
     # actual Swift replay, so deleting a case cannot be hidden by a rich fixture.
     for stem, test in [
         ("provider-intent", "ProviderIntentDifferentialTests.swift"),
+        ("google-interactions", "GoogleAIUltraTests.swift"),
         ("strict-fallback", "StrictFallbackDifferentialTests.swift"),
     ]:
         fixture = load_json(repo / f"Fixtures/Differential/Cases/{stem}.json")

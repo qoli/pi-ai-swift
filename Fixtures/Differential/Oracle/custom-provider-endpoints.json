@@ -25,5 +25,5 @@
       "requestURL": "https://api.example.com/custom/v1/chat/completions"
     }
   ],
-  "revision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
+  "revision": "145f6b3a1f9239e82e587ad60a17290227ae1b55"
 }

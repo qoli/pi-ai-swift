@@ -161,7 +161,8 @@ struct RadiusProviderRuntimeTests {
       installation: .init(deviceID: nil),
       credentialStore: store,
       streamingTransport: RadiusStreamingFixtureTransport(),
-      authorizationTransport: buffered
+      authorizationTransport: buffered,
+      authorizationConfiguration: .init(radiusGateway: "https://radius.example")
     )
 
     _ = try await runtime.catalog()
@@ -216,7 +217,8 @@ struct RadiusProviderRuntimeTests {
       credentialStore: credentialStore,
       streamingTransport: streaming,
       authorizationTransport: buffered,
-      radiusCatalogPersistenceURL: persistenceURL
+      radiusCatalogPersistenceURL: persistenceURL,
+      authorizationConfiguration: .init(radiusGateway: "https://radius.example")
     )
 
     let catalog = try await runtime.catalog()
@@ -241,7 +243,8 @@ struct RadiusProviderRuntimeTests {
       credentialStore: InMemoryProviderCredentialStore(),
       streamingTransport: RadiusStreamingFixtureTransport(),
       authorizationTransport: RadiusRejectingBufferedTransport(),
-      radiusCatalogPersistenceURL: persistenceURL
+      radiusCatalogPersistenceURL: persistenceURL,
+      authorizationConfiguration: .init(radiusGateway: "https://radius.example")
     )
     let offlineRadius = try #require(
       try await offline.catalog().providers.first { $0.id == "radius" }
@@ -272,7 +275,8 @@ struct RadiusProviderRuntimeTests {
       authorizationTransport: RadiusBufferedFixtureTransport([
         ProviderHTTPResponse(statusCode: 200, headers: [:], body: radiusConfigData())
       ]),
-      radiusCatalogPersistenceURL: persistenceURL
+      radiusCatalogPersistenceURL: persistenceURL,
+      authorizationConfiguration: .init(radiusGateway: "https://radius.example")
     )
     _ = try await initial.catalog()
 
@@ -287,7 +291,8 @@ struct RadiusProviderRuntimeTests {
           body: Data(#"{"baseUrl":false,"models":[]}"#.utf8)
         )
       ]),
-      radiusCatalogPersistenceURL: persistenceURL
+      radiusCatalogPersistenceURL: persistenceURL,
+      authorizationConfiguration: .init(radiusGateway: "https://radius.example")
     )
     do {
       _ = try await invalid.catalog()

@@ -14,7 +14,7 @@ enum ProviderOAuthLoginChoice {
         providerID: providerID, id: "oauth-login-method",
         message: "Select \(name) login method:",
         options: [
-          .init(id: "browser", label: "Browser login (default)"),
+          .init(id: "browser", label: "Browser login (default)", isDefault: true),
           .init(id: secondID, label: secondLabel),
         ]))
     try Task.checkCancellation()

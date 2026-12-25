@@ -726,7 +726,7 @@
         "wireRequest": {
           "headers": {
             "content-type": "application/json",
-            "user-agent": "pi/1.8.0 (<runtime-platform>; node/<runtime-version>; <runtime-architecture>)",
+            "user-agent": "pi/1.12.0 (<runtime-platform>; node/<runtime-version>; <runtime-architecture>)",
             "x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/<runtime-version>",
             "x-goog-api-key": "fixture-key"
           },
@@ -739,7 +739,7 @@
         "wireRequest": {
           "headers": {
             "content-type": "application/json",
-            "user-agent": "pi/1.8.0 (<runtime-platform>; node/<runtime-version>; <runtime-architecture>)",
+            "user-agent": "pi/1.12.0 (<runtime-platform>; node/<runtime-version>; <runtime-architecture>)",
             "x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/<runtime-version>",
             "x-goog-api-key": "fixture-key"
           },
@@ -1576,7 +1576,7 @@
         "wireRequest": {
           "headers": {
             "content-type": "application/json",
-            "user-agent": "pi/1.8.0 (<runtime-platform>; node/<runtime-version>; <runtime-architecture>)",
+            "user-agent": "pi/1.12.0 (<runtime-platform>; node/<runtime-version>; <runtime-architecture>)",
             "x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/<runtime-version>",
             "x-goog-api-key": "fixture-key"
           },
@@ -2012,5 +2012,5 @@
     "JavaScript host platform, Node version and architecture in default wire identity headers"
   ],
   "schemaVersion": 1,
-  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
+  "upstreamRevision": "145f6b3a1f9239e82e587ad60a17290227ae1b55"
 }

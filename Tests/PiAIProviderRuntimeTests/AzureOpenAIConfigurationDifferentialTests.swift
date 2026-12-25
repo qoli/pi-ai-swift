@@ -40,7 +40,7 @@ struct AzureOpenAIConfigurationDifferentialTests {
     let oracle: AzureConfigurationOracle = try decodeFixture(
       "Fixtures/AzureOpenAIConfiguration/Oracle/configuration.json")
 
-    #expect(oracle.upstreamRevision == "867444aa64f64a5dd69efe74a620530fa5fd37ea")
+    #expect(oracle.upstreamRevision == "145f6b3a1f9239e82e587ad60a17290227ae1b55")
     for testCase in fixture.cases {
       let expected = try #require(oracle.cases[testCase.id])
       let request = azureRequest(testCase)

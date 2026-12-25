@@ -1,0 +1,198 @@
+{
+  "cases": {
+    "interactions-failure": {
+      "content": [],
+      "error": "fixture failed",
+      "payload": {
+        "generation_config": {
+          "max_output_tokens": 128,
+          "thinking_level": "low",
+          "thinking_summaries": "auto"
+        },
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Hi",
+                "type": "text"
+              }
+            ],
+            "type": "user_input"
+          }
+        ],
+        "model": "gemini-4-hydrogen",
+        "store": false,
+        "stream": true,
+        "system_instruction": "Help"
+      },
+      "stop": "error",
+      "tokens": 0,
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions:createPerUserQuota"
+    },
+    "interactions-http": {
+      "content": [],
+      "error": "401 expired Please sign in again.",
+      "payload": {
+        "generation_config": {
+          "max_output_tokens": 128,
+          "thinking_level": "low",
+          "thinking_summaries": "auto"
+        },
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Hi",
+                "type": "text"
+              }
+            ],
+            "type": "user_input"
+          }
+        ],
+        "model": "gemini-4-hydrogen",
+        "store": false,
+        "stream": true,
+        "system_instruction": "Help"
+      },
+      "stop": "error",
+      "tokens": 0,
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions:createPerUserQuota"
+    },
+    "interactions-interrupted": {
+      "content": [
+        {
+          "text": "Hello",
+          "type": "text"
+        }
+      ],
+      "error": "Google stream ended before interaction.completed",
+      "payload": {
+        "generation_config": {
+          "max_output_tokens": 128,
+          "thinking_level": "low",
+          "thinking_summaries": "auto"
+        },
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Hi",
+                "type": "text"
+              }
+            ],
+            "type": "user_input"
+          }
+        ],
+        "model": "gemini-4-hydrogen",
+        "store": false,
+        "stream": true,
+        "system_instruction": "Help"
+      },
+      "stop": "error",
+      "tokens": 0,
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions:createPerUserQuota"
+    },
+    "interactions-length": {
+      "content": [
+        {
+          "text": "Hello",
+          "type": "text"
+        }
+      ],
+      "payload": {
+        "generation_config": {
+          "max_output_tokens": 128,
+          "thinking_level": "low",
+          "thinking_summaries": "auto"
+        },
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Hi",
+                "type": "text"
+              }
+            ],
+            "type": "user_input"
+          }
+        ],
+        "model": "gemini-4-hydrogen",
+        "store": false,
+        "stream": true,
+        "system_instruction": "Help"
+      },
+      "rawStop": "incomplete",
+      "responseID": "id1",
+      "stop": "length",
+      "tokens": 5,
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions:createPerUserQuota"
+    },
+    "interactions-status": {
+      "content": [],
+      "error": "Interaction ended with status failed",
+      "payload": {
+        "generation_config": {
+          "max_output_tokens": 128,
+          "thinking_level": "low",
+          "thinking_summaries": "auto"
+        },
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Hi",
+                "type": "text"
+              }
+            ],
+            "type": "user_input"
+          }
+        ],
+        "model": "gemini-4-hydrogen",
+        "store": false,
+        "stream": true,
+        "system_instruction": "Help"
+      },
+      "rawStop": "failed",
+      "responseID": "id1",
+      "stop": "error",
+      "tokens": 5,
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions:createPerUserQuota"
+    },
+    "interactions-success": {
+      "content": [
+        {
+          "text": "Hello",
+          "type": "text"
+        }
+      ],
+      "payload": {
+        "generation_config": {
+          "max_output_tokens": 128,
+          "thinking_level": "low",
+          "thinking_summaries": "auto"
+        },
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Hi",
+                "type": "text"
+              }
+            ],
+            "type": "user_input"
+          }
+        ],
+        "model": "gemini-4-hydrogen",
+        "store": false,
+        "stream": true,
+        "system_instruction": "Help"
+      },
+      "rawStop": "completed",
+      "responseID": "id1",
+      "stop": "stop",
+      "tokens": 5,
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions:createPerUserQuota"
+    }
+  },
+  "upstreamRevision": "145f6b3a1f9239e82e587ad60a17290227ae1b55"
+}

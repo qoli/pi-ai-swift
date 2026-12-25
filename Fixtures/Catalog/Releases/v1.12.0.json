@@ -1,0 +1,11 @@
+{
+  "version": "1.12.0",
+  "repository": "https://github.com/earendil-works/pi.git",
+  "revision": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
+  "publishedPackage": {
+    "tarball": "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.12.0.tgz",
+    "integrity": "sha512-JaQvaX24cTrreTFmMI9MvU2ISXCHlUe+S5NYRLhdjXkwpUEwUF8JWhNig3bqcZmQqWVj5Mvx+hMqkeWL28zSMw=="
+  },
+  "catalogSHA256": "6c605ae78acb51359a056899419fe0895836371289679e68672bdeeaf0b3b85b",
+  "archive": "pi-ai-1.12.0.tgz"
+}

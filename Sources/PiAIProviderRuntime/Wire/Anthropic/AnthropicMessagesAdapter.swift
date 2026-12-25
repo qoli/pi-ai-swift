@@ -14,6 +14,7 @@ struct AnthropicMessagesAdapter: WireProtocolAdapter {
   ) -> AsyncThrowingStream<ProviderEvent, any Error> {
     AsyncThrowingStream { continuation in
       let task = Task {
+        var hasPreferred = false
         var preparedThinkingLevel: String?
         var diagnostics: [JSONValue] = []
         do {
@@ -40,6 +41,8 @@ struct AnthropicMessagesAdapter: WireProtocolAdapter {
             },
             makeRequest: { current in
               let wire = try makeRequest(current, context: context)
+              hasPreferred = PreferredStrictToolFallback.hasPreferredStrictTool(
+                request: current, wire: wire, api: .anthropic)
               preparedThinkingLevel = managedThinkingLevel(request: current, context: context)
               let observed = try await observation.payload(wire, forceStreamingReplacement: true)
               var result = try httpRequest(observed, providerID: request.providerID)
@@ -63,7 +66,7 @@ struct AnthropicMessagesAdapter: WireProtocolAdapter {
               metadata: context.modelConfiguration.metadata,
               providerID: request.providerID,
               operation: "anthropic.usage.pricing"),
-            oauthTools: Self.isOAuthCredential(context.credential, providerID: request.providerID)
+            oauthTools: renameTools(request, context)
               ? request.tools.map(\.name) : [],
             isOpenRouter: request.providerID == "openrouter"
               || context.baseURL.absoluteString.contains("openrouter.ai"),
@@ -95,13 +98,27 @@ struct AnthropicMessagesAdapter: WireProtocolAdapter {
             {
               let replay = try snapshot.replayAssistantMessage()
               try completedThread.record(
-                id: id, reply: makeConversationMessage(.assistantMessage(replay), context: context))
+                id: id,
+                reply: makeConversationMessage(
+                  .assistantMessage(replay), context: context,
+                  isOAuth: renameTools(request, context)))
             }
             try await observation.toolEvent(event)
             continuation.yield(event)
           }
           continuation.finish()
         } catch let error as ProviderRuntimeFailure {
+          if error.providerMetadata?.string("rawStopReason") == "schema_enforcement_failed"
+            && hasPreferred
+          {
+            ProviderSessionResources.markStrictToolLimitsExceeded(request.options.sessionID)
+            diagnostics.append(
+              .object([
+                "type": .string("anthropic_strict_tools_fallback"),
+                "timestamp": .integer(Int64(Date().timeIntervalSince1970 * 1_000)),
+                "details": .object(["reason": .string("schema_enforcement_failed")]),
+              ]))
+          }
           if preparedThinkingLevel != nil || !diagnostics.isEmpty {
             var metadata = error.providerMetadata ?? [:]
             if let preparedThinkingLevel {
@@ -333,7 +350,7 @@ struct AnthropicMessagesAdapter: WireProtocolAdapter {
     let cachedMessages = applyingCacheControlToLastUserMessage(
       try makeMessages(
         request.messages.insertingMissingToolResults(), context: context,
-        isOAuth: isOAuth, nativeToolChanges: nativeToolChanges),
+        isOAuth: renameTools(request, context), nativeToolChanges: nativeToolChanges),
       cacheControl: cacheControl
     )
     let rawThinking = rawThinkingEnabled(request)
@@ -473,7 +490,8 @@ struct AnthropicMessagesAdapter: WireProtocolAdapter {
     if !initialTools.isEmpty {
       var definitions = try initialTools.enumerated().map { index, tool in
         try toolDefinition(
-          tool, providerID: request.providerID, compat: compat, isOAuth: isOAuth,
+          tool, providerID: request.providerID, compat: compat,
+          isOAuth: renameTools(request, context),
           cacheControl: index == initialTools.indices.last
             && compat.bool("supportsCacheControlOnTools") != false ? cacheControl : nil)
       }
@@ -528,7 +546,7 @@ struct AnthropicMessagesAdapter: WireProtocolAdapter {
     }
     let supportedProviderOptions: Set<String> = [
       "interleavedThinking", "metadata", "thinkingDisplay", "thinkingEnabled",
-      "thinkingBudgetTokens", "effort", "samplingParams",
+      "thinkingBudgetTokens", "effort", "samplingParams", "claudeCodeToolNames",
     ]
     let unknown = Set(request.options.providerOptions.keys).subtracting(supportedProviderOptions)
     guard unknown.isEmpty else {
@@ -561,6 +579,11 @@ struct AnthropicMessagesAdapter: WireProtocolAdapter {
         value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : name.lowercased()
       })
     return !names.isDisjoint(with: ["authorization", "x-api-key", "cf-aig-authorization"])
+  }
+
+  private func renameTools(_ request: ProviderRequest, _ context: WireProtocolContext) -> Bool {
+    Self.isOAuthCredential(context.credential, providerID: request.providerID)
+      && request.options.providerOptions["claudeCodeToolNames"]?.boolValue != false
   }
 
   private func claudeCodeToolName(_ name: String) -> String {
@@ -689,7 +712,8 @@ struct AnthropicMessagesAdapter: WireProtocolAdapter {
         }
         continue
       }
-      guard let value = try makeConversationMessage(message, context: context) else { continue }
+      guard let value = try makeConversationMessage(message, context: context, isOAuth: isOAuth)
+      else { continue }
       if value.objectValue?.string("role") == "assistant" {
         converted.append(contentsOf: pending)
         pending.removeAll(keepingCapacity: true)
@@ -700,14 +724,15 @@ struct AnthropicMessagesAdapter: WireProtocolAdapter {
     return groupingConsecutiveToolResults(converted)
   }
 
-  private func makeConversationMessage(_ message: ProviderMessage, context: WireProtocolContext)
+  private func makeConversationMessage(
+    _ message: ProviderMessage, context: WireProtocolContext, isOAuth: Bool
+  )
     throws -> JSONValue?
   {
     let target = ProviderMessageSource(
       api: protocolID, providerID: context.provider.id, modelID: context.model.id)
     let allowEmptySignature =
       context.modelConfiguration.metadata.object("compat")?.bool("allowEmptySignature") == true
-    let isOAuth = Self.isOAuthCredential(context.credential, providerID: context.provider.id)
     switch message {
     case .system, .systemMessage:
       return nil
@@ -1322,6 +1347,13 @@ private struct AnthropicEventReducer {
     case "max_tokens": .length
     case "tool_use": .toolCalls
     case "end_turn", "pause_turn", "stop_sequence": .stop
+    case "schema_enforcement_failed":
+      throw ProviderRuntimeFailure(
+        code: .transportFailed,
+        message:
+          "Claude's output did not match a strict schema (schema_enforcement_failed); the request can be sent again",
+        providerID: providerID, operation: "anthropic.event.error", causeDescription: value,
+        providerMetadata: ["rawStopReason": .string(value), "retryable": .bool(true)])
     default:
       throw ProviderRuntimeFailure(
         code: .transportFailed, message: "Unhandled stop reason: \(value)",

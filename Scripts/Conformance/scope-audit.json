@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
+  "upstreamRevision": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
   "contract": {
     "path": "AGENTS.md",
     "sha256": "691ad8d368826c9ae0336f1743784be6f21262993cb452d1790e55627e977943"
@@ -132,7 +132,7 @@
       "upstreamTest": "packages/ai/test/fireworks-model-generation.test.ts",
       "name": "Fireworks model generation > combines upstream effort and toggle metadata with narrow corrections",
       "occurrence": 0,
-      "testSHA256": "009bab2e1548ad5d2882ddfabb430c034141c823cc6581faa9d16fdd4af3a4d1",
+      "testSHA256": "c04eb61f45055fb8dc127e9047e9788dc033c19721e4c2e8c0a6fc5dc3d72476",
       "rule": "catalog-publication",
       "references": [
         {
@@ -148,12 +148,12 @@
         {
           "path": "packages/ai/test/fireworks-model-generation.test.ts",
           "symbol": "generateFireworksModels",
-          "sha256": "009bab2e1548ad5d2882ddfabb430c034141c823cc6581faa9d16fdd4af3a4d1"
+          "sha256": "c04eb61f45055fb8dc127e9047e9788dc033c19721e4c2e8c0a6fc5dc3d72476"
         },
         {
           "path": "packages/ai/catalog/providers/fireworks.ts",
           "symbol": "forceAdaptiveThinking",
-          "sha256": "d0fe6c4a9ccef7bdc13df8e62d746fd38750ed364ba610ca22faa52f9918c889"
+          "sha256": "9f09b1e9473af78983b7267059bce3971636cfc19a9163f4a12cc117586140e2"
         }
       ]
     },
@@ -161,7 +161,7 @@
       "upstreamTest": "packages/ai/test/fireworks-model-generation.test.ts",
       "name": "Fireworks model generation > does not infer adaptive thinking from toggle, budget, or missing metadata",
       "occurrence": 0,
-      "testSHA256": "009bab2e1548ad5d2882ddfabb430c034141c823cc6581faa9d16fdd4af3a4d1",
+      "testSHA256": "c04eb61f45055fb8dc127e9047e9788dc033c19721e4c2e8c0a6fc5dc3d72476",
       "rule": "catalog-publication",
       "references": [
         {
@@ -177,12 +177,12 @@
         {
           "path": "packages/ai/test/fireworks-model-generation.test.ts",
           "symbol": "generateFireworksModels",
-          "sha256": "009bab2e1548ad5d2882ddfabb430c034141c823cc6581faa9d16fdd4af3a4d1"
+          "sha256": "c04eb61f45055fb8dc127e9047e9788dc033c19721e4c2e8c0a6fc5dc3d72476"
         },
         {
           "path": "packages/ai/catalog/providers/fireworks.ts",
           "symbol": "forceAdaptiveThinking",
-          "sha256": "d0fe6c4a9ccef7bdc13df8e62d746fd38750ed364ba610ca22faa52f9918c889"
+          "sha256": "9f09b1e9473af78983b7267059bce3971636cfc19a9163f4a12cc117586140e2"
         }
       ]
     },
@@ -190,7 +190,7 @@
       "upstreamTest": "packages/ai/test/fireworks-model-generation.test.ts",
       "name": "Fireworks model generation > prefers updated upstream efforts over fixed maps and the Qwen fallback",
       "occurrence": 0,
-      "testSHA256": "009bab2e1548ad5d2882ddfabb430c034141c823cc6581faa9d16fdd4af3a4d1",
+      "testSHA256": "c04eb61f45055fb8dc127e9047e9788dc033c19721e4c2e8c0a6fc5dc3d72476",
       "rule": "catalog-publication",
       "references": [
         {
@@ -206,12 +206,12 @@
         {
           "path": "packages/ai/test/fireworks-model-generation.test.ts",
           "symbol": "generateFireworksModels",
-          "sha256": "009bab2e1548ad5d2882ddfabb430c034141c823cc6581faa9d16fdd4af3a4d1"
+          "sha256": "c04eb61f45055fb8dc127e9047e9788dc033c19721e4c2e8c0a6fc5dc3d72476"
         },
         {
           "path": "packages/ai/catalog/providers/fireworks.ts",
           "symbol": "forceAdaptiveThinking",
-          "sha256": "d0fe6c4a9ccef7bdc13df8e62d746fd38750ed364ba610ca22faa52f9918c889"
+          "sha256": "9f09b1e9473af78983b7267059bce3971636cfc19a9163f4a12cc117586140e2"
         }
       ]
     },
@@ -331,13 +331,13 @@
       "upstreamTest": "packages/ai/test/classifier-models.test.ts",
       "name": "Models with classifier models > rejects chat models at the classifier entry point at runtime",
       "occurrence": 0,
-      "testSHA256": "45218d5ae2eb2d6b639f489a81f0c55e2128ddfffa88959528102a79a17fb650",
+      "testSHA256": "86338773f38f58a19d0ca5dca6b4f8454ca13d6ea28c7dd8d4e69bf1b95fd1fb",
       "rule": "caller-model-union",
       "references": [
         {
           "path": "packages/ai/test/classifier-models.test.ts",
           "symbol": "rejects chat models at the classifier entry point at runtime",
-          "sha256": "45218d5ae2eb2d6b639f489a81f0c55e2128ddfffa88959528102a79a17fb650"
+          "sha256": "86338773f38f58a19d0ca5dca6b4f8454ca13d6ea28c7dd8d4e69bf1b95fd1fb"
         },
         {
           "path": "packages/ai/src/utils/model-operations.ts",
@@ -347,7 +347,7 @@
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "assertClassifierModel",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -355,23 +355,23 @@
       "upstreamTest": "packages/ai/test/identity.test.ts",
       "name": "client identity > keeps the version constant in sync with package.json",
       "occurrence": 0,
-      "testSHA256": "cf6766b2cb95e805cff3c4fd12afc99eb588a6cce6fa9b8472ded0f06def3293",
+      "testSHA256": "95ea970e0b319e64c1d93fdc1cf232ff8a081650906b8102da6d5b7964c4ee43",
       "rule": "version-publication",
       "references": [
         {
           "path": "packages/ai/test/identity.test.ts",
           "symbol": "keeps the version constant in sync with package.json",
-          "sha256": "cf6766b2cb95e805cff3c4fd12afc99eb588a6cce6fa9b8472ded0f06def3293"
+          "sha256": "95ea970e0b319e64c1d93fdc1cf232ff8a081650906b8102da6d5b7964c4ee43"
         },
         {
           "path": "packages/ai/src/utils/version.ts",
           "symbol": "scripts/sync-versions.js",
-          "sha256": "e68c23386397a170c69a5d2b1cb1342ccd27c6cd839fb805d1c33c8216966ba0"
+          "sha256": "339690f28293ff8a247bdd559ffeb1e14e75060ac904a068711dd5196ba97e8f"
         },
         {
           "path": "packages/ai/package.json",
           "symbol": "\"version\"",
-          "sha256": "135df2ea836bf1727215f5dba13f2095129f58c2e38b687c51b9f9aa314924e8"
+          "sha256": "461899ec5dbcdb81c659a4fedacb39458a596a0ac7e8f56259625e28b316239e"
         }
       ]
     },
@@ -395,7 +395,7 @@
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "assertClassifierModel",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -414,7 +414,7 @@
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "class ModelsImpl",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -438,7 +438,7 @@
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "assertClassifierModel",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -462,7 +462,7 @@
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "assertClassifierModel",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -481,7 +481,7 @@
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "export function createProvider",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -505,7 +505,7 @@
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "assertClassifierModel",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -513,18 +513,18 @@
       "upstreamTest": "packages/ai/test/models-runtime.test.ts",
       "name": "Models runtime > registers, replaces, and deletes providers",
       "occurrence": 0,
-      "testSHA256": "3cb8942731f423c9877b109cf2795622474cf4fd4956534dfe4afae268f785cc",
+      "testSHA256": "61b23eb2b3f69f6cbef9d19660d5625d893b003d9250798671871edcfa0258ec",
       "rule": "caller-model-collection",
       "references": [
         {
           "path": "packages/ai/test/models-runtime.test.ts",
           "symbol": "registers, replaces, and deletes providers",
-          "sha256": "3cb8942731f423c9877b109cf2795622474cf4fd4956534dfe4afae268f785cc"
+          "sha256": "61b23eb2b3f69f6cbef9d19660d5625d893b003d9250798671871edcfa0258ec"
         },
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "class ModelsImpl",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -532,18 +532,18 @@
       "upstreamTest": "packages/ai/test/models-runtime.test.ts",
       "name": "Models runtime > lists and finds models per provider",
       "occurrence": 0,
-      "testSHA256": "3cb8942731f423c9877b109cf2795622474cf4fd4956534dfe4afae268f785cc",
+      "testSHA256": "61b23eb2b3f69f6cbef9d19660d5625d893b003d9250798671871edcfa0258ec",
       "rule": "caller-model-collection",
       "references": [
         {
           "path": "packages/ai/test/models-runtime.test.ts",
           "symbol": "lists and finds models per provider",
-          "sha256": "3cb8942731f423c9877b109cf2795622474cf4fd4956534dfe4afae268f785cc"
+          "sha256": "61b23eb2b3f69f6cbef9d19660d5625d893b003d9250798671871edcfa0258ec"
         },
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "class ModelsImpl",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -551,18 +551,18 @@
       "upstreamTest": "packages/ai/test/models-runtime.test.ts",
       "name": "Models runtime > swallows provider source failures for both all-provider and single-provider listing",
       "occurrence": 0,
-      "testSHA256": "3cb8942731f423c9877b109cf2795622474cf4fd4956534dfe4afae268f785cc",
+      "testSHA256": "61b23eb2b3f69f6cbef9d19660d5625d893b003d9250798671871edcfa0258ec",
       "rule": "caller-model-collection",
       "references": [
         {
           "path": "packages/ai/test/models-runtime.test.ts",
           "symbol": "swallows provider source failures for both all-provider and single-provider listing",
-          "sha256": "3cb8942731f423c9877b109cf2795622474cf4fd4956534dfe4afae268f785cc"
+          "sha256": "61b23eb2b3f69f6cbef9d19660d5625d893b003d9250798671871edcfa0258ec"
         },
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "class ModelsImpl",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -570,18 +570,18 @@
       "upstreamTest": "packages/ai/test/models-runtime.test.ts",
       "name": "Models runtime > produces an error stream for unknown providers instead of throwing",
       "occurrence": 0,
-      "testSHA256": "3cb8942731f423c9877b109cf2795622474cf4fd4956534dfe4afae268f785cc",
+      "testSHA256": "61b23eb2b3f69f6cbef9d19660d5625d893b003d9250798671871edcfa0258ec",
       "rule": "caller-model-collection",
       "references": [
         {
           "path": "packages/ai/test/models-runtime.test.ts",
           "symbol": "produces an error stream for unknown providers instead of throwing",
-          "sha256": "3cb8942731f423c9877b109cf2795622474cf4fd4956534dfe4afae268f785cc"
+          "sha256": "61b23eb2b3f69f6cbef9d19660d5625d893b003d9250798671871edcfa0258ec"
         },
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "class ModelsImpl",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -600,7 +600,7 @@
         {
           "path": "packages/ai/src/types.ts",
           "symbol": "KnownApi",
-          "sha256": "c9622b3c594eb1363b6ac73cf45efb13e6b1ac44ac13cd9cc8a53f57261e2fe8"
+          "sha256": "c5b8184d7665c75fc10b499377df3ae997f159670caa75bd88565fd1264e2aac"
         }
       ]
     },
@@ -608,13 +608,13 @@
       "upstreamTest": "packages/ai/test/providers.test.ts",
       "name": "createProvider > lazily exposes only declared deferred capabilities",
       "occurrence": 0,
-      "testSHA256": "43bcf80f0542955f980274d83f3d25b5ea6d6f9d6a316347b8a20e8e7d841679",
+      "testSHA256": "49eea7194af553ff3eb9c463fe38c4228ed2d6edd77708ba3d09963da6783e2c",
       "rule": "host-lazy-api-module",
       "references": [
         {
           "path": "packages/ai/test/providers.test.ts",
           "symbol": "lazily exposes only declared deferred capabilities",
-          "sha256": "43bcf80f0542955f980274d83f3d25b5ea6d6f9d6a316347b8a20e8e7d841679"
+          "sha256": "49eea7194af553ff3eb9c463fe38c4228ed2d6edd77708ba3d09963da6783e2c"
         },
         {
           "path": "packages/ai/src/api/lazy.ts",
@@ -627,18 +627,18 @@
       "upstreamTest": "packages/ai/test/providers.test.ts",
       "name": "createProvider > produces a stream error for a model whose api has no implementation",
       "occurrence": 0,
-      "testSHA256": "43bcf80f0542955f980274d83f3d25b5ea6d6f9d6a316347b8a20e8e7d841679",
+      "testSHA256": "49eea7194af553ff3eb9c463fe38c4228ed2d6edd77708ba3d09963da6783e2c",
       "rule": "host-provider-implementation-map",
       "references": [
         {
           "path": "packages/ai/test/providers.test.ts",
           "symbol": "produces a stream error for a model whose api has no implementation",
-          "sha256": "43bcf80f0542955f980274d83f3d25b5ea6d6f9d6a316347b8a20e8e7d841679"
+          "sha256": "49eea7194af553ff3eb9c463fe38c4228ed2d6edd77708ba3d09963da6783e2c"
         },
         {
           "path": "packages/ai/src/models.ts",
           "symbol": "export function createProvider",
-          "sha256": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55"
+          "sha256": "9fd32d92a6a8c7ae84774837254b8e0c5ee048ff18d78e5b4a4535eacb37761b"
         }
       ]
     },
@@ -665,7 +665,7 @@
       "upstreamTest": "packages/ai/test/radius-provider.test.ts",
       "name": "Radius catalog generation > succeeds with empty image and classifier lists when /v1/config omits them",
       "occurrence": 0,
-      "testSHA256": "d9fcfe123af9c0d27d5e69e4c1508d66b773b45b3219552bbe91d87fb7a5a315",
+      "testSHA256": "7b9f81a8836dd9005dd15deeb3f04155dc8eda51ad2e3039d83f05544f34193b",
       "rule": "catalog-publication",
       "references": [
         {
@@ -689,7 +689,7 @@
       "upstreamTest": "packages/ai/test/radius-provider.test.ts",
       "name": "Radius catalog generation > includes decision and image models when /v1/config returns them",
       "occurrence": 0,
-      "testSHA256": "d9fcfe123af9c0d27d5e69e4c1508d66b773b45b3219552bbe91d87fb7a5a315",
+      "testSHA256": "7b9f81a8836dd9005dd15deeb3f04155dc8eda51ad2e3039d83f05544f34193b",
       "rule": "catalog-publication",
       "references": [
         {
@@ -706,6 +706,63 @@
           "path": "packages/ai/catalog/providers/radius.ts",
           "symbol": "defineProvider",
           "sha256": "36b61ae938afb18e516a11b1e9c52ce3000add2a8b178e04393f27e784232bbd"
+        }
+      ]
+    },
+    {
+      "upstreamTest": "packages/ai/test/google-model-generation.test.ts",
+      "name": "Google model generation > sets the Gemini API flags on google and google-vertex models, also for IDs without a version",
+      "occurrence": 0,
+      "testSHA256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196",
+      "rule": "catalog-publication",
+      "references": [
+        {
+          "path": "packages/ai/test/google-model-generation.test.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196"
+        },
+        {
+          "path": "packages/ai/catalog/families/google.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "384c0e96a54b40a3d170e9c702623b7cd3068ce21d4408eac28c953dbb6be013"
+        }
+      ]
+    },
+    {
+      "upstreamTest": "packages/ai/test/google-model-generation.test.ts",
+      "name": "applyGoogleFamilyRules > treats a versioned Gemini 3+ ID as Gemini 3+ when models.dev lists no levels for it",
+      "occurrence": 0,
+      "testSHA256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196",
+      "rule": "catalog-publication",
+      "references": [
+        {
+          "path": "packages/ai/test/google-model-generation.test.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196"
+        },
+        {
+          "path": "packages/ai/catalog/families/google.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "384c0e96a54b40a3d170e9c702623b7cd3068ce21d4408eac28c953dbb6be013"
+        }
+      ]
+    },
+    {
+      "upstreamTest": "packages/ai/test/google-model-generation.test.ts",
+      "name": "applyGoogleFamilyRules > keeps the flags the provider set",
+      "occurrence": 0,
+      "testSHA256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196",
+      "rule": "catalog-publication",
+      "references": [
+        {
+          "path": "packages/ai/test/google-model-generation.test.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "7ed4bc37934ac69082d04b44a5b460e650974c322932eb4c71e2bf83cf8a4196"
+        },
+        {
+          "path": "packages/ai/catalog/families/google.ts",
+          "symbol": "applyGoogleFamilyRules",
+          "sha256": "384c0e96a54b40a3d170e9c702623b7cd3068ce21d4408eac28c953dbb6be013"
         }
       ]
     }

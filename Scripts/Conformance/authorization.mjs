@@ -32,7 +32,7 @@ export function wrapAuthorization(provider, source, configuration = {}) {
 }
 
 export function withNativeOAuthMetadata(provider, source) {
-  if (provider === "radius") return source;
+  if (provider === "radius" || provider === "google-ai-ultra") return source;
   const result = { ...source };
   for (const field of ["name", "isSubscription", "loginLabel"]) {
     Object.defineProperty(result, field, { enumerable: true, configurable: true,
@@ -75,7 +75,8 @@ async function authorize(provider, action, credential, options, configuration) {
   let cancel;
   let callback;
   let callbackOptions;
-  let callbackCode;
+  let callbackCode, completeLink, caught;
+  const redirectLifetime = new AbortController();
   try {
     let method;
     let resolveResult;
@@ -163,33 +164,45 @@ async function authorize(provider, action, credential, options, configuration) {
         call.phase = payload.type === "url" || (payload.type === "prompt"
           && !["radius-gateway", "radius-login-method"].includes(payload.id)) ? "prompt" : "running";
         void (async () => {
-          if (payload.type === "device") {
+          if (payload.type === "deviceLink") { completeLink = payload.url; reply({}); }
+          else if (payload.type === "redirect") {
+            const state = payload.state;
+            caught = await options.catchRedirect?.({ accepts: { type: "loopback" }, state, signal: redirectLifetime.signal });
+            if (caught) { reply({ uri: caught.uri }); return; }
+            let receiveCode, rejectCode;
+            callbackCode = new Promise((resolve, reject) => { receiveCode = resolve; rejectCode = reject; });
+            callbackCode.catch(() => {});
+            const listen = port => startOAuthCallbackServer({
+              providerName: "Radius", host: "127.0.0.1", port, path: "/oauth/callback", state,
+              signal: options.signal, complete: async code => {
+                receiveCode(callback.redirectUri + "?" + new URLSearchParams({ code, state }));
+                return await result;
+              },
+            });
+            try { callback = await listen(1456); }
+            catch (error) { if (error.code !== "EADDRINUSE") throw error; callback = await listen(0); }
+            callback.wait().catch(rejectCode);
+            options.notify({ type: "progress", message: "Listening for OAuth callback on " + callback.redirectUri });
+            reply({ uri: callback.redirectUri });
+          } else if (payload.type === "device") {
             options.notify({ type: "device_code", userCode: payload.userCode,
-              verificationUri: new URL(payload.verificationUri).toString(), intervalSeconds: payload.intervalSeconds,
+              verificationUri: new URL(payload.verificationUri).toString(), ...(completeLink ? { verificationUriComplete: completeLink } : {}), intervalSeconds: payload.intervalSeconds,
               expiresInSeconds: payload.expiresInSeconds });
             reply({});
           } else if (payload.type === "url") {
+            if (provider === "google-ai-ultra") {
+              options.notify({type:"auth_url",url:payload.url});
+              reply({});
+              return;
+            }
             if (provider === "radius") {
-              const authorizeURL = new URL(payload.url);
-              const redirect = new URL(authorizeURL.searchParams.get("redirect_uri"));
-              let receiveCode, rejectCode;
-              callbackCode = new Promise((resolve, reject) => { receiveCode = resolve; rejectCode = reject; });
-              callbackCode.catch(() => {});
-              callback = await startOAuthCallbackServer({
-                providerName: configuration.name ?? "Radius", host: redirect.hostname,
-                port: Number(redirect.port), path: redirect.pathname,
-                state: authorizeURL.searchParams.get("state"), signal: options.signal,
-                complete: async code => {
-                  const value = new URL(redirect);
-                  value.searchParams.set("code", code);
-                  value.searchParams.set("state", authorizeURL.searchParams.get("state"));
-                  receiveCode(value.toString());
-                  return await result;
-                },
-              });
-              callback.wait().catch(rejectCode);
               options.notify({ type: "auth_url", url: payload.url });
-              reply({ value: await callbackCode });
+              if (options.signal?.aborted) return;
+              const manual = new AbortController();
+              try {
+                const answer = options.prompt({ type: "manual_code", message: "Paste the full address", signal: manual.signal });
+                reply({ value: await Promise.race([answer, caught ? caught.wait() : callbackCode]) });
+              } finally { manual.abort(); }
               return;
             }
             if (callbackOptions && provider === "anthropic") callbackOptions.state = new URL(payload.url).searchParams.get("state");
@@ -204,7 +217,7 @@ async function authorize(provider, action, credential, options, configuration) {
               } else reply({ value: await answer });
             } finally { manual.abort(); }
           } else if (payload.type === "select") {
-            method = await options.prompt({ type: "select", message: payload.message, options: payload.options });
+            method = await options.prompt({ type: "select", message: payload.message, options: payload.options, ...(payload.default ? { default: payload.default } : {}) });
             if (provider === "anthropic" && method === "browser") await prepareCallback();
             reply({ value: method, callbackURL: callback?.redirectUri });
           } else if (payload.type === "info") {
@@ -225,13 +238,18 @@ async function authorize(provider, action, credential, options, configuration) {
         if (payload.failure) {
           recordNative(`authorization.${provider}.${action}`, "*", payload.failure,
             payload.failure.capability ? [payload.failure.capability] : []);
-          rejectResult(new Error(payload.failure.code === "cancelled" ? "Login cancelled" : payload.failure.message));
+          const error = new Error(payload.failure.code === "cancelled" ? "Login cancelled" : payload.failure.message);
+          if (action === "catalog.radius" && payload.failure.code === "authorizationFailed") error.code = "oauth";
+          rejectResult(error);
         } else if (Object.hasOwn(payload, "primary")) {
           resolveResult(payload.primary);
         } else if (payload.auth) {
           resolveResult(payload.auth);
         } else {
           const { metadata = {}, ...value } = payload.credential;
+          if (metadata.dpopKey) value.dpopKey = JSON.parse(metadata.dpopKey);
+          if (metadata.dpopNonce) value.dpopNonce = metadata.dpopNonce;
+          if (metadata.gateway) value.gateway = metadata.gateway;
           if (metadata.accountID) value.accountId = metadata.accountID;
           if (metadata.enterpriseDomain) value.enterpriseDomain = metadata.enterpriseDomain;
           if (provider === "github-copilot" && metadata.enterpriseDomain) value.enterpriseUrl = metadata.enterpriseUrl ?? metadata.enterpriseDomain;
@@ -249,11 +267,11 @@ async function authorize(provider, action, credential, options, configuration) {
       changed();
     });
     send({ operation: "authorization", provider, action, credential, method, agentName: configuration.agentName,
-      deviceID: configuration.getDeviceId?.(), now: Date.now(),
+      clientId: configuration.clientId, clientSecret: configuration.clientSecret, deviceID: configuration.getDeviceId?.(), now: Date.now(),
       primaryName: configuration.name, variables: configuration.variables, aborted: options.signal?.aborted,
       catalog: configuration.catalog, baseURL: configuration.baseURL,
       catalogState: configuration.catalogState, catalogProvider: configuration.catalogProvider,
-      cachedModels: configuration.cachedModels,
+      cachedModels: configuration.cachedModels, cachedSource: configuration.cachedSource, product: configuration.product,
       gateway: configuration.gateway, oauthHost: process.env.KIMI_CODE_OAUTH_HOST, callbackURL: callback?.redirectUri });
     if (options.signal?.aborted) cancel();
     return await result;
@@ -262,6 +280,7 @@ async function authorize(provider, action, credential, options, configuration) {
     changed();
     options.signal?.removeEventListener("abort", cancel);
     clearTimeout(timer);
+    redirectLifetime.abort();
     if (callback) {
       callback.cancel();
       await callback.wait().catch(() => {});

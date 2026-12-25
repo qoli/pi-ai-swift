@@ -35,7 +35,8 @@ public struct BuiltinProviderRuntime: ProviderRuntime {
     cloudAuthorizationResolver: ProviderCloudAuthorizationResolver? = nil,
     requestTransportResolver: ProviderRequestTransportResolver? = nil
   ) throws {
-    let registry = try BuiltinProviderRegistry.load()
+    let registry = try BuiltinProviderRegistry.load(
+      includeUltra: authorizationConfiguration.googleAIUltra != nil)
     self.registry = registry
     self.credentialStore = credentialStore
     self.streamingTransport = streamingTransport
@@ -74,7 +75,18 @@ public struct BuiltinProviderRuntime: ProviderRuntime {
   }
 
   public func catalog() async throws -> ProviderCatalog {
-    try await radiusKernel(refreshFromNetwork: true).catalog()
+    let (runtime, recommendation) = try await radiusKernel(refreshFromNetwork: true)
+    let catalog = try await runtime.catalog()
+    guard let recommendation else { return catalog }
+    return ProviderCatalog(
+      revision: catalog.revision,
+      providers: catalog.providers.map { provider in
+        guard provider.id == "radius" else { return provider }
+        return ProviderDescriptor(
+          id: provider.id, name: provider.name,
+          authorizationMethods: provider.authorizationMethods, models: provider.models,
+          availability: provider.availability, defaultModelID: recommendation)
+      })
   }
 
   public func authorize(
@@ -93,7 +105,7 @@ public struct BuiltinProviderRuntime: ProviderRuntime {
     return AsyncThrowingStream { continuation in
       let task = Task {
         do {
-          let runtime = try await radiusKernel(refreshFromNetwork: true)
+          let (runtime, _) = try await radiusKernel(refreshFromNetwork: true)
           for try await event in runtime.stream(request) {
             continuation.yield(event)
           }
@@ -108,7 +120,8 @@ public struct BuiltinProviderRuntime: ProviderRuntime {
 
   private func radiusKernel(
     refreshFromNetwork: Bool
-  ) async throws -> ProviderRuntimeKernel {
+  ) async throws -> (ProviderRuntimeKernel, String?) {
+    var recommendation: String?
     var records = await modelStore.records(
       providerID: RadiusOAuthAuthorizationAdapter.providerID
     )
@@ -118,7 +131,7 @@ public struct BuiltinProviderRuntime: ProviderRuntime {
       refreshCoordinator: radiusRefreshCoordinator
     )
     if refreshFromNetwork, let credential {
-      let gateway = try radiusGateway(credential)
+      let gateway = try radiusGateway()
       var request = URLRequest(url: gateway.appending(path: "v1/config"))
       request.setValue("application/json", forHTTPHeaderField: "Accept")
       switch credential {
@@ -137,7 +150,7 @@ public struct BuiltinProviderRuntime: ProviderRuntime {
           causeDescription: nil
         )
       }
-      _ = try await modelStore.refreshRadius {
+      let accepted = try await modelStore.refreshRadius {
         ProviderModelRefreshPayload(
           data: response.body,
           checkedAt: Date(),
@@ -145,6 +158,9 @@ public struct BuiltinProviderRuntime: ProviderRuntime {
             $0.key.lowercased() == "etag"
           }?.value
         )
+      }
+      if accepted {
+        recommendation = try JSONValue(jsonData: response.body).objectValue?.string("defaultModel")
       }
       records = await modelStore.records(
         providerID: RadiusOAuthAuthorizationAdapter.providerID
@@ -154,35 +170,30 @@ public struct BuiltinProviderRuntime: ProviderRuntime {
       record.id == RadiusOAuthAuthorizationAdapter.providerID
         ? record.replacingModels(with: records) : record
     }
-    return try Self.makeKernel(
-      registry: BuiltinProviderRegistry(
-        upstreamRevision: registry.upstreamRevision,
-        providers: providers
-      ),
-      credentialStore: credentialStore,
-      streamingTransport: streamingTransport,
-      authorizationTransport: authorizationTransport,
-      wireObserver: wireObserver,
-      webSocketTransport: webSocketTransport,
-      codexSessions: codexSessions,
-      authorizationConfiguration: authorizationConfiguration,
-      installation: installation,
-      cloudAuthorizationResolver: cloudAuthorizationResolver,
-      cloudCredentialSources: cloudCredentialSources,
-      requestTransportResolver: requestTransportResolver
+    return (
+      try Self.makeKernel(
+        registry: BuiltinProviderRegistry(
+          upstreamRevision: registry.upstreamRevision,
+          providers: providers
+        ),
+        credentialStore: credentialStore,
+        streamingTransport: streamingTransport,
+        authorizationTransport: authorizationTransport,
+        wireObserver: wireObserver,
+        webSocketTransport: webSocketTransport,
+        codexSessions: codexSessions,
+        authorizationConfiguration: authorizationConfiguration,
+        installation: installation,
+        cloudAuthorizationResolver: cloudAuthorizationResolver,
+        cloudCredentialSources: cloudCredentialSources,
+        requestTransportResolver: requestTransportResolver
+      ), recommendation
     )
   }
 
-  private func radiusGateway(_ credential: ProviderCredential) throws -> URL {
-    let metadata: [String: String]
-    switch credential {
-    case .apiKey(let value): metadata = value.metadata
-    case .oauth(let value): metadata = value.metadata
-    }
-    let raw =
-      authorizationConfiguration.radiusGateway.map(RadiusOAuthAuthorizationAdapter.normalizeGateway)
-      ?? metadata["gateway"] ?? metadata["baseURL"]
-      ?? RadiusOAuthAuthorizationAdapter.defaultGateway
+  private func radiusGateway() throws -> URL {
+    let raw = try RadiusOAuthAuthorizationAdapter.origin(
+      authorizationConfiguration.radiusGateway ?? RadiusOAuthAuthorizationAdapter.defaultGateway)
     guard let url = URL(string: raw),
       let scheme = url.scheme?.lowercased(),
       ["http", "https"].contains(scheme),
@@ -224,7 +235,8 @@ public struct BuiltinProviderRuntime: ProviderRuntime {
     return try ProviderRuntimeKernel(
       catalogRevision: registry.upstreamRevision,
       providers: definitions,
-      wireProtocols: StandardWireProtocols.make(),
+      wireProtocols: StandardWireProtocols.make(
+        includeUltra: authorizationConfiguration.googleAIUltra != nil),
       credentialStore: credentialStore,
       transport: streamingTransport,
       wireObserver: wireObserver,
@@ -327,9 +339,19 @@ public struct BuiltinProviderRuntime: ProviderRuntime {
         adapters[method.id] = XAIOAuthAuthorizationAdapter(
           transport: authorizationTransport
         )
+      case "oauth" where record.id == UltraAuthorization.id:
+        guard let client = configuration.googleAIUltra else {
+          throw ProviderRuntimeFailure(
+            code: .invalidCredential, message: "Missing Google AI Ultra client",
+            providerID: record.id, operation: "ultra.client", causeDescription: nil)
+        }
+        adapters[method.id] = UltraAuthorization(
+          client: client, transport: authorizationTransport, clock: SystemProviderOAuthClock())
       case "oauth" where record.id == RadiusOAuthAuthorizationAdapter.providerID:
         adapters[method.id] = RadiusOAuthAuthorizationAdapter(
-          transport: authorizationTransport, gateway: configuration.radiusGateway
+          transport: authorizationTransport, gateway: configuration.radiusGateway,
+          product: configuration.radiusProduct, redirect: configuration.radiusRedirect,
+          deviceLink: configuration.deviceLink
         )
       default:
         adapters[method.id] = UnimplementedAuthorizationAdapter(

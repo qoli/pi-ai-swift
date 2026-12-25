@@ -4,20 +4,6 @@
       "after": [
         {
           "api": "pi-messages",
-          "contextWindow": 1048576,
-          "id": "balanced",
-          "name": "Balanced",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
-          "contextWindow": 1000000,
-          "id": "cheap",
-          "name": "Cheap",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-fable-5",
           "name": "Claude Fable 5",
@@ -53,13 +39,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-opus-4-5",
-          "name": "Claude Opus 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-opus-4-8",
           "name": "Claude Opus 4.8",
@@ -82,6 +61,13 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-opus-5-6",
+          "name": "Claude Opus 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
           "provider": "radius"
@@ -96,8 +82,22 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "deepseek-v4.1-flash",
           "name": "DeepSeek V4.1 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
           "provider": "radius"
         },
         {
@@ -110,8 +110,8 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
-          "id": "gemini-4-argon",
-          "name": "Gemini 4 Argon",
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
           "provider": "radius"
         },
         {
@@ -133,6 +133,13 @@
           "contextWindow": 1048576,
           "id": "gemini-4-neon-fast",
           "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
           "provider": "radius"
         },
         {
@@ -228,6 +235,13 @@
         },
         {
           "api": "pi-messages",
+          "contextWindow": 272000,
+          "id": "gpt-6.3-astra",
+          "name": "GPT 6.3 Astra",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
           "contextWindow": 500000,
           "id": "grok-4.7",
           "name": "Grok 4.7",
@@ -264,42 +278,35 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "mistral-5-flash",
+          "name": "Mistral 5 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "mistral-5-nano",
+          "name": "Mistral 5 Nano",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "mistral-large-4",
           "name": "Mistral Large 4",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 272000,
-          "id": "precise",
-          "name": "Precise",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 262144,
           "id": "recursive/flint",
-          "name": "Flint (free, trains on data)",
+          "name": "(Free) Flint (trains on data)",
           "provider": "radius"
         }
       ],
       "before": [
         {
           "api": "pi-messages",
-          "contextWindow": 1048576,
-          "id": "balanced",
-          "name": "Balanced",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
-          "contextWindow": 1000000,
-          "id": "cheap",
-          "name": "Cheap",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-fable-5",
           "name": "Claude Fable 5",
@@ -335,13 +342,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-opus-4-5",
-          "name": "Claude Opus 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-opus-4-8",
           "name": "Claude Opus 4.8",
@@ -364,6 +364,13 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-opus-5-6",
+          "name": "Claude Opus 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
           "provider": "radius"
@@ -378,8 +385,22 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "deepseek-v4.1-flash",
           "name": "DeepSeek V4.1 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
           "provider": "radius"
         },
         {
@@ -392,8 +413,8 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
-          "id": "gemini-4-argon",
-          "name": "Gemini 4 Argon",
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
           "provider": "radius"
         },
         {
@@ -415,6 +436,13 @@
           "contextWindow": 1048576,
           "id": "gemini-4-neon-fast",
           "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
           "provider": "radius"
         },
         {
@@ -510,6 +538,13 @@
         },
         {
           "api": "pi-messages",
+          "contextWindow": 272000,
+          "id": "gpt-6.3-astra",
+          "name": "GPT 6.3 Astra",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
           "contextWindow": 500000,
           "id": "grok-4.7",
           "name": "Grok 4.7",
@@ -546,22 +581,29 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "mistral-5-flash",
+          "name": "Mistral 5 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "mistral-5-nano",
+          "name": "Mistral 5 Nano",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "mistral-large-4",
           "name": "Mistral Large 4",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 272000,
-          "id": "precise",
-          "name": "Precise",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 262144,
           "id": "recursive/flint",
-          "name": "Flint (free, trains on data)",
+          "name": "(Free) Flint (trains on data)",
           "provider": "radius"
         }
       ],
@@ -572,20 +614,6 @@
       "after": [
         {
           "api": "pi-messages",
-          "contextWindow": 1048576,
-          "id": "balanced",
-          "name": "Balanced",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
-          "contextWindow": 1000000,
-          "id": "cheap",
-          "name": "Cheap",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-fable-5",
           "name": "Claude Fable 5",
@@ -621,13 +649,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-opus-4-5",
-          "name": "Claude Opus 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-opus-4-8",
           "name": "Claude Opus 4.8",
@@ -650,6 +671,13 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-opus-5-6",
+          "name": "Claude Opus 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
           "provider": "radius"
@@ -664,8 +692,22 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "deepseek-v4.1-flash",
           "name": "DeepSeek V4.1 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
           "provider": "radius"
         },
         {
@@ -678,8 +720,8 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
-          "id": "gemini-4-argon",
-          "name": "Gemini 4 Argon",
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
           "provider": "radius"
         },
         {
@@ -701,6 +743,13 @@
           "contextWindow": 1048576,
           "id": "gemini-4-neon-fast",
           "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
           "provider": "radius"
         },
         {
@@ -796,6 +845,13 @@
         },
         {
           "api": "pi-messages",
+          "contextWindow": 272000,
+          "id": "gpt-6.3-astra",
+          "name": "GPT 6.3 Astra",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
           "contextWindow": 500000,
           "id": "grok-4.7",
           "name": "Grok 4.7",
@@ -832,42 +888,35 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "mistral-5-flash",
+          "name": "Mistral 5 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "mistral-5-nano",
+          "name": "Mistral 5 Nano",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "mistral-large-4",
           "name": "Mistral Large 4",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 272000,
-          "id": "precise",
-          "name": "Precise",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 262144,
           "id": "recursive/flint",
-          "name": "Flint (free, trains on data)",
+          "name": "(Free) Flint (trains on data)",
           "provider": "radius"
         }
       ],
       "before": [
         {
           "api": "pi-messages",
-          "contextWindow": 1048576,
-          "id": "balanced",
-          "name": "Balanced",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
-          "contextWindow": 1000000,
-          "id": "cheap",
-          "name": "Cheap",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-fable-5",
           "name": "Claude Fable 5",
@@ -903,13 +952,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-opus-4-5",
-          "name": "Claude Opus 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-opus-4-8",
           "name": "Claude Opus 4.8",
@@ -932,6 +974,13 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-opus-5-6",
+          "name": "Claude Opus 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
           "provider": "radius"
@@ -946,8 +995,22 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "deepseek-v4.1-flash",
           "name": "DeepSeek V4.1 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
           "provider": "radius"
         },
         {
@@ -960,8 +1023,8 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
-          "id": "gemini-4-argon",
-          "name": "Gemini 4 Argon",
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
           "provider": "radius"
         },
         {
@@ -983,6 +1046,13 @@
           "contextWindow": 1048576,
           "id": "gemini-4-neon-fast",
           "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
           "provider": "radius"
         },
         {
@@ -1078,6 +1148,13 @@
         },
         {
           "api": "pi-messages",
+          "contextWindow": 272000,
+          "id": "gpt-6.3-astra",
+          "name": "GPT 6.3 Astra",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
           "contextWindow": 500000,
           "id": "grok-4.7",
           "name": "Grok 4.7",
@@ -1114,22 +1191,29 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "mistral-5-flash",
+          "name": "Mistral 5 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "mistral-5-nano",
+          "name": "Mistral 5 Nano",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "mistral-large-4",
           "name": "Mistral Large 4",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 272000,
-          "id": "precise",
-          "name": "Precise",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 262144,
           "id": "recursive/flint",
-          "name": "Flint (free, trains on data)",
+          "name": "(Free) Flint (trains on data)",
           "provider": "radius"
         }
       ],
@@ -1147,20 +1231,6 @@
       "before": [
         {
           "api": "pi-messages",
-          "contextWindow": 1048576,
-          "id": "balanced",
-          "name": "Balanced",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
-          "contextWindow": 1000000,
-          "id": "cheap",
-          "name": "Cheap",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-fable-5",
           "name": "Claude Fable 5",
@@ -1196,13 +1266,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-opus-4-5",
-          "name": "Claude Opus 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-opus-4-8",
           "name": "Claude Opus 4.8",
@@ -1225,6 +1288,13 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-opus-5-6",
+          "name": "Claude Opus 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
           "provider": "radius"
@@ -1239,8 +1309,22 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "deepseek-v4.1-flash",
           "name": "DeepSeek V4.1 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
           "provider": "radius"
         },
         {
@@ -1253,8 +1337,8 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
-          "id": "gemini-4-argon",
-          "name": "Gemini 4 Argon",
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
           "provider": "radius"
         },
         {
@@ -1276,6 +1360,13 @@
           "contextWindow": 1048576,
           "id": "gemini-4-neon-fast",
           "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
           "provider": "radius"
         },
         {
@@ -1371,6 +1462,13 @@
         },
         {
           "api": "pi-messages",
+          "contextWindow": 272000,
+          "id": "gpt-6.3-astra",
+          "name": "GPT 6.3 Astra",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
           "contextWindow": 500000,
           "id": "grok-4.7",
           "name": "Grok 4.7",
@@ -1407,22 +1505,29 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "mistral-5-flash",
+          "name": "Mistral 5 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "mistral-5-nano",
+          "name": "Mistral 5 Nano",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "mistral-large-4",
           "name": "Mistral Large 4",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 272000,
-          "id": "precise",
-          "name": "Precise",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 262144,
           "id": "recursive/flint",
-          "name": "Flint (free, trains on data)",
+          "name": "(Free) Flint (trains on data)",
           "provider": "radius"
         }
       ],
@@ -1447,20 +1552,6 @@
       "before": [
         {
           "api": "pi-messages",
-          "contextWindow": 1048576,
-          "id": "balanced",
-          "name": "Balanced",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
-          "contextWindow": 1000000,
-          "id": "cheap",
-          "name": "Cheap",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-fable-5",
           "name": "Claude Fable 5",
@@ -1496,13 +1587,6 @@
         },
         {
           "api": "pi-messages",
-          "contextWindow": 200000,
-          "id": "claude-opus-4-5",
-          "name": "Claude Opus 4.5",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 1000000,
           "id": "claude-opus-4-8",
           "name": "Claude Opus 4.8",
@@ -1525,6 +1609,13 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-opus-5-6",
+          "name": "Claude Opus 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "claude-sonnet-5",
           "name": "Claude Sonnet 5",
           "provider": "radius"
@@ -1539,8 +1630,22 @@
         {
           "api": "pi-messages",
           "contextWindow": 1000000,
+          "id": "claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1000000,
           "id": "deepseek-v4.1-flash",
           "name": "DeepSeek V4.1 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
           "provider": "radius"
         },
         {
@@ -1553,8 +1658,8 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
-          "id": "gemini-4-argon",
-          "name": "Gemini 4 Argon",
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
           "provider": "radius"
         },
         {
@@ -1576,6 +1681,13 @@
           "contextWindow": 1048576,
           "id": "gemini-4-neon-fast",
           "name": "Gemini 4 Neon Fast",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
           "provider": "radius"
         },
         {
@@ -1671,6 +1783,13 @@
         },
         {
           "api": "pi-messages",
+          "contextWindow": 272000,
+          "id": "gpt-6.3-astra",
+          "name": "GPT 6.3 Astra",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
           "contextWindow": 500000,
           "id": "grok-4.7",
           "name": "Grok 4.7",
@@ -1707,22 +1826,29 @@
         {
           "api": "pi-messages",
           "contextWindow": 1048576,
+          "id": "mistral-5-flash",
+          "name": "Mistral 5 Flash",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
+          "id": "mistral-5-nano",
+          "name": "Mistral 5 Nano",
+          "provider": "radius"
+        },
+        {
+          "api": "pi-messages",
+          "contextWindow": 1048576,
           "id": "mistral-large-4",
           "name": "Mistral Large 4",
           "provider": "radius"
         },
         {
           "api": "pi-messages",
-          "contextWindow": 272000,
-          "id": "precise",
-          "name": "Precise",
-          "provider": "radius"
-        },
-        {
-          "api": "pi-messages",
           "contextWindow": 262144,
           "id": "recursive/flint",
-          "name": "Flint (free, trains on data)",
+          "name": "(Free) Flint (trains on data)",
           "provider": "radius"
         }
       ],
@@ -1755,8 +1881,8 @@
     }
   ],
   "sourceSHA256": {
-    "providers/radius-config.ts": "57c177cabd244191ae1cf18b610809ee2370929fbb8129e13fa5b6d33ec9cc4e",
-    "providers/radius.ts": "66f3977c13ef11b8047b42076aa60038e0d55e212bb70e6e24fd280aafdd56c8"
+    "providers/radius-config.ts": "529d916a007dabc67608558c8e6e9825e55af1b8c3eaea9de218314903d432a6",
+    "providers/radius.ts": "53fe123ebebf579d9e848d71eb5dbdb46845883762c763b695ded226a2320169"
   },
-  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
+  "upstreamRevision": "145f6b3a1f9239e82e587ad60a17290227ae1b55"
 }

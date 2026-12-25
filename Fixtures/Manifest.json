@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/earendil-works/pi.git",
-  "revision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
-  "packageVersion": "1.8.0",
+  "revision": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
+  "packageVersion": "1.12.0",
   "entries": [
     {
       "protocolID": "anthropic-messages",
@@ -13,7 +13,7 @@
         "packages/ai/src/utils/diagnostics.ts",
         "packages/ai/src/providers/data/opencode-go.json",
         "packages/ai/src/utils/retry.ts",
-        "packages/ai/src/api/strict-tool-limits.ts",
+        "packages/ai/src/api/strict-tool-rejections.ts",
         "packages/ai/src/session-resources.ts",
         "packages/ai/src/utils/sse.ts"
       ],
@@ -31,7 +31,8 @@
         "packages/ai/test/opencode-provider-headers.test.ts",
         "packages/ai/test/streaming-tool-arguments.test.ts",
         "packages/ai/test/anthropic-message-threads.test.ts",
-        "packages/ai/test/strict-tool-limits.test.ts"
+        "packages/ai/test/strict-tool-rejections.test.ts",
+        "packages/ai/test/anthropic-claude-code-tool-names.test.ts"
       ],
       "swiftEvidence": [
         "Tests/PiAIProviderRuntimeTests/AnthropicMessagesAdapterTests.swift#encodesKimiRequestAndNormalizesTextToolUsageAndTerminalEvents",
@@ -112,9 +113,9 @@
         "Scripts/Conformance/strict-tool-limits.mjs",
         "Scripts/Conformance/suites.json"
       ],
-      "upstreamSourceSHA256": "14b7728e29eaee23ddf01755c5339f8af2905c9eb7004cf8eca2abc675ba887f",
-      "upstreamTestSHA256": "01a9e30680f865834eac5ea8bbb1b09a06fe391a9e659f17a82e8c9d7712552d",
-      "swiftEvidenceSHA256": "08a20809d73cf05686b27d1b7737397f77ef70ade3dd72b0a110372ec953e14f"
+      "upstreamSourceSHA256": "921de25afccc01804a7194e3677013af0ac04d93db8617b56deb442a1232baf6",
+      "upstreamTestSHA256": "2fbc7fda233fa19a907f2750b1b01ed92799b925b7f22fa84fd73d2d975fdc4d",
+      "swiftEvidenceSHA256": "77f247901e7501f356ea3457bd4ed4760362b4017e3f536975aaae523d8ba9c6"
     },
     {
       "protocolID": "azure-openai-responses",
@@ -182,8 +183,8 @@
         "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testClientIdentityHeadersMatchPinnedSource"
       ],
       "upstreamSourceSHA256": "ab23fbf9519209a5d96b0900fb3ec72c7234b782651289c43aa3017795777ba5",
-      "upstreamTestSHA256": "015db0b54d643042bbcb249eb0cf1fcda23590c0f769d243098c97f1fcf60594",
-      "swiftEvidenceSHA256": "3ab6ae92a0fceed87e8dc78eaae075ac2de1710d6c14ae271102f6cd7995ac83"
+      "upstreamTestSHA256": "e205adfb83b0d71e8c5d87d77263bcfbb276d13997b568d29118863d6349b86b",
+      "swiftEvidenceSHA256": "ca6cb13da0ef3719b1157665665b97f228a88e84c356aaaad0afd3dd258b24ec"
     },
     {
       "protocolID": "bedrock-converse-stream",
@@ -191,7 +192,7 @@
       "upstreamSources": [
         "packages/ai/src/api/bedrock-converse-stream.ts",
         "packages/ai/src/api/bedrock-converse-stream.lazy.ts",
-        "packages/ai/src/api/strict-tool-limits.ts",
+        "packages/ai/src/api/strict-tool-rejections.ts",
         "packages/ai/src/lazy-bedrock-provider.ts"
       ],
       "upstreamTests": [
@@ -205,7 +206,8 @@
         "packages/ai/test/bedrock-custom-headers.test.ts",
         "packages/ai/test/bedrock-response-headers.test.ts",
         "packages/ai/test/bedrock-endpoint-resolution.test.ts",
-        "packages/ai/test/streaming-tool-arguments.test.ts"
+        "packages/ai/test/streaming-tool-arguments.test.ts",
+        "packages/ai/test/bedrock-user-agent.test.ts"
       ],
       "swiftEvidence": [
         "Tests/PiAIProviderRuntimeTests/BedrockConverseStreamAdapterTests.swift#bearerRequestAndAWSEventStreamNormalizeTextToolsUsageAndStop",
@@ -280,9 +282,9 @@
         "Scripts/Conformance/strict-tool-limits.mjs",
         "Scripts/Conformance/suites.json"
       ],
-      "upstreamSourceSHA256": "b5de39a6bf2188a6532dc97e6cffe7eb8eaaf29acb45dbf5785340b1a24392a6",
-      "upstreamTestSHA256": "b9ace5d56addc53adc0379f5822beb983b2c4b6601db928c674fd2751491e785",
-      "swiftEvidenceSHA256": "3674e96f6c7e07638c81b654b656324ed6d95169a5c6ac45137c918e4d4faa91"
+      "upstreamSourceSHA256": "07826ea88539a54d76092ff9131927432ff63b24adf9bd6376f6da7edaa7b25a",
+      "upstreamTestSHA256": "ffaa4922bfe6589aca3b3118001e56cb3e05e7e5d464d3c98a47f02dc0a4fc26",
+      "swiftEvidenceSHA256": "ebfb41c37e484cb3b028bc62a95ecff221b9e29c9cf9afdfa1e307c31dce233a"
     },
     {
       "protocolID": "google-generative-ai",
@@ -290,6 +292,7 @@
       "upstreamSources": [
         "packages/ai/src/api/google-generative-ai.lazy.ts",
         "packages/ai/src/api/google-generative-ai.ts",
+        "packages/ai/src/api/google-model-id.ts",
         "packages/ai/src/api/google-shared.ts"
       ],
       "upstreamTests": [
@@ -302,7 +305,10 @@
         "packages/ai/test/stream.test.ts",
         "packages/ai/test/streaming-tool-arguments.test.ts",
         "packages/ai/test/google-stop-reason-continuation.test.ts",
-        "packages/ai/test/google-stream-errors.test.ts"
+        "packages/ai/test/google-stream-errors.test.ts",
+        "packages/ai/test/google-interactions.test.ts",
+        "packages/ai/test/google-interactions-errors.test.ts",
+        "packages/ai/test/google-interactions-replay.test.ts"
       ],
       "swiftEvidence": [
         "Tests/PiAIProviderRuntimeTests/GoogleGenerativeAIAdapterTests.swift#encodesMultimodalToolReasoningRequestAndNormalizesStream",
@@ -345,14 +351,38 @@
         "Scripts/Conformance/memory-observer.mjs",
         "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testGooglePromptBlocksAndAdditionalStopReasonsMatchPinnedSource"
       ],
-      "upstreamSourceSHA256": "966b5d035a5adf8ac8ea92ec4f42f4bbbe72be084af4916c02748651e4dc85d8",
-      "upstreamTestSHA256": "2fd53ea9556a6502a94cb8621f0fd66c25ffe74f97cf85a504774c8d20b0c00f",
-      "swiftEvidenceSHA256": "c2796a1da9abc8ae746a0de8e42f9c7f105cea6af7119d12167e6c3cf58c02c5"
+      "upstreamSourceSHA256": "017ed36482521951884db38c579928f1aa255a445011766525fa343c7a76b73f",
+      "upstreamTestSHA256": "a7bcfa080ad90d68bb2c61ecd86e3555e35da983656bdeb260b4069eb3520a57",
+      "swiftEvidenceSHA256": "9127403535ec97ccb053a7c4124c6b14f1970b045e528a8e5d6bcec660068369"
+    },
+    {
+      "protocolID": "google-interactions",
+      "areaID": "wire-google-interactions",
+      "upstreamSources": [
+        "packages/ai/src/api/google-interactions-errors.ts",
+        "packages/ai/src/api/google-interactions.lazy.ts",
+        "packages/ai/src/api/google-interactions.ts"
+      ],
+      "upstreamTests": [
+        "packages/ai/test/google-interactions.test.ts",
+        "packages/ai/test/google-interactions-errors.test.ts",
+        "packages/ai/test/google-interactions-replay.test.ts"
+      ],
+      "swiftEvidence": [
+        "Tests/PiAIProviderRuntimeTests/GoogleAIUltraTests.swift",
+        "Fixtures/Differential/Cases/google-interactions.json",
+        "Fixtures/Differential/Oracle/google-interactions.json",
+        "Scripts/pi-ai-interactions-oracle.mjs"
+      ],
+      "upstreamSourceSHA256": "ec0a7589048cefc07ce26920497e3d45819ef54fd541de689396a4998d2c3664",
+      "upstreamTestSHA256": "17f39913a9c0ed1dff16c8b239fc4cbac470e00284027a15ace22884c71da4f4",
+      "swiftEvidenceSHA256": "55435f3843f237b5b3e3f451b20700331514259ae96b39dac11955810b1b67b5"
     },
     {
       "protocolID": "google-vertex",
       "areaID": "wire-google-vertex",
       "upstreamSources": [
+        "packages/ai/src/api/google-model-id.ts",
         "packages/ai/src/api/google-shared.ts",
         "packages/ai/src/api/google-vertex.lazy.ts",
         "packages/ai/src/api/google-vertex.ts"
@@ -417,9 +447,9 @@
         "Tests/PiAIProviderRuntimeTests/CloudAuthorizationTests.swift#federationReusesOnlyTheCurrentCredentialSource",
         "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testGooglePromptBlocksAndAdditionalStopReasonsMatchPinnedSource"
       ],
-      "upstreamSourceSHA256": "9f3c479c28f6235c30add475c1738a1a2e4adba9fc7e71b1413269ee6a7b9195",
-      "upstreamTestSHA256": "1387465fc6f55ca13f42424dae78178e27660b2611cb18bb83c74448c3875d35",
-      "swiftEvidenceSHA256": "3662033472f990eb032ff279349eeb08f1ecded4b0fb49a5c9a4894f980b04e1"
+      "upstreamSourceSHA256": "03f2acc42a44a3b9ad25739dbad2b970878d60fa2b1ff0a2e59ca5e93456e3e3",
+      "upstreamTestSHA256": "fa0f9b08680cf02da12e25eff99bd52f5ca6b4e702ec0951c1a8a5dfbed2c729",
+      "swiftEvidenceSHA256": "f4b25d77e8b15bfdd44660c64e0b9b06feb9ef5163bcb918a15a656c8bdb302b"
     },
     {
       "protocolID": "mistral-conversations",
@@ -492,8 +522,8 @@
         "Scripts/Conformance/memory-observer.mjs"
       ],
       "upstreamSourceSHA256": "67a5628459b79f3bf5dc291d4c83c7260377753e140bbf5daee4882246d935ee",
-      "upstreamTestSHA256": "d52f8de81895b99faf9956f97f5d610583031c25e11041fe98a25f09c658fd5e",
-      "swiftEvidenceSHA256": "d247cad5462a989c676d483409a2394c5c4dec44bf4fef323efbab1356322232"
+      "upstreamTestSHA256": "21e681bfc25a8d35a27683d6bdb4f5429629bbb45168a28c6f599907137fc261",
+      "swiftEvidenceSHA256": "d3fd3b8fa0d34f98278cf128e52bdcaa3ab7b5bcec43ec115a839a86507f633d"
     },
     {
       "protocolID": "openai-codex-responses",
@@ -568,8 +598,8 @@
         "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testCodexToolCallbackFailureDoesNotSelectSSE"
       ],
       "upstreamSourceSHA256": "482d3db8d884a2fbd7ef1ffa311fd0e630c9e4ec54bc1009687543e14fe16c75",
-      "upstreamTestSHA256": "2d17bfe31407a35ac0374f5f7f16c3034ffc9b8c033ab9cc3dd8c9a68a69637a",
-      "swiftEvidenceSHA256": "12193226b425ba4e1252ab8b0d0587af65ef088d95202701689d1e616b34ddb7"
+      "upstreamTestSHA256": "1de6b1ffacde9ff540b945d903a0f70e14f06b53658aea8af924f15a96c6f975",
+      "swiftEvidenceSHA256": "bf8458353733ce5e921160f9a6a6b8b065657830bfe91cf3b6393580527515de"
     },
     {
       "protocolID": "openai-completions",
@@ -688,9 +718,9 @@
         "Scripts/Conformance/StreamLifetime.swift",
         "Scripts/Conformance/memory-observer.mjs"
       ],
-      "upstreamSourceSHA256": "bea194dfb2c2dd62268bb198db91ddbb0857625ba623516d11f058878a5b3912",
-      "upstreamTestSHA256": "c69bbfe5d70655b00c741d6581d31172353984bd38aa3c9f7f38305fdd185a5b",
-      "swiftEvidenceSHA256": "efcbf3c28c86302a1426e7670f946c3ae25c646887fa3e88b473c9d90be305ff"
+      "upstreamSourceSHA256": "185868962904ea4f265e25349bae666269b50681d2c53a86173109b4ded99783",
+      "upstreamTestSHA256": "47597e51d7f105e815bb039bc28ad608d74c39c071d0ce99e22584056e8f9315",
+      "swiftEvidenceSHA256": "e26b49f1a715520b447509a4550f62dbf060bd600458bc34d271891b50e3c17d"
     },
     {
       "protocolID": "openai-responses",
@@ -775,8 +805,8 @@
         "Scripts/Conformance/memory-observer.mjs"
       ],
       "upstreamSourceSHA256": "eb5a7c63b24465802d49340959436a99bdae82739316436bbd1a7f17138d1860",
-      "upstreamTestSHA256": "1a4029ea9000fbfa3bdd5881b61a2d51c32794f0c7daa294b68bd4e0beb39f17",
-      "swiftEvidenceSHA256": "4188d6730553d184cf3fa712b3febe4d51cee061d7304b1713780821a60fb6da"
+      "upstreamTestSHA256": "278f77d04fc1c24625ab8e9fd0eee36eaa0795fa8e1cbf5c3951911de560d316",
+      "swiftEvidenceSHA256": "57d1db46342e896c09e6b1bf8c855ded40f67ac39f6040cbc034421f1a6eed10"
     },
     {
       "protocolID": "openrouter-chat-images",
@@ -816,9 +846,9 @@
         "Fixtures/Differential/Cases/image-request-retry.json",
         "Fixtures/Differential/Oracle/image-request-retry.json"
       ],
-      "upstreamSourceSHA256": "6d884ca1c36d1c125453ec9d9465adab7ef21033c16c1b418484b811766de7ad",
+      "upstreamSourceSHA256": "efa64e427df7df8814e7ae8945621bebc20749bccd7d630ae462dcd81136d2ae",
       "upstreamTestSHA256": "39d40bd9af04793e6b0c8bf8e472095daa49cf269842c12682d0d07b202182d3",
-      "swiftEvidenceSHA256": "51d96598fdaa90e5f70de1e84e8a8138bb7754858fb1ff00e31e430424252f1b"
+      "swiftEvidenceSHA256": "6d5220be566906946523d7f183998d53ec465d20a55cddcdd9a61c4351b444cd"
     },
     {
       "protocolID": "openrouter-images",
@@ -857,8 +887,8 @@
         "Fixtures/Differential/Oracle/image-request-retry.json"
       ],
       "upstreamSourceSHA256": "d70ff1555a4558e4296a5e2026cbba70fbb5a1774606ca53e8f9fe9b78ee62a8",
-      "upstreamTestSHA256": "687fb117ebd662b79ef8cf134ef2ffc68793ac87de00a9c0a7238ebe36823c60",
-      "swiftEvidenceSHA256": "51d96598fdaa90e5f70de1e84e8a8138bb7754858fb1ff00e31e430424252f1b"
+      "upstreamTestSHA256": "ea6ec0f18761e100b449acad19f00d2cd03de0993f5da092f3817ccdbd77a29d",
+      "swiftEvidenceSHA256": "6d5220be566906946523d7f183998d53ec465d20a55cddcdd9a61c4351b444cd"
     },
     {
       "protocolID": "pi-image",
@@ -896,8 +926,8 @@
         "Fixtures/Differential/Oracle/image-request-retry.json"
       ],
       "upstreamSourceSHA256": "01a8d2930367168599dbbaea19fe93c6668680ecda68a2fd6edf43361ae2a613",
-      "upstreamTestSHA256": "c3156418380cf1622ff1d35a8b4a7549bfe594f86f02829e6f8d83e28ef62a4e",
-      "swiftEvidenceSHA256": "51d96598fdaa90e5f70de1e84e8a8138bb7754858fb1ff00e31e430424252f1b"
+      "upstreamTestSHA256": "7e8d41c3af0916e97d609f7b565ec46feebe6f0548f27ef4eef6ccee80635156",
+      "swiftEvidenceSHA256": "6d5220be566906946523d7f183998d53ec465d20a55cddcdd9a61c4351b444cd"
     },
     {
       "protocolID": "pi-messages",
@@ -929,8 +959,8 @@
         "Scripts/Conformance/memory-observer.mjs"
       ],
       "upstreamSourceSHA256": "8b8a112cde40a648738d5112911d185464744c1f15813633432b975931d62f51",
-      "upstreamTestSHA256": "d1820a336acd032ca314cfa4ac9dfdfb1f00e2418685140700fe964a87b4c4fb",
-      "swiftEvidenceSHA256": "65c26ee8c5309328eb50425cfebe88824cb973c1884215fbc24489dbf265b86e"
+      "upstreamTestSHA256": "5104dc2b913d36e49f5dbd015b274cb3a0d23e5628e9b7886a285a1e8ce91d92",
+      "swiftEvidenceSHA256": "9c221ab4a653ebcaad1bc692412745313f49759432a733da6660540721f378f1"
     }
   ]
 }

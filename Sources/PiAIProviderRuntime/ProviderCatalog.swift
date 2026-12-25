@@ -15,6 +15,7 @@ public struct ProviderDescriptor: Sendable, Equatable, Codable {
   public let name: String
   public let authorizationMethods: [AuthorizationMethodDescriptor]
   public let models: [ProviderModel]
+  public let defaultModelID: String?
   public let availability: ProviderAvailability?
 
   public init(
@@ -22,13 +23,14 @@ public struct ProviderDescriptor: Sendable, Equatable, Codable {
     name: String,
     authorizationMethods: [AuthorizationMethodDescriptor],
     models: [ProviderModel],
-    availability: ProviderAvailability? = nil
+    availability: ProviderAvailability? = nil, defaultModelID: String? = nil
   ) {
     self.id = id
     self.name = name
     self.authorizationMethods = authorizationMethods
     self.models = models
     self.availability = availability
+    self.defaultModelID = defaultModelID
   }
 }
 
@@ -55,15 +57,25 @@ public struct ProviderOAuthMetadata: Sendable, Equatable, Codable {
   public let name: String
   public let isSubscription: Bool?
   public let loginLabel: String?
+  public let signedInLabel: String?
 
-  public init(name: String, isSubscription: Bool? = nil, loginLabel: String? = nil) {
+  public init(
+    name: String, isSubscription: Bool? = nil, loginLabel: String? = nil,
+    signedInLabel: String? = nil
+  ) {
     self.name = name
     self.isSubscription = isSubscription
     self.loginLabel = loginLabel
+    self.signedInLabel = signedInLabel
   }
 
   static func builtin(providerID: String) -> Self? {
     switch providerID {
+    case "google-ai-ultra":
+      .init(
+        name: "Google AI Ultra plan", isSubscription: true,
+        loginLabel: "Sign in with Google (AI Ultra)",
+        signedInLabel: "Google AI Ultra plan connected")
     case "anthropic": .init(name: "Anthropic (Claude Pro/Max)", isSubscription: true)
     case "openai":
       .init(
@@ -95,6 +107,8 @@ public struct ProviderModel: Sendable, Equatable, Codable {
   public let capabilities: ProviderCapabilities
   public let contextWindow: Int?
   public let maximumOutputTokens: Int?
+  public let rank: Double?
+  public let label: String?
   public let promptCache: ProviderPromptCache?
   /// Supported explicit selections in increasing effort order. An empty list
   /// means only the provider default (nil) is available.
@@ -109,7 +123,8 @@ public struct ProviderModel: Sendable, Equatable, Codable {
     contextWindow: Int?,
     maximumOutputTokens: Int?,
     promptCache: ProviderPromptCache? = nil,
-    supportedReasoningEfforts: [ProviderReasoningEffort] = []
+    supportedReasoningEfforts: [ProviderReasoningEffort] = [], rank: Double? = nil,
+    label: String? = nil
   ) {
     self.id = id
     self.providerID = providerID
@@ -119,6 +134,8 @@ public struct ProviderModel: Sendable, Equatable, Codable {
     self.contextWindow = contextWindow
     self.maximumOutputTokens = maximumOutputTokens
     self.promptCache = promptCache
+    self.rank = rank
+    self.label = label
     self.supportedReasoningEfforts = supportedReasoningEfforts
   }
 }
@@ -214,7 +231,9 @@ extension ProviderModel {
         ?? incoming.maximumOutputTokens,
       promptCache: preferIncomingProtocol ? incoming.promptCache : existing.promptCache,
       supportedReasoningEfforts: preferIncomingProtocol
-        ? incoming.supportedReasoningEfforts : existing.supportedReasoningEfforts
+        ? incoming.supportedReasoningEfforts : existing.supportedReasoningEfforts,
+      rank: preferIncomingProtocol ? incoming.rank : existing.rank,
+      label: preferIncomingProtocol ? incoming.label : existing.label
     )
   }
 

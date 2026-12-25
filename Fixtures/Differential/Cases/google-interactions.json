@@ -1,0 +1,50 @@
+{
+  "upstreamRevision": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
+  "model": "gemini-4-hydrogen",
+  "system": "Help",
+  "user": "Hi",
+  "cases": [
+    {
+      "id": "interactions-success",
+      "caseID": "interactions-success",
+      "protocolID": "google-interactions",
+      "status": 200,
+      "body": "data: {\"event_type\":\"step.start\",\"index\":2,\"step\":{\"type\":\"model_output\"}}\n\ndata: {\"event_type\":\"step.delta\",\"index\":2,\"delta\":{\"type\":\"text\",\"text\":\"Hello\"}}\n\ndata: {\"event_type\":\"step.stop\",\"index\":2}\n\ndata: {\"event_type\":\"interaction.completed\",\"interaction\":{\"status\":\"completed\",\"id\":\"id1\",\"usage\":{\"total_input_tokens\":3,\"total_output_tokens\":2,\"total_tokens\":5}}}\n\n"
+    },
+    {
+      "id": "interactions-length",
+      "caseID": "interactions-length",
+      "protocolID": "google-interactions",
+      "status": 200,
+      "body": "data: {\"event_type\":\"step.start\",\"index\":2,\"step\":{\"type\":\"model_output\"}}\n\ndata: {\"event_type\":\"step.delta\",\"index\":2,\"delta\":{\"type\":\"text\",\"text\":\"Hello\"}}\n\ndata: {\"event_type\":\"step.stop\",\"index\":2}\n\ndata: {\"event_type\":\"interaction.completed\",\"interaction\":{\"status\":\"incomplete\",\"id\":\"id1\",\"usage\":{\"total_input_tokens\":3,\"total_output_tokens\":2,\"total_tokens\":5}}}\n\n"
+    },
+    {
+      "id": "interactions-interrupted",
+      "caseID": "interactions-interrupted",
+      "protocolID": "google-interactions",
+      "status": 200,
+      "body": "data: {\"event_type\":\"step.start\",\"index\":2,\"step\":{\"type\":\"model_output\"}}\n\ndata: {\"event_type\":\"step.delta\",\"index\":2,\"delta\":{\"type\":\"text\",\"text\":\"Hello\"}}\n\ndata: {\"event_type\":\"step.stop\",\"index\":2}\n\n"
+    },
+    {
+      "id": "interactions-failure",
+      "caseID": "interactions-failure",
+      "protocolID": "google-interactions",
+      "status": 200,
+      "body": "data: {\"event_type\":\"error\",\"error\":{\"message\":\"fixture failed\"}}\n\n"
+    },
+    {
+      "id": "interactions-http",
+      "caseID": "interactions-http",
+      "protocolID": "google-interactions",
+      "status": 401,
+      "body": "{\"error\": {\"message\": \"expired\"}}"
+    },
+    {
+      "id": "interactions-status",
+      "caseID": "interactions-status",
+      "protocolID": "google-interactions",
+      "status": 200,
+      "body": "data: {\"event_type\":\"interaction.completed\",\"interaction\":{\"status\":\"failed\",\"id\":\"id1\",\"usage\":{\"total_input_tokens\":3,\"total_output_tokens\":2,\"total_tokens\":5}}}\n\n"
+    }
+  ]
+}

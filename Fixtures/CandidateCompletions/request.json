@@ -471,7 +471,7 @@
       "strict": true
     }
   ],
-  "revision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
+  "revision": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
   "sourcePath": "packages/ai/src/api/openai-completions.ts",
   "sourceSHA256": "f0287a6d867106cb28b674c17379ede1e0956b235da6c5f570ed1a1b496d8091",
   "thinkingDefaults": [

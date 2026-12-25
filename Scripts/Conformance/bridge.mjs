@@ -124,14 +124,14 @@ function fixtureInput(model, context, options, responses, credential, requestSou
 }
 
 function hasNativeWireObserver(model) {
-  return ["openai-completions", "anthropic-messages", "openai-responses", "azure-openai-responses", "openai-codex-responses", "mistral-conversations", "google-generative-ai", "google-vertex", "bedrock-converse-stream", "pi-messages", "openrouter-chat-images", "openrouter-images", "pi-image"].includes(model.api);
+  return ["openai-completions", "anthropic-messages", "openai-responses", "azure-openai-responses", "openai-codex-responses", "google-interactions", "mistral-conversations", "google-generative-ai", "google-vertex", "bedrock-converse-stream", "pi-messages", "openrouter-chat-images", "openrouter-images", "pi-image"].includes(model.api);
 }
 
 function capabilities(options, model) {
   return [
     ...(options.onProviderStreamEvent && !hasNativeWireObserver(model) ? ["raw-provider-stream-event-hook"] : []),
     ...(options.onResponse && !hasNativeWireObserver(model) ? ["raw-response-hook"] : []),
-    ...(options.timeoutMs !== undefined && !["mistral-conversations", "openai-codex-responses", "openrouter-chat-images", "openrouter-images", "pi-image"].includes(model.api) ? ["request-timeout-option"] : []),
+    ...(options.timeoutMs !== undefined && !["google-interactions", "mistral-conversations", "openai-codex-responses", "openrouter-chat-images", "openrouter-images", "pi-image"].includes(model.api) ? ["request-timeout-option"] : []),
   ];
 }
 
@@ -309,7 +309,7 @@ async function nativeStream(model, context, options, emitEvent, requestSource, g
       const replacement = hasNativeWireObserver(model) ? undefined : await options.onPayload?.(payload, model);
       if (replacement !== undefined) body = google ? googleWireBody(replacement) : mistral ? mistralWirePayload(replacement) : replacement;
       if (controller.signal.aborted) return;
-      if (options.timeoutMs !== undefined && !mistral && model.api !== "openai-codex-responses") throw new Error("Swift ProviderRequest has no request-timeout option");
+      if (options.timeoutMs !== undefined && !mistral && model.api !== "google-interactions" && model.api !== "openai-codex-responses") throw new Error("Swift ProviderRequest has no request-timeout option");
       const preAborted = options.signal?.aborted;
       const pendingResponse = mockResponse(model, request, body, { ...options,
         signal: preAborted ? options.signal : controller.signal }, connection);
@@ -435,19 +435,17 @@ async function nativeStream(model, context, options, emitEvent, requestSource, g
 export function streamSimple(model, context, options = {}, requestSource = "api") {
   const { reasoning, ...base } = options;
   let reasoningEffort;
-  if (reasoning) {
-    const available = invoke({
+  if (reasoning || model.api === "anthropic-messages" || model.api === "google-interactions") {
+    const effective = invoke({
       ...fixtureInput(model, context, options, [], fixtureCredential(model, options)),
-      operation: "reasoning-levels",
+      operation: "reasoning-clamp", level: reasoning ?? "off",
     });
-    record("catalog", model.api, available.failure);
-    if (!Array.isArray(available)) throw new Error(available.failure?.message ?? "Swift did not return reasoning levels");
-    const order = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
-    const requested = order.indexOf(reasoning);
-    const candidates = requested < 0 ? available : [
-      ...order.slice(requested), ...order.slice(0, requested).reverse(),
-    ];
-    reasoningEffort = candidates.find(level => available.includes(level));
+    record("catalog.reasoning-clamp", model.api, effective?.failure);
+    if (typeof effective !== "string") throw new Error(effective?.failure?.message ?? "Swift did not resolve reasoning effort");
+    if ((reasoning || model.api === "google-interactions") && !(model.api === "openai-completions" && effective === "off")) reasoningEffort = effective;
+    if (model.api === "anthropic-messages" && (model.samplingParams || model.samplingParamsByThinkingLevel?.[effective])) {
+      base.samplingParams = { ...model.samplingParams, ...model.samplingParamsByThinkingLevel?.[effective], ...base.samplingParams };
+    }
   }
   const disableGoogleThinking = ["google-generative-ai", "google-vertex"].includes(model.api)
     && (!reasoning || reasoningEffort === "off");
@@ -548,7 +546,7 @@ async function mockResponse(model, request, body, options, connection) {
       headers: connection.rawResponse?.headers ??
         (response.$metadata.requestId ? { "x-amzn-requestid": response.$metadata.requestId } : {}) };
   }
-  if (options.fetch || ["localhost", "127.0.0.1", "[::1]"].includes(new URL(request.url).hostname) || ["mistral-conversations", "pi-messages", "openai-codex-responses", "openrouter-chat-images", "openrouter-images", "pi-image"].includes(model.api)) {
+  if (options.fetch || ["localhost", "127.0.0.1", "[::1]"].includes(new URL(request.url).hostname) || ["google-interactions", "mistral-conversations", "pi-messages", "openai-codex-responses", "openrouter-chat-images", "openrouter-images", "pi-image"].includes(model.api)) {
     const response = await (options.fetch ?? globalThis.fetch)(request.url, {
       method: "POST", headers: model.api === "openai-codex-responses" ? new Headers(request.headers) : request.headers,
       body: request.rawBody ? new Uint8Array(Buffer.from(request.rawBody, "base64")) : JSON.stringify(body), signal: options.signal,
@@ -800,5 +798,12 @@ function usage(raw) {
     ...(raw.reasoningTokens !== undefined ? { reasoning: raw.reasoningTokens } : {}),
     totalTokens: raw.totalTokens ?? (raw.inputTokens ?? 0) + (raw.outputTokens ?? 0),
     cost: raw.cost ?? { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
+  };
+}
+
+export function anthropicMessagesStreams(settings) {
+  return {
+    stream: (model, context, options) => stream(model, context, { ...settings, ...options }),
+    streamSimple: (model, context, options) => streamSimple(model, context, { ...settings, ...options }),
   };
 }

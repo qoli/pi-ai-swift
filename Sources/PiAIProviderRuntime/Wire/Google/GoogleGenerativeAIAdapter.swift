@@ -451,6 +451,9 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
     context: WireProtocolContext
   ) throws -> [JSONValue] {
     let modelID = context.model.id
+    let includeID =
+      context.modelConfiguration.metadata.object("compat")?.bool("requiresToolCallId")
+      ?? requiresToolCallID(modelID)
     let target = ProviderMessageSource(
       api: protocolID, providerID: context.provider.id, modelID: modelID)
     var contents: [JSONValue] = []
@@ -471,7 +474,7 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
             "parts": .array(try user.content.map(makeUserPart(_:))),
           ]))
       case .assistant(let content):
-        let parts = try content.compactMap { try makeAssistantPart($0, modelID: modelID) }
+        let parts = try content.compactMap { try makeAssistantPart($0, includeID: includeID) }
         guard !parts.isEmpty else { continue }
         contents.append(
           .object([
@@ -480,14 +483,14 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
           ]))
       case .assistantMessage(let assistant):
         guard let content = assistant.replayContent(for: target) else { continue }
-        let parts = try content.compactMap { try makeAssistantPart($0, modelID: modelID) }
+        let parts = try content.compactMap { try makeAssistantPart($0, includeID: includeID) }
         guard !parts.isEmpty else { continue }
         contents.append(.object(["role": .string("model"), "parts": .array(parts)]))
       case .toolResult(let result):
         let resultParts = try makeToolResultParts(
           result,
           modelID: modelID,
-          acceptsImages: context.model.capabilities.imageInput
+          includeID: includeID, acceptsImages: context.model.capabilities.imageInput
         )
         if case .object(var previous)? = contents.last,
           previous.string("role") == "user",
@@ -540,11 +543,12 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
 
   private func makeAssistantPart(
     _ content: ProviderAssistantContent,
-    modelID: String
+    includeID: Bool
   ) throws -> JSONValue? {
     switch content {
     case .textUTF16(let units):
-      return try makeAssistantPart(.text(ProviderInputText.sanitizeUTF16(units)), modelID: modelID)
+      return try makeAssistantPart(
+        .text(ProviderInputText.sanitizeUTF16(units)), includeID: includeID)
     case .unrecognized:
       return nil
     case .text(let text):
@@ -575,7 +579,7 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
         "name": .string(call.name),
         "args": call.arguments,
       ]
-      if requiresToolCallID(modelID) {
+      if includeID {
         functionCall["id"] = .string(normalizedToolCallID(call.id))
       }
       var part: [String: JSONValue] = ["functionCall": .object(functionCall)]
@@ -596,7 +600,7 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
   private func makeToolResultParts(
     _ result: ProviderToolResult,
     modelID: String,
-    acceptsImages: Bool
+    includeID: Bool, acceptsImages: Bool
   ) throws -> [JSONValue] {
     let texts = result.content.compactMap { content -> String? in
       guard case .text(let text) = content else { return nil }
@@ -611,7 +615,7 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
         responseKey: .string(hasText ? text : "")
       ]),
     ]
-    if requiresToolCallID(modelID) {
+    if includeID {
       functionResponse["id"] = .string(normalizedToolCallID(result.toolCallID))
     }
     let images =
@@ -632,16 +636,7 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
   }
 
   private func supportsMultimodalFunctionResponse(_ modelID: String) -> Bool {
-    let lower = modelID.lowercased()
-    guard
-      let match = lower.range(
-        of: #"^gemini(?:-live)?-(\d+)"#,
-        options: .regularExpression
-      )
-    else { return true }
-    let matched = String(lower[match])
-    let digits = matched.reversed().prefix { $0.isNumber }.reversed()
-    return (Int(String(digits)) ?? 0) >= 3
+    (geminiMajorVersion(modelID) ?? 3) >= 3
   }
 
   private func makeImagePart(_ image: ProviderImage) throws -> JSONValue {
@@ -682,10 +677,11 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
     return effort
   }
 
-  private func usesThinkingLevel(_ modelID: String) -> Bool {
+  private func usesThinkingLevel(_ modelID: String, metadata: [String: JSONValue]) -> Bool {
+    if let format = metadata.object("compat")?.string("thinkingConfig") { return format == "level" }
     let lower = modelID.lowercased()
     return isGemini3Pro(lower) || isGemini3Flash(lower) || isGemma4(lower)
-      || lower.range(of: "gemini-(?:[4-9]|[1-9][0-9])", options: .regularExpression) != nil
+      || (geminiMajorVersion(lower) ?? 0) >= 4
   }
 
   private func disabledThinkingConfiguration(
@@ -693,7 +689,9 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
     providerID: String,
     metadata: [String: JSONValue]
   ) throws -> [String: JSONValue] {
-    guard usesThinkingLevel(modelID) else { return ["thinkingBudget": .integer(0)] }
+    guard usesThinkingLevel(modelID, metadata: metadata) else {
+      return ["thinkingBudget": .integer(0)]
+    }
     let map = metadata.object("thinkingLevelMap") ?? [:]
     guard map["off"] == .null else { return ["thinkingBudget": .integer(0)] }
     let fallback = ProviderReasoningEffort.allCases.dropFirst().first { level in
@@ -720,7 +718,7 @@ struct GoogleGenerativeAIAdapter: WireProtocolAdapter {
     }
     let effort = try Self.resolveThinkingLevel(
       effort: requested, providerID: providerID, modelID: modelID, metadata: metadata)
-    if usesThinkingLevel(modelID) {
+    if usesThinkingLevel(modelID, metadata: metadata) {
       return [
         "includeThoughts": .bool(true),
         "thinkingLevel": .string(effort.uppercased()),

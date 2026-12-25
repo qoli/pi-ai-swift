@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "upstreamRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
+  "upstreamRevision": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
   "requestCoverageStatus": "complete",
   "invalidSourceEvidence": {
     "tool-choice-required-request": "Pinned SimpleStreamOptions.toolChoice accepts only auto or none; required must be exercised through a protocol-specific stream oracle."
@@ -4552,6 +4552,33 @@
           ]
         }
       ]
+    },
+    {
+      "id": "google-interactions.request",
+      "required": true,
+      "protocols": [
+        "google-interactions"
+      ],
+      "variants": [
+        "success"
+      ],
+      "sourceSymbols": [
+        "buildRequest"
+      ],
+      "expected": "Stateless per-user request with system instruction, user content and generation settings.",
+      "status": "covered",
+      "cases": [
+        {
+          "caseID": "interactions-success",
+          "protocols": [
+            "google-interactions"
+          ],
+          "coversVariants": [
+            "success"
+          ]
+        }
+      ],
+      "expressibility": "providerRequest"
     }
   ]
 }

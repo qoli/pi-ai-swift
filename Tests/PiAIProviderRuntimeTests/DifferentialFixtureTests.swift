@@ -104,7 +104,7 @@ struct DifferentialFixtureTests {
   }
 }
 
-private let fixtureRevision = "867444aa64f64a5dd69efe74a620530fa5fd37ea"
+private let fixtureRevision = "145f6b3a1f9239e82e587ad60a17290227ae1b55"
 
 private func fixturePayload() -> DifferentialFixturePayload {
   let request = ProviderRequest(

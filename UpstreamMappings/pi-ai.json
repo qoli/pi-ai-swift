@@ -179,18 +179,20 @@
       ],
       "plannedSwiftPaths": [],
       "upstreamPaths": [
-        "packages/ai/src/models.ts",
-        "packages/ai/src/models-store.ts",
         "packages/ai/src/model-catalog.ts",
-        "packages/ai/src/utils/model-operations.ts",
-        "packages/ai/src/utils/models-error.ts",
+        "packages/ai/src/models-store.ts",
+        "packages/ai/src/models.ts",
         "packages/ai/src/providers/compat-schema.ts",
-        "packages/ai/src/providers/model-schema.ts"
+        "packages/ai/src/providers/model-data-generated-at.ts",
+        "packages/ai/src/providers/model-schema.ts",
+        "packages/ai/src/utils/model-operations.ts",
+        "packages/ai/src/utils/models-error.ts"
       ],
       "upstreamTestPaths": [
         "packages/ai/test/model-catalog-types.test.ts",
         "packages/ai/test/model-data-validation.test.ts",
-        "packages/ai/test/models-runtime.test.ts"
+        "packages/ai/test/models-runtime.test.ts",
+        "packages/ai/test/google-model-generation.test.ts"
       ],
       "dependsOn": [],
       "evidence": [
@@ -243,35 +245,37 @@
         "Sources/PiAIProviderRuntime/Runtime/ProviderRuntimeKernel.swift",
         "Sources/PiAIProviderRuntime/CustomProviderRuntime.swift",
         "Sources/PiAIProviderRuntime/ProviderRequest.swift",
-        "Sources/PiAIProviderRuntime/ProviderInstallationContext.swift"
+        "Sources/PiAIProviderRuntime/ProviderInstallationContext.swift",
+        "Sources/PiAIProviderRuntime/Authorization/UltraAuthorization.swift"
       ],
       "plannedSwiftPaths": [],
       "upstreamPaths": [
         "packages/ai/src/auth/context.ts",
         "packages/ai/src/auth/credential-store.ts",
         "packages/ai/src/auth/helpers.ts",
+        "packages/ai/src/auth/oauth/anthropic.ts",
+        "packages/ai/src/auth/oauth/callback-server.ts",
         "packages/ai/src/auth/oauth/device-code.ts",
+        "packages/ai/src/auth/oauth/github-copilot.ts",
+        "packages/ai/src/auth/oauth/google-ai-ultra.ts",
+        "packages/ai/src/auth/oauth/kimi-coding.ts",
         "packages/ai/src/auth/oauth/load.ts",
-        "packages/ai/src/utils/oauth-page.ts",
+        "packages/ai/src/auth/oauth/meta.ts",
+        "packages/ai/src/auth/oauth/openai-chatgpt.ts",
+        "packages/ai/src/auth/oauth/openai-codex.ts",
+        "packages/ai/src/auth/oauth/openrouter.ts",
         "packages/ai/src/auth/oauth/pkce.ts",
+        "packages/ai/src/auth/oauth/xai.ts",
         "packages/ai/src/auth/resolve.ts",
         "packages/ai/src/auth/types.ts",
         "packages/ai/src/env-api-keys.ts",
-        "packages/ai/src/utils/abort.ts",
-        "packages/ai/src/auth/oauth/callback-server.ts",
+        "packages/ai/src/lazy-oauth.ts",
         "packages/ai/src/providers/amazon-bedrock.ts",
         "packages/ai/src/providers/anthropic.ts",
-        "packages/ai/src/providers/google-vertex.ts",
         "packages/ai/src/providers/cloudflare-auth.ts",
-        "packages/ai/src/auth/oauth/anthropic.ts",
-        "packages/ai/src/auth/oauth/openai-chatgpt.ts",
-        "packages/ai/src/auth/oauth/openai-codex.ts",
-        "packages/ai/src/auth/oauth/github-copilot.ts",
-        "packages/ai/src/auth/oauth/kimi-coding.ts",
-        "packages/ai/src/auth/oauth/xai.ts",
-        "packages/ai/src/auth/oauth/openrouter.ts",
-        "packages/ai/src/auth/oauth/meta.ts",
-        "packages/ai/src/lazy-oauth.ts"
+        "packages/ai/src/providers/google-vertex.ts",
+        "packages/ai/src/utils/abort.ts",
+        "packages/ai/src/utils/oauth-page.ts"
       ],
       "upstreamTestPaths": [
         "packages/ai/test/oauth-auth.test.ts",
@@ -282,7 +286,8 @@
         "packages/ai/test/fireworks-models.test.ts",
         "packages/ai/test/together-models.test.ts",
         "packages/ai/test/qwen-token-plan-models.test.ts",
-        "packages/ai/test/models-runtime.test.ts"
+        "packages/ai/test/models-runtime.test.ts",
+        "packages/ai/test/google-ai-ultra-oauth.test.ts"
       ],
       "dependsOn": [],
       "evidence": [
@@ -1061,6 +1066,12 @@
       ],
       "plannedSwiftPaths": [],
       "upstreamPaths": [
+        "packages/ai/src/api/google-interactions-errors.ts",
+        "packages/ai/src/api/google-interactions.lazy.ts",
+        "packages/ai/src/api/google-interactions.ts",
+        "packages/ai/src/providers/data/google-ai-ultra.json",
+        "packages/ai/src/providers/google-ai-ultra.models.ts",
+        "packages/ai/src/providers/google-ai-ultra.ts",
         "packages/ai/src/providers/google.models.ts",
         "packages/ai/src/providers/google.ts"
       ],
@@ -1071,7 +1082,8 @@
         "builtin-provider-registry",
         "catalog-model-store",
         "credential-store-auth-resolution",
-        "wire-google-generative-ai"
+        "wire-google-generative-ai",
+        "wire-google-interactions"
       ],
       "evidence": [
         "Tests/PiAIProviderRuntimeTests/BuiltinProviderRegistryTests.swift#bundledCatalogPreservesPinnedProviderAndModelInventory",
@@ -1646,9 +1658,10 @@
       "plannedSwiftPaths": [],
       "upstreamPaths": [
         "packages/ai/src/auth/oauth/openrouter.ts",
+        "packages/ai/src/providers/openrouter-api.ts",
+        "packages/ai/src/providers/openrouter-user-models.ts",
         "packages/ai/src/providers/openrouter.models.ts",
-        "packages/ai/src/providers/openrouter.ts",
-        "packages/ai/src/providers/openrouter-api.ts"
+        "packages/ai/src/providers/openrouter.ts"
       ],
       "upstreamTestPaths": [
         "packages/ai/test/providers.test.ts",
@@ -2363,7 +2376,7 @@
         "packages/ai/src/utils/diagnostics.ts",
         "packages/ai/src/providers/data/opencode-go.json",
         "packages/ai/src/utils/retry.ts",
-        "packages/ai/src/api/strict-tool-limits.ts",
+        "packages/ai/src/api/strict-tool-rejections.ts",
         "packages/ai/src/session-resources.ts",
         "packages/ai/src/utils/sse.ts"
       ],
@@ -2381,7 +2394,8 @@
         "packages/ai/test/opencode-provider-headers.test.ts",
         "packages/ai/test/streaming-tool-arguments.test.ts",
         "packages/ai/test/anthropic-message-threads.test.ts",
-        "packages/ai/test/strict-tool-limits.test.ts"
+        "packages/ai/test/strict-tool-rejections.test.ts",
+        "packages/ai/test/anthropic-claude-code-tool-names.test.ts"
       ],
       "dependsOn": [
         "canonical-request-event-dtos",
@@ -2575,7 +2589,7 @@
       "upstreamPaths": [
         "packages/ai/src/api/bedrock-converse-stream.ts",
         "packages/ai/src/api/bedrock-converse-stream.lazy.ts",
-        "packages/ai/src/api/strict-tool-limits.ts",
+        "packages/ai/src/api/strict-tool-rejections.ts",
         "packages/ai/src/lazy-bedrock-provider.ts"
       ],
       "upstreamTestPaths": [
@@ -2589,7 +2603,8 @@
         "packages/ai/test/bedrock-custom-headers.test.ts",
         "packages/ai/test/bedrock-response-headers.test.ts",
         "packages/ai/test/bedrock-endpoint-resolution.test.ts",
-        "packages/ai/test/streaming-tool-arguments.test.ts"
+        "packages/ai/test/streaming-tool-arguments.test.ts",
+        "packages/ai/test/bedrock-user-agent.test.ts"
       ],
       "dependsOn": [
         "canonical-request-event-dtos",
@@ -2828,6 +2843,7 @@
       "upstreamPaths": [
         "packages/ai/src/api/google-generative-ai.lazy.ts",
         "packages/ai/src/api/google-generative-ai.ts",
+        "packages/ai/src/api/google-model-id.ts",
         "packages/ai/src/api/google-shared.ts"
       ],
       "upstreamTestPaths": [
@@ -2840,7 +2856,10 @@
         "packages/ai/test/stream.test.ts",
         "packages/ai/test/streaming-tool-arguments.test.ts",
         "packages/ai/test/google-stop-reason-continuation.test.ts",
-        "packages/ai/test/google-stream-errors.test.ts"
+        "packages/ai/test/google-stream-errors.test.ts",
+        "packages/ai/test/google-interactions.test.ts",
+        "packages/ai/test/google-interactions-errors.test.ts",
+        "packages/ai/test/google-interactions-replay.test.ts"
       ],
       "dependsOn": [
         "canonical-request-event-dtos",
@@ -2907,6 +2926,7 @@
       ],
       "plannedSwiftPaths": [],
       "upstreamPaths": [
+        "packages/ai/src/api/google-model-id.ts",
         "packages/ai/src/api/google-shared.ts",
         "packages/ai/src/api/google-vertex.lazy.ts",
         "packages/ai/src/api/google-vertex.ts"
@@ -4053,6 +4073,42 @@
       ],
       "supportDisposition": "supported",
       "liveVerificationStatus": "notRequired"
+    },
+    {
+      "id": "wire-google-interactions",
+      "protocolID": "google-interactions",
+      "responsibility": "Optional Google AI Ultra stateless interactions, step streaming, replay and quota errors.",
+      "status": "landed",
+      "swiftPaths": [
+        "Sources/PiAIProviderRuntime/Wire/Google/GoogleInteractionsAdapter.swift",
+        "Sources/PiAIProviderRuntime/Wire/Google/GoogleInteractionsError.swift"
+      ],
+      "plannedSwiftPaths": [],
+      "upstreamPaths": [
+        "packages/ai/src/api/google-interactions-errors.ts",
+        "packages/ai/src/api/google-interactions.lazy.ts",
+        "packages/ai/src/api/google-interactions.ts"
+      ],
+      "upstreamTestPaths": [
+        "packages/ai/test/google-interactions.test.ts",
+        "packages/ai/test/google-interactions-errors.test.ts",
+        "packages/ai/test/google-interactions-replay.test.ts"
+      ],
+      "dependsOn": [
+        "canonical-request-event-dtos",
+        "wire-common"
+      ],
+      "evidence": [
+        "Tests/PiAIProviderRuntimeTests/GoogleAIUltraTests.swift",
+        "Fixtures/Differential/Cases/google-interactions.json",
+        "Fixtures/Differential/Oracle/google-interactions.json",
+        "Scripts/pi-ai-interactions-oracle.mjs"
+      ],
+      "requiredGates": [
+        "swift-test"
+      ],
+      "supportDisposition": "supported",
+      "liveVerificationStatus": "notRun"
     }
   ]
 }

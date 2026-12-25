@@ -74,17 +74,18 @@ export default defineConfig({
             end() { return trace("sse", undefined, () => super.end()); }
           }`, map: null };
       }
-      const factory = builtinFactories.get(id);
-      if (factory) {
-        const module = implementation === "upstream" ? "upstream-trace.mjs" : "providers.mjs";
-        const wrapper = implementation === "upstream" ? "traceBuiltinProvider" : "projectBuiltinProvider";
-        if (factory === "openrouterProvider") {
+      if (id === path.join(upstream, "packages/ai/src/providers/openrouter-user-models.ts")) {
           code = code.replace("export async function personalizeOpenRouterCatalog", "async function __piOriginal_personalizeOpenRouterCatalog");
           code += implementation === "swift"
             ? `\nexport {personalizeOpenRouterCatalog} from ${JSON.stringify(path.join(directory, "authorization.mjs"))};`
             : `\nexport function personalizeOpenRouterCatalog(...args) { return __piCatalogTrace("catalog.openrouter.personalize", undefined, () => __piOriginal_personalizeOpenRouterCatalog(...args)); }`;
-          if (implementation === "upstream") code = `import {trace as __piCatalogTrace} from ${JSON.stringify(path.join(directory, module))};\n` + code;
-        }
+          if (implementation === "upstream") code = `import {trace as __piCatalogTrace} from ${JSON.stringify(path.join(directory, "upstream-trace.mjs"))};\n` + code;
+          return { code, map: null };
+      }
+      const factory = builtinFactories.get(id);
+      if (factory) {
+        const module = implementation === "upstream" ? "upstream-trace.mjs" : "providers.mjs";
+        const wrapper = implementation === "upstream" ? "traceBuiltinProvider" : "projectBuiltinProvider";
         return { code: `import {${wrapper} as __piProvider} from ${JSON.stringify(path.join(directory, module))};\n`
           + code.replace(`export function ${factory}`, `function __piOriginal_${factory}`)
           + `\nexport function ${factory}(...args) { return __piProvider(__piOriginal_${factory}(...args), args, ${JSON.stringify(factory)}); }`, map: null };
@@ -110,6 +111,15 @@ export default defineConfig({
           + `\nexport function envApiKeyAuth(...args) { return __piPrimary(__piOriginal_envApiKeyAuth(...args)); }`, map: null };
       }
       if (id.endsWith("/models.ts")) {
+        code = `import {trace as __piDescriptor} from ${JSON.stringify(path.join(directory, "upstream-trace.mjs"))};\n`
+          + code.replace("export function createProvider<", "function __piCreateProvider<")
+          + `\nexport function createProvider(input) {
+            return new Proxy(__piCreateProvider(input), {get(target, name) {
+              const value = Reflect.get(target, name);
+              if (name === "getDefaultModelId" && value) return () => __piDescriptor("catalog.default", undefined, value);
+              return ["chatApis","imageApis","classifierApis"].includes(name) ? __piDescriptor("catalog.implementations", undefined, () => value) : value;
+            }});
+          }`;
         code = `import {traceCallerModels as __piCallerModels} from ${JSON.stringify(path.join(directory, "upstream-trace.mjs"))};\n`
           + code.replace("export function createModels", "function __piOriginal_createModels")
           + `\nexport function createModels(...args) { return __piCallerModels(__piOriginal_createModels(...args)); }`;
@@ -151,6 +161,11 @@ export default defineConfig({
             + code.replace("export async function pollOAuthDeviceCodeFlow", "async function __piOriginal_pollOAuthDeviceCodeFlow")
             + `\nexport function pollOAuthDeviceCodeFlow(...args) { return __piTrace(${JSON.stringify(operation)}, undefined, () => __piOriginal_pollOAuthDeviceCodeFlow(...args)); }`, map: null };
         }
+        if (provider === "google-ai-ultra") return {
+          code: `import {authorization as __piAuth} from ${traceModule};\n`
+            + code.replace("export function createGoogleAiUltraOAuth", "function __originalUltra")
+            + '\nexport function createGoogleAiUltraOAuth(...args) {return __piAuth("google-ai-ultra",__originalUltra(...args));}', map:null
+        };
         if (provider === "radius") return {
           code: `import {authorization as __piAuth} from ${traceModule};\n`
             + code.replace("export function createRadiusOAuth", "function __piOriginal_createRadiusOAuth")
@@ -174,6 +189,8 @@ export default defineConfig({
         getClientVersion: "identity.version", formatUserAgent: "identity.user-agent",
         mergeClientIdentity: "identity.merge", getAttributionHeaders: "identity.attribution",
         getIdentityHeaders: "identity.headers", getOpenCodeSessionHeaders: "identity.session-headers",
+      } : id.endsWith("/classifier-api-registry.ts") || id.endsWith("/images-api-registry.ts") ? {
+        getClassifierApiProvider: "catalog.registry", getImagesApiProvider: "catalog.registry",
       } : id.endsWith("/models.ts") ? {
         getSupportedThinkingLevels: "catalog.reasoning",
         clampThinkingLevel: "catalog.reasoning-clamp",
@@ -193,7 +210,8 @@ export default defineConfig({
       } : id.includes("/api/") ? {
         stream: "stream", streamSimple: "stream", generateImages: "stream", convertMessages: "stream", classify: "classify",
         resolveGoogleThinkingLevel: "stream", processResponsesStream: "stream", convertResponsesMessages: "stream",
-        ...(id.endsWith("/strict-tool-limits.ts") ? { hasExceededStrictToolLimits: "strict.session" } : {}),
+        ...(id.endsWith("/google-interactions-errors.ts") ? { classifyGoogleInteractionsError: "google.interactions-error" } : {}),
+        ...(id.endsWith("/strict-tool-rejections.ts") ? { haveStrictToolsBeenRejected: "strict.session", strictToolRejectionReason: "strict.reason" } : {}),
         ...(id.endsWith("/google-shared.ts") ? {
           mapStopReason: "google.stop-reason", convertTools: "google.tools", requiresToolCallId: "google.tool-call-id",
           supportsGoogleStrictToolSampling: "google.strict-tools", resolveGoogleFunctionCallingMode: "google.tool-choice",
@@ -270,8 +288,9 @@ export default defineConfig({
       if (source === "pi-conformance:upstream-oauth-load") return path.join(upstream, "packages/ai/src/auth/oauth/load.ts");
       if (source === "pi-conformance:upstream-providers") return path.join(upstream, "packages/ai/src/providers/all.ts");
       if (source === "pi-conformance:session-resources") return path.join(upstream, "packages/ai/src/session-resources.ts");
-      if (source === "pi-conformance:upstream-strict-tools") return path.join(upstream, "packages/ai/src/api/strict-tool-limits.ts");
-      if (importer && path.resolve(path.dirname(importer), source) === path.join(upstream, "packages/ai/src/api/strict-tool-limits.ts")) {
+      if (importer && path.resolve(path.dirname(importer), source) === path.join(upstream, "packages/ai/src/api/google-interactions-errors.ts")) return path.join(directory, "helpers.mjs");
+      if (source === "pi-conformance:upstream-strict-tools") return path.join(upstream, "packages/ai/src/api/strict-tool-rejections.ts");
+      if (importer && path.resolve(path.dirname(importer), source) === path.join(upstream, "packages/ai/src/api/strict-tool-rejections.ts")) {
         return path.join(directory, "strict-tool-limits.mjs");
       }
       if (source === "pi-conformance:upstream-google-shared") return path.join(upstream, "packages/ai/src/api/google-shared.ts");
@@ -338,11 +357,11 @@ export default defineConfig({
       }
       if (absolute.startsWith(path.join(upstream, "packages/ai/src/auth/oauth/"))) {
         const provider = path.basename(absolute, ".ts");
-        if (oauthExports[provider] || provider === "radius") return "\0pi-native-oauth/" + provider;
+        if (oauthExports[provider] || provider === "radius" || provider === "google-ai-ultra") return "\0pi-native-oauth/" + provider;
       }
       if (absolute.startsWith(path.join(upstream, "packages/ai/src/api/")) &&
           ["anthropic-messages.ts", "openai-completions.ts", "openai-responses.ts",
-           "azure-openai-responses.ts", "google-generative-ai.ts", "google-vertex.ts",
+           "azure-openai-responses.ts", "google-interactions.ts", "google-generative-ai.ts", "google-vertex.ts",
            "mistral-conversations.ts", "pi-messages.ts", "bedrock-converse-stream.ts",
            "openai-codex-responses.ts", "openrouter-images.ts", "openrouter-chat-images.ts", "pi-image.ts"].includes(path.basename(absolute))) {
         return bridge;
@@ -367,6 +386,9 @@ export default defineConfig({
       const provider = id.split("/").at(-1);
       const source = JSON.stringify("pi-conformance:upstream-oauth/" + provider);
       const common = JSON.stringify(path.join(directory, "authorization.mjs"));
+      if (provider === "google-ai-ultra") return `import {createGoogleAiUltraOAuth as original} from ${source};
+        import {wrapAuthorization} from ${common};
+        export function createGoogleAiUltraOAuth(options) { return wrapAuthorization("google-ai-ultra", original(options), options); }`;
       if (provider === "radius") return `import {createRadiusOAuth as original} from ${source};
         import {wrapAuthorization} from ${common};
         export function createRadiusOAuth(options) { return wrapAuthorization("radius", original(options), options); }`;

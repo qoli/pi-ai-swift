@@ -109,6 +109,14 @@ struct ProviderClassifierAdapter: WireProtocolAdapter {
             : openRouter ? "state-image-urls" : "assets"
           let compat = context.modelConfiguration.metadata.object("compat") ?? [:]
           let mode = compat.string("imageInput") ?? detected
+          if let limit = context.modelConfiguration.metadata.object("inputLimits")?.object(
+            "images")?.int("maxPerRequest"),
+            input.images.count > limit
+          {
+            throw error(
+              "\(label) accepts at most \(limit) images for \(request.modelID), got \(input.images.count)"
+            )
+          }
           try addImages(input, to: &inner, mode: mode, modelID: request.modelID)
           if compat.bool("sendImageOptInHeader") ?? (!cloudflare && !openRouter) {
             headers["TypeSafe-Danger-Zone-Images"] = "true"
@@ -243,9 +251,6 @@ struct ProviderClassifierAdapter: WireProtocolAdapter {
   ) throws {
     switch mode {
     case "images":
-      guard input.images.count <= 4 else {
-        throw error("\(label) accepts at most 4 images for \(modelID), got \(input.images.count)")
-      }
       body["images"] = .array(
         try input.images.map {
           guard ["image/png", "image/jpeg", "image/webp"].contains($0.mimeType) else {
