@@ -456,15 +456,12 @@ struct AnthropicMessagesAdapter: WireProtocolAdapter {
             message: "reasoning effort is unsupported by budget thinking")
         }
         let modelLimit = context.model.maximumOutputTokens ?? maximumOutputTokens
-        let outputLimit =
+        let adjusted =
           request.options.maximumOutputTokens.map { min($0 + budget, modelLimit) } ?? modelLimit
+        let outputLimit = context.outputBudget?.limit(adjusted) ?? adjusted
         budget = min(budget, max(0, outputLimit - 1_024))
-        guard budget > 0 else {
-          throw failure(
-            .invalidRequest, providerID: request.providerID,
-            operation: "anthropic.request.reasoning",
-            message: "output limit leaves no room for reasoning")
-        }
+        // Anthropic's request projection uses thinkingBudgetTokens || 1024.
+        if budget == 0 { budget = 1_024 }
         body["max_tokens"] = .integer(Int64(outputLimit))
         let display =
           request.options.providerOptions["thinkingDisplay"]?.stringValue ?? "summarized"

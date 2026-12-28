@@ -35,6 +35,8 @@ end
 
 source = project.main_group.new_file(root.join('Tests/iOSConformance/ProviderRuntimeConformanceTests.swift').to_s)
 target.source_build_phase.add_file_reference(source)
+output_budget = project.main_group.new_file(root.join('Tests/PiAIProviderRuntimeTests/ProviderOutputBudgetTests.swift').to_s)
+target.source_build_phase.add_file_reference(output_budget)
 body_helper = project.main_group.new_file(root.join('Tests/PiAIProviderRuntimeTests/FixtureHTTPBody.swift').to_s)
 target.source_build_phase.add_file_reference(body_helper)
 image_retry_helper = project.main_group.new_file(root.join('Tests/PiAIProviderRuntimeTests/ImageRequestRetryFixtures.swift').to_s)

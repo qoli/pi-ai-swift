@@ -1,0 +1,211 @@
+{
+  "cases": [
+    {
+      "id": "equal-window",
+      "lastUsageIndex": 0,
+      "maximum": 1036288,
+      "tokens": 8192,
+      "trailingTokens": 0,
+      "usageTokens": 8192
+    },
+    {
+      "id": "openrouter-overcount",
+      "lastUsageIndex": 0,
+      "maximum": 794638,
+      "tokens": 220815,
+      "trailingTokens": 0,
+      "usageTokens": 220815
+    },
+    {
+      "id": "fixed-margin",
+      "lastUsageIndex": 0,
+      "maximum": 1034480,
+      "tokens": 10000,
+      "trailingTokens": 0,
+      "usageTokens": 10000
+    },
+    {
+      "id": "model-cap",
+      "lastUsageIndex": 0,
+      "maximum": 64000,
+      "tokens": 100000,
+      "trailingTokens": 0,
+      "usageTokens": 100000
+    },
+    {
+      "id": "ratio-would-exhaust",
+      "lastUsageIndex": 0,
+      "maximum": 32768,
+      "tokens": 912000,
+      "trailingTokens": 0,
+      "usageTokens": 912000
+    },
+    {
+      "id": "near-full",
+      "lastUsageIndex": 0,
+      "maximum": 14480,
+      "tokens": 1030000,
+      "trailingTokens": 0,
+      "usageTokens": 1030000
+    },
+    {
+      "id": "small-window",
+      "lastUsageIndex": 0,
+      "maximum": 8672,
+      "tokens": 20000,
+      "trailingTokens": 0,
+      "usageTokens": 20000
+    },
+    {
+      "id": "over-window",
+      "lastUsageIndex": 0,
+      "maximum": 1,
+      "tokens": 1050000,
+      "trailingTokens": 0,
+      "usageTokens": 1050000
+    },
+    {
+      "id": "default",
+      "lastUsageIndex": null,
+      "maximum": 3618,
+      "tokens": 2286,
+      "trailingTokens": 2286,
+      "usageTokens": 0
+    },
+    {
+      "id": "explicit",
+      "lastUsageIndex": null,
+      "maximum": 3618,
+      "tokens": 2286,
+      "trailingTokens": 2286,
+      "usageTokens": 0
+    },
+    {
+      "id": "smaller-request",
+      "lastUsageIndex": null,
+      "maximum": 128,
+      "tokens": 2286,
+      "trailingTokens": 2286,
+      "usageTokens": 0
+    },
+    {
+      "id": "explicit-over-model",
+      "lastUsageIndex": null,
+      "maximum": 512,
+      "tokens": 12,
+      "trailingTokens": 12,
+      "usageTokens": 0
+    },
+    {
+      "id": "usage-and-tail",
+      "lastUsageIndex": 0,
+      "maximum": 2904,
+      "tokens": 3000,
+      "trailingTokens": 1000,
+      "usageTokens": 2000
+    },
+    {
+      "id": "stale",
+      "lastUsageIndex": null,
+      "maximum": 4755,
+      "tokens": 1149,
+      "trailingTokens": 1149,
+      "usageTokens": 0
+    },
+    {
+      "id": "aborted",
+      "lastUsageIndex": null,
+      "maximum": 4759,
+      "tokens": 1145,
+      "trailingTokens": 1145,
+      "usageTokens": 0
+    },
+    {
+      "id": "error",
+      "lastUsageIndex": null,
+      "maximum": 4759,
+      "tokens": 1145,
+      "trailingTokens": 1145,
+      "usageTokens": 0
+    },
+    {
+      "id": "newer-usage",
+      "lastUsageIndex": 3,
+      "maximum": 3902,
+      "tokens": 2002,
+      "trailingTokens": 2,
+      "usageTokens": 2000
+    },
+    {
+      "id": "cache-sum",
+      "lastUsageIndex": 0,
+      "maximum": 794605,
+      "tokens": 220844,
+      "trailingTokens": 29,
+      "usageTokens": 220815
+    },
+    {
+      "id": "mixed",
+      "lastUsageIndex": null,
+      "maximum": 1041700,
+      "tokens": 2780,
+      "trailingTokens": 2780,
+      "usageTokens": 0
+    },
+    {
+      "id": "anthropic-reclamp",
+      "lastUsageIndex": null,
+      "maximum": 4094,
+      "thinking": 3070,
+      "tokens": 2,
+      "trailingTokens": 2,
+      "usageTokens": 0
+    },
+    {
+      "id": "anthropic-no-thinking-room",
+      "lastUsageIndex": null,
+      "maximum": 96,
+      "thinking": 1024,
+      "tokens": 4000,
+      "trailingTokens": 4000,
+      "usageTokens": 0
+    },
+    {
+      "id": "bedrock-reclamp",
+      "lastUsageIndex": null,
+      "maximum": 4094,
+      "thinking": 3070,
+      "tokens": 2,
+      "trailingTokens": 2,
+      "usageTokens": 0
+    },
+    {
+      "id": "bedrock-no-thinking-room",
+      "lastUsageIndex": null,
+      "maximum": 96,
+      "thinking": 0,
+      "tokens": 4000,
+      "trailingTokens": 4000,
+      "usageTokens": 0
+    },
+    {
+      "id": "anthropic-zero-thinking",
+      "lastUsageIndex": null,
+      "maximum": 2048,
+      "thinking": 1024,
+      "tokens": 2,
+      "trailingTokens": 2,
+      "usageTokens": 0
+    },
+    {
+      "id": "bedrock-zero-thinking",
+      "lastUsageIndex": null,
+      "maximum": 2048,
+      "thinking": 0,
+      "tokens": 2,
+      "trailingTokens": 2,
+      "usageTokens": 0
+    }
+  ],
+  "upstreamRevision": "145f6b3a1f9239e82e587ad60a17290227ae1b55"
+}

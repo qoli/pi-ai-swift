@@ -48,7 +48,6 @@ const { AssistantMessageEventStream } = await import(pathToFileURL(path.join(ups
 const { getCurrentSystemPrompt, getCurrentTools, normalizeContext, resolveTranscriptTools } = await import(pathToFileURL(path.join(upstream, "packages/ai/src/utils/transcript.ts")));
 const { getSystemMessageText, renderSystemMessageUpdate } = await import(pathToFileURL(path.join(upstream, "packages/ai/src/utils/text.ts")));
 const { getProviderEnvValue } = await import(pathToFileURL(path.join(upstream, "packages/ai/src/utils/provider-env.ts")));
-const { clampMaxTokensToContext } = await import(pathToFileURL(path.join(upstream, "packages/ai/src/api/simple-options.ts")));
 
 export function recordCapability(capability) {
   record("capability", "*", undefined, [capability]);
@@ -352,6 +351,10 @@ async function nativeStream(model, context, options, emitEvent, requestSource, g
           }
           send({ kind: "failure", message: error.message, providerMetadata: error.providerMetadata });
         }));
+      } else if (frame.kind === "outputBudget") {
+        expect(generationMode).toBe("simple");
+        expect(frame.payload.window).toBe(model.contextWindow);
+        record("budget.clampMaxTokensToContext", model.api, undefined, [], "helper", undefined, observation);
       } else if (frame.kind === "cloud") {
         void resolveFixtureCloud(frame.payload.stage, frame.payload.value, options, connection)
           .then(value => send({ kind: "cloudReply", value }))
@@ -451,7 +454,6 @@ export function streamSimple(model, context, options = {}, requestSource = "api"
     && (!reasoning || reasoningEffort === "off");
   return stream(model, context, {
     ...base,
-    maxTokens: clampMaxTokensToContext(model, context, options.maxTokens ?? model.maxTokens),
     reasoningEffort: disableGoogleThinking ? undefined : reasoningEffort ?? (model.api === "openai-codex-responses" && model.reasoning && model.thinkingLevelMap?.off !== null ? "off" : undefined),
     ...(disableGoogleThinking ? { thinking: { enabled: false } } : {}),
   }, requestSource, "simple");

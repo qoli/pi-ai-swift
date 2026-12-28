@@ -56,6 +56,25 @@ struct SwiftConformanceProbe {
         try JSONEncoder().encode(CompletionsReasoningProbe.execute(envelope)))
       return nil
     }
+    if let operation = envelope.string("operation"), operation.hasPrefix("budget.") {
+      let messages = try (envelope.array("messages") ?? []).map { try message($0.objectValue ?? [:]) }
+      let estimate = ProviderOutputBudget.estimate(messages: messages, tools: [])
+      let result: JSONValue
+      if operation == "budget.clampMaxTokensToContext",
+        let window = envelope.int("window"), let maximum = envelope.int("maximum")
+      {
+        let budget = ProviderOutputBudget(window: window, input: estimate.tokens)
+        result = .integer(Int64(budget.limit(maximum)))
+      } else if operation == "budget.estimateContextTokens" {
+        result = .object([
+          "tokens": .integer(Int64(estimate.tokens)), "usageTokens": .integer(Int64(estimate.usageTokens)),
+          "trailingTokens": .integer(Int64(estimate.trailingTokens)),
+          "lastUsageIndex": estimate.lastUsageIndex.map { .integer(Int64($0)) } ?? .null,
+        ])
+      } else { throw ProbeError.unsupported("output budget") }
+      FileHandle.standardOutput.write(try JSONEncoder().encode(result))
+      return nil
+    }
     if envelope.string("operation") == "sse" {
       var decoder =
         try envelope["state"].map {
@@ -825,7 +844,9 @@ struct SwiftConformanceProbe {
           endpointPolicy: .httpOrHTTPS,
           authorization: authorization)
       ],
-      wireProtocols: StandardWireProtocols.make(includeUltra: api == "google-interactions"),
+      wireProtocols: StandardWireProtocols.make(includeUltra: api == "google-interactions").map {
+        BudgetTracingAdapter(base: $0, channel: interactive ? channel : nil)
+      },
       credentialStore: InMemoryProviderCredentialStore(
         credentials: credential.map { [provider: $0] } ?? [:]),
       transport: transport, wireObserver: wireObserver,
@@ -872,7 +893,7 @@ struct SwiftConformanceProbe {
       var events: [JSONValue] = []
       var failure: [String: JSONValue]?
       do {
-        for try await event in runtime.stream(request) {
+        for try await event in runtime.stream(request, mode: input.generationMode == .simple ? .simple : .raw) {
           if interactive {
             try channel.write("event", event)
           } else {
@@ -1108,6 +1129,28 @@ struct SwiftConformanceProbe {
     }
     if case .array(let values) = value { return .array(values.map(ordered)) }
     return .scalar(value)
+  }
+}
+
+// Report the result at the kernel-to-adapter boundary. The bridge must never
+// prepare or clamp the Swift request using the reference implementation.
+private struct BudgetTracingAdapter: WireProtocolAdapter {
+  let base: any WireProtocolAdapter
+  let channel: ProbeChannel?
+  var protocolID: String { base.protocolID }
+
+  func stream(
+    _ request: ProviderRequest, context: WireProtocolContext,
+    transport: any ProviderHTTPStreamingTransport
+  ) -> AsyncThrowingStream<ProviderEvent, any Error> {
+    if let channel, let budget = context.outputBudget, let maximum = request.options.maximumOutputTokens {
+      do {
+        try channel.write("outputBudget", ["window": budget.window, "input": budget.input, "maximum": maximum])
+      } catch {
+        return AsyncThrowingStream { $0.finish(throwing: error) }
+      }
+    }
+    return base.stream(request, context: context, transport: transport)
   }
 }
 

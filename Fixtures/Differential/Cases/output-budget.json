@@ -1,0 +1,30 @@
+{
+  "upstreamRevision": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
+  "cases": [
+    {"id":"equal-window","window":1048576,"maximum":1048576,"previous":8192},
+    {"id":"openrouter-overcount","window":1048576,"maximum":943718,"previous":220815},
+    {"id":"fixed-margin","window":1048576,"maximum":1048576,"previous":10000},
+    {"id":"model-cap","window":1048576,"maximum":64000,"previous":100000},
+    {"id":"ratio-would-exhaust","window":1048576,"maximum":943718,"previous":912000},
+    {"id":"near-full","window":1048576,"maximum":943718,"previous":1030000},
+    {"id":"small-window","window":32768,"maximum":32768,"previous":20000},
+    {"id":"over-window","window":1048576,"maximum":943718,"previous":1050000},
+    {"id":"default","window":10000,"maximum":8000,"characters":8000},
+    {"id":"explicit","window":10000,"maximum":8000,"characters":8000,"requested":7000},
+    {"id":"smaller-request","window":10000,"maximum":8000,"characters":8000,"requested":128},
+    {"id":"explicit-over-model","window":32768,"maximum":128,"characters":42,"requested":512},
+    {"id":"usage-and-tail","window":10000,"maximum":8000,"previous":2000,"characters":3500},
+    {"id":"stale","window":10000,"maximum":8000,"previous":9500,"characters":4000},
+    {"id":"aborted","window":10000,"maximum":8000,"previous":9500,"characters":4000},
+    {"id":"error","window":10000,"maximum":8000,"previous":9500,"characters":4000},
+    {"id":"newer-usage","window":10000,"maximum":8000,"previous":9500,"characters":4},
+    {"id":"cache-sum","window":1048576,"maximum":1048576,"previous":220815,"characters":100},
+    {"id":"mixed","window":1048576,"maximum":1048576},
+    {"id":"anthropic-reclamp","api":"anthropic-messages","model":"claude-3-7-sonnet-20250219","window":8192,"maximum":8192,"requested":512,"characters":7},
+    {"id":"anthropic-no-thinking-room","api":"anthropic-messages","model":"claude-3-7-sonnet-20250219","window":8192,"maximum":8192,"characters":14000},
+    {"id":"bedrock-reclamp","api":"bedrock-converse-stream","model":"us.anthropic.claude-3-7-sonnet-20250219-v1:0","window":8192,"maximum":8192,"requested":512,"characters":7},
+    {"id":"bedrock-no-thinking-room","api":"bedrock-converse-stream","model":"us.anthropic.claude-3-7-sonnet-20250219-v1:0","window":8192,"maximum":8192,"characters":14000},
+    {"id":"anthropic-zero-thinking","api":"anthropic-messages","model":"claude-3-7-sonnet-20250219","window":32768,"maximum":8192,"requested":2048,"characters":7,"thinking":0},
+    {"id":"bedrock-zero-thinking","api":"bedrock-converse-stream","model":"us.anthropic.claude-3-7-sonnet-20250219-v1:0","window":32768,"maximum":8192,"requested":2048,"characters":7,"thinking":0}
+  ]
+}

@@ -168,7 +168,7 @@ struct PiMessagesAdapter: WireProtocolAdapter {
         "timestamp": .integer(0),
       ]
       if !request.tools.isEmpty {
-        system["toolsAdded"] = .array(request.tools.map(makeTool(_:)))
+        system["toolsAdded"] = .array(request.tools.map(\.piDefinition))
       }
       messages.insert(.object(system), at: 0)
     }
@@ -280,29 +280,6 @@ struct PiMessagesAdapter: WireProtocolAdapter {
         return .object(object)
       }
     }
-  }
-
-  private func makeTool(_ tool: ProviderToolDefinition) -> JSONValue {
-    var object: [String: JSONValue] = [
-      "name": .string(tool.name),
-      "description": .string(tool.description),
-      "parameters": tool.inputSchema,
-    ]
-    if let constrainedSampling = tool.constrainedSampling {
-      switch constrainedSampling {
-      case .jsonSchema(let strict):
-        object["constrainedSampling"] = .object([
-          "type": .string("json_schema"),
-          "strict": .string(strict.rawValue),
-        ])
-      case .grammar(let variants):
-        object["constrainedSampling"] = .object([
-          "type": .string("grammar"),
-          "variants": .object(variants.mapValues(JSONValue.string)),
-        ])
-      }
-    }
-    return .object(object)
   }
 
   private func makeUserContent(_ content: ProviderUserContent) throws -> JSONValue {

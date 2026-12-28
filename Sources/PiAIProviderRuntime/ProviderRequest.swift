@@ -201,6 +201,14 @@ private struct DynamicCodingKey: CodingKey {
 }
 
 extension ProviderRequest {
+  func withMaximumOutputTokens(_ maximum: Int) -> ProviderRequest {
+    var fitted = options
+    fitted.maximumOutputTokens = maximum
+    return ProviderRequest(
+      id: id, providerID: providerID, modelID: modelID, messages: messages, tools: tools,
+      options: fitted, connectionOptions: connectionOptions, classifier: classifier)
+  }
+
   func validateSingleSystemMessage(operation: String) throws {
     let systemMessageCount = messages.reduce(into: 0) { count, message in
       if message.systemPayload != nil { count += 1 }
@@ -463,6 +471,31 @@ public struct ProviderToolDefinition: Sendable, Equatable, Codable {
   }
 }
 
+extension ProviderToolDefinition {
+  var piDefinition: JSONValue {
+    var object: [String: JSONValue] = [
+      "name": .string(name),
+      "description": .string(description),
+      "parameters": inputSchema,
+    ]
+    if let constrainedSampling {
+      switch constrainedSampling {
+      case .jsonSchema(let strict):
+        object["constrainedSampling"] = .object([
+          "type": .string("json_schema"),
+          "strict": .string(strict.rawValue),
+        ])
+      case .grammar(let variants):
+        object["constrainedSampling"] = .object([
+          "type": .string("grammar"),
+          "variants": .object(variants.mapValues(JSONValue.string)),
+        ])
+      }
+    }
+    return .object(object)
+  }
+}
+
 public enum ProviderConstrainedSampling: Sendable, Equatable, Codable {
   case jsonSchema(strict: ProviderStrictPreference)
   case grammar(variants: [String: String])
@@ -534,7 +567,7 @@ public enum ProviderToolResultContent: Sendable, Equatable, Codable {
 }
 
 public struct ProviderGenerationOptions: Sendable, Equatable, Codable {
-  public let maximumOutputTokens: Int?
+  public fileprivate(set) var maximumOutputTokens: Int?
   public let temperature: Double?
   public let reasoningEffort: ProviderReasoningEffort?
   public let reasoningSummary: String?

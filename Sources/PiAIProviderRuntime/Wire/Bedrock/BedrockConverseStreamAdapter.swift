@@ -518,29 +518,11 @@ struct BedrockConverseStreamAdapter: WireProtocolAdapter {
     }
     let customLevel: ProviderReasoningEffort =
       requested == .xhigh || requested == .max ? .high : requested
-    if let configured = request.options.thinkingBudgets?[customLevel] {
-      guard rawReasoning != nil || configured > 0 else {
-        throw failure(
-          .invalidRequest,
-          request,
-          "bedrock.request.reasoning",
-          "Bedrock reasoning budget must be positive"
-        )
-      }
-      budget = configured
-    }
+    budget = request.options.thinkingBudgets?[customLevel] ?? budget
     if rawReasoning == nil {
       let outputLimit =
         try effectiveMaximumOutputTokens(request, context: context) ?? budget + 1_024
       budget = min(budget, max(0, outputLimit - 1_024))
-      guard budget > 0 else {
-        throw failure(
-          .invalidRequest,
-          request,
-          "bedrock.request.reasoning",
-          "Bedrock output limit leaves no room for reasoning"
-        )
-      }
     }
     var thinking: [String: JSONValue] = [
       "type": .string("enabled"), "budget_tokens": .integer(Int64(budget)),
@@ -802,7 +784,8 @@ struct BedrockConverseStreamAdapter: WireProtocolAdapter {
     guard let budget = request.options.thinkingBudgets?[level] ?? defaults[level] else {
       return requested
     }
-    return min(requested + budget, context.model.maximumOutputTokens ?? requested + budget)
+    let adjusted = min(requested + budget, context.model.maximumOutputTokens ?? requested + budget)
+    return context.outputBudget?.limit(adjusted) ?? adjusted
   }
 
   private func bedrockCachePoint(

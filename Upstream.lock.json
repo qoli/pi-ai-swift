@@ -446,6 +446,7 @@
     "packages/ai/test/cloudflare-utils.ts",
     "packages/ai/test/cloudflare-workers-ai-system-one.test.ts",
     "packages/ai/test/constrained-sampling.test.ts",
+    "packages/ai/test/context-estimate.test.ts",
     "packages/ai/test/context-overflow.test.ts",
     "packages/ai/test/cross-provider-handoff.test.ts",
     "packages/ai/test/empty.test.ts",

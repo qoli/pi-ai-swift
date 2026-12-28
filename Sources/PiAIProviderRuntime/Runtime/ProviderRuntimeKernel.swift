@@ -126,6 +126,7 @@ struct WireProtocolContext: Sendable {
   let headers: [String: String]
   let credential: ProviderCredential?
   let modelConfiguration: ProviderModelConfiguration
+  var outputBudget: ProviderOutputBudget? = nil
   var usesHeaderAuthentication = false
   var wireObserver: ProviderWireObserver? = nil
   var webSocketTransport: (any ProviderWebSocketTransport)? = nil
@@ -249,13 +250,21 @@ struct ProviderRuntimeKernel: ProviderRuntime {
     )
   }
 
+  enum StreamMode: Sendable { case simple, raw }
+
   func stream(
     _ request: ProviderRequest
+  ) -> AsyncThrowingStream<ProviderEvent, any Error> {
+    stream(request, mode: .simple)
+  }
+
+  func stream(
+    _ request: ProviderRequest, mode: StreamMode
   ) -> AsyncThrowingStream<ProviderEvent, any Error> {
     AsyncThrowingStream { continuation in
       let task = Task {
         do {
-          let stream = try await prepareStream(request)
+          let stream = try await prepareStream(request, mode: mode)
           for try await event in stream {
             try Task.checkCancellation()
             continuation.yield(event)
@@ -304,7 +313,7 @@ struct ProviderRuntimeKernel: ProviderRuntime {
     return .init(primary: primary, oauth: oauth)
   }
 
-  private func prepareStream(_ request: ProviderRequest) async throws
+  private func prepareStream(_ request: ProviderRequest, mode: StreamMode) async throws
     -> AsyncThrowingStream<ProviderEvent, any Error>
   {
     guard let provider = providers[request.providerID] else {
@@ -519,8 +528,26 @@ struct ProviderRuntimeKernel: ProviderRuntime {
       if let value { headers[name] = value }
     }
 
+    // Only the simple text APIs call buildBaseOptions. Pi Messages forwards
+    // the caller's options directly, as do the non-chat endpoints.
+    let outputBudget: ProviderOutputBudget?
+    let fitted: ProviderRequest
+    if mode == .simple, route.outputModality == .text,
+      modelConfiguration.protocolID != "pi-messages",
+      let window = model.contextWindow,
+      let requested = request.options.maximumOutputTokens ?? model.maximumOutputTokens
+    {
+      let estimate = ProviderOutputBudget.estimate(messages: request.messages, tools: request.tools)
+      let budget = ProviderOutputBudget(window: window, input: estimate.tokens)
+      outputBudget = budget
+      fitted = request.withMaximumOutputTokens(budget.limit(requested))
+    } else {
+      outputBudget = nil
+      fitted = request
+    }
+
     return wireProtocol.stream(
-      request,
+      fitted,
       context: WireProtocolContext(
         provider: provider.descriptor,
         model: model.withProtocolID(modelConfiguration.protocolID),
@@ -528,6 +555,7 @@ struct ProviderRuntimeKernel: ProviderRuntime {
         headers: headers,
         credential: requestAuthorization.credential,
         modelConfiguration: modelConfiguration,
+        outputBudget: outputBudget,
         usesHeaderAuthentication: requestAuthorization.usesHeaderAuthentication,
         wireObserver: wireObserver,
         webSocketTransport: webSocketTransport,

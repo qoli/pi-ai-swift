@@ -2303,7 +2303,8 @@
         "Fixtures/Differential/Oracle/client-identity.json",
         "Tests/PiAIProviderRuntimeTests/ClientIdentityDifferentialTests.swift",
         "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testClientIdentityHeadersMatchPinnedSource",
-        "Scripts/Conformance/cloudflare-stream.mjs"
+        "Scripts/Conformance/cloudflare-stream.mjs",
+        "Tests/PiAIProviderRuntimeTests/ProviderOutputBudgetTests.swift#requestLimitsMatchPinnedSimpleOptions"
       ],
       "requiredGates": [
         "swift-test"
@@ -2479,7 +2480,8 @@
         "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testFederationReusesTheNativeCredentialSource",
         "Tests/PiAIProviderRuntimeTests/CloudAuthorizationTests.swift#federationReusesOnlyTheCurrentCredentialSource",
         "Scripts/Conformance/strict-tool-limits.mjs",
-        "Scripts/Conformance/suites.json"
+        "Scripts/Conformance/suites.json",
+        "Tests/PiAIProviderRuntimeTests/ProviderOutputBudgetTests.swift#requestLimitsMatchPinnedSimpleOptions"
       ],
       "requiredGates": [
         "swift-test",
@@ -2682,7 +2684,8 @@
         "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testFederationReusesTheNativeCredentialSource",
         "Tests/PiAIProviderRuntimeTests/CloudAuthorizationTests.swift#federationReusesOnlyTheCurrentCredentialSource",
         "Scripts/Conformance/strict-tool-limits.mjs",
-        "Scripts/Conformance/suites.json"
+        "Scripts/Conformance/suites.json",
+        "Tests/PiAIProviderRuntimeTests/ProviderOutputBudgetTests.swift#requestLimitsMatchPinnedSimpleOptions"
       ],
       "requiredGates": [
         "swift-test"
@@ -2714,7 +2717,8 @@
         "Sources/PiAIProviderRuntime/ProviderToolArgumentsUpdate.swift",
         "Tests/PiAIProviderRuntimeTests/OracleProcess.swift",
         "Sources/PiAIProviderRuntime/Wire/Common/ProviderJSONRequest.swift",
-        "Sources/PiAIProviderRuntime/Wire/Common/ProviderPiUsage.swift"
+        "Sources/PiAIProviderRuntime/Wire/Common/ProviderPiUsage.swift",
+        "Sources/PiAIProviderRuntime/Runtime/ProviderOutputBudget.swift"
       ],
       "plannedSwiftPaths": [],
       "upstreamPaths": [
@@ -2761,7 +2765,8 @@
         "packages/ai/test/streaming-tool-arguments.test.ts",
         "packages/ai/test/tool-call-without-result.test.ts",
         "packages/ai/test/unicode-surrogate.test.ts",
-        "packages/ai/test/clamp-max-tokens.test.ts"
+        "packages/ai/test/clamp-max-tokens.test.ts",
+        "packages/ai/test/context-estimate.test.ts"
       ],
       "dependsOn": [],
       "evidence": [
@@ -2821,7 +2826,12 @@
         "Scripts/Conformance/streaming-json.mjs",
         "Scripts/Conformance/provider-retry.mjs",
         "Scripts/Conformance/RetryProbe.swift",
-        "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testIncrementalJSONChangesMatchPinnedSource"
+        "Tests/iOSConformance/ProviderRuntimeConformanceTests.swift#testIncrementalJSONChangesMatchPinnedSource",
+        "Tests/PiAIProviderRuntimeTests/ProviderOutputBudgetTests.swift#requestLimitsMatchPinnedSimpleOptions",
+        "Scripts/pi-ai-output-budget-oracle.mjs",
+        "Fixtures/Differential/Cases/output-budget.json",
+        "Fixtures/Differential/Oracle/output-budget.json",
+        "Scripts/Conformance/output-budget.mjs"
       ],
       "requiredGates": [
         "swift-test"
@@ -3336,7 +3346,8 @@
         "Scripts/Conformance/RetryProbe.swift",
         "Tests/PiAIProviderRuntimeTests/FixtureHTTPBody.swift",
         "Scripts/Conformance/StreamLifetime.swift",
-        "Scripts/Conformance/memory-observer.mjs"
+        "Scripts/Conformance/memory-observer.mjs",
+        "Tests/PiAIProviderRuntimeTests/ProviderOutputBudgetTests.swift#requestLimitsMatchPinnedSimpleOptions"
       ],
       "requiredGates": [
         "swift-test",
@@ -3892,7 +3903,9 @@
         "packages/ai/test/openai-completions-reasoning-opaque.test.ts",
         "packages/ai/test/openai-completions-reasoning.test.ts",
         "packages/ai/test/openrouter-chat-images.test.ts",
-        "packages/ai/test/pi-image.test.ts"
+        "packages/ai/test/pi-image.test.ts",
+        "packages/ai/test/clamp-max-tokens.test.ts",
+        "packages/ai/test/context-estimate.test.ts"
       ],
       "dependsOn": [
         "differential-fixture-harness"
@@ -3952,7 +3965,8 @@
         "Scripts/tests/test_conformance_ci.py",
         "Scripts/Conformance/strict-tool-limits.mjs",
         "Scripts/Conformance/CompletionsReasoningProbe.swift",
-        "Scripts/Conformance/completions-reasoning.mjs"
+        "Scripts/Conformance/completions-reasoning.mjs",
+        "Scripts/Conformance/output-budget.mjs"
       ],
       "requiredGates": [
         "unchanged-upstream-conformance",

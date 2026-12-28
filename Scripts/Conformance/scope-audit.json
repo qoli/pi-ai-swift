@@ -27,10 +27,6 @@
         {
           "suite": "retry.test.ts",
           "sha256": "5154cdbc5ec69d84e70ea9e501653fbb317129726760291ed4babc5db2fcb90e"
-        },
-        {
-          "suite": "context-estimate.test.ts",
-          "sha256": "4002542241f29459f7f74c977e1a86af069597499836bc67ac7eb0bfcee8c603"
         }
       ]
     },

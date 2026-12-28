@@ -90,6 +90,14 @@ export default defineConfig({
           + code.replace(`export function ${factory}`, `function __piOriginal_${factory}`)
           + `\nexport function ${factory}(...args) { return __piProvider(__piOriginal_${factory}(...args), args, ${JSON.stringify(factory)}); }`, map: null };
       }
+      const budgetFunction = id === path.join(upstream, "packages/ai/src/api/simple-options.ts")
+        ? "clampMaxTokensToContext" : id === path.join(upstream, "packages/ai/src/utils/estimate.ts")
+          ? "estimateContextTokens" : undefined;
+      if (implementation === "swift" && budgetFunction) {
+        return { code: `import { ${budgetFunction} } from ${JSON.stringify(path.join(directory, "output-budget.mjs"))};\n`
+          + code.replace(`export function ${budgetFunction}(`, `function __piOriginal_${budgetFunction}(`)
+          + `\nexport { ${budgetFunction} };`, map: null };
+      }
       if (implementation !== "upstream" || !id.startsWith(path.join(upstream, "packages/ai/src/"))) return;
       if (id.endsWith("/auth/credential-store.ts")) {
         return { code: `import {trace as __piTrace} from ${JSON.stringify(path.join(directory, "upstream-trace.mjs"))};\n`
@@ -172,7 +180,8 @@ export default defineConfig({
             + `\nexport function createRadiusOAuth(...args) { return __piAuth("radius", __piOriginal_createRadiusOAuth(...args)); }`, map: null,
         };
       }
-      const operations = id.endsWith("/utils/overflow.ts") ? {
+      const operations = budgetFunction ? { [budgetFunction]: "budget." + budgetFunction }
+        : id.endsWith("/utils/overflow.ts") ? {
         isContextOverflow: "failure.context-overflow",
       } : id.endsWith("/env-api-keys.ts") ? {
         findEnvKeys: "environment.names", getEnvApiKey: "environment.api-key",
